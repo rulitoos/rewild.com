@@ -497,7 +497,62 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
   .modal-bg{align-items:center}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* iOS Liquid Glass refinements */
+.btn{border-radius:24px;box-shadow:0 6px 18px rgba(30,58,47,.18),inset 0 1px 0 rgba(255,255,255,.22)}
+.btn-sm{border-radius:18px}
+.glass{
+  border-radius:24px;
+  background:rgba(255,255,255,.52);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 6px 20px rgba(30,58,47,.07);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+input,select,textarea{
+  border-radius:20px;
+  background:rgba(255,255,255,.68);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 2px rgba(30,58,47,.05),0 2px 8px rgba(30,58,47,.03);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.phone-prefix{border-radius:20px;background:rgba(107,143,113,.14);border:1px solid rgba(255,255,255,.85)}
+.card,.ios-group,.verify-card,.profile-head,.stat-card,.prod-card,.pause-item,.del-opt{
+  border-radius:26px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),0 8px 26px rgba(30,58,47,.07);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+}
+.promo-banner,.loyalty-card,.out{
+  border-radius:28px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(30,58,47,.16);
+}
+.sheet{
+  border-radius:34px;
+  background:rgba(246,241,231,.88);
+  border:1px solid rgba(255,255,255,.92);
+  backdrop-filter:blur(24px) saturate(150%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);
+}
+nav{
+  border-radius:34px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 12px 34px rgba(30,58,47,.16);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+}
+nav button{border-radius:26px}
+.ios-seg{border-radius:20px;background:rgba(30,58,47,.07);backdrop-filter:blur(12px)}
+.ios-seg-thumb{border-radius:16px}
+.otp-box{border-radius:20px;background:rgba(255,255,255,.82);box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(30,58,47,.06)}
+.user-handle{font-size:.78rem;color:var(--sage);font-weight:600;display:block;margin-top:1px}
+
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -565,8 +620,16 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
     <h1>Crea tu cuenta</h1>
     <p class="sub">Validaremos tu correo antes de ingresar a la app.</p>
     <form id="signupForm" novalidate style="margin-top:8px">
-      <label for="sName">Nombre</label>
-      <input id="sName" required placeholder="Tu nombre">
+      <div class="row">
+        <div>
+          <label for="sName">Nombre</label>
+          <input id="sName" required placeholder="Tu nombre">
+        </div>
+        <div>
+          <label for="sUser">Usuario (@)</label>
+          <input id="sUser" required maxlength="20" placeholder="ej. luciana_pe">
+        </div>
+      </div>
 
       <div class="row">
         <div>
@@ -585,8 +648,16 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
       <label for="e1">Correo electrónico</label>
       <input id="e1" type="email" autocomplete="email" required placeholder="nombre@correo.com">
 
-      <label for="p1">Contraseña</label>
-      <div class="pw"><input id="p1" type="password" autocomplete="new-password" required placeholder="Mínimo 6 caracteres"><button type="button" data-eye>Ver</button></div>
+      <div class="row">
+        <div>
+          <label for="p1">Contraseña</label>
+          <div class="pw"><input id="p1" type="password" autocomplete="new-password" required placeholder="Mín. 6 caracteres"><button type="button" data-eye>Ver</button></div>
+        </div>
+        <div>
+          <label for="p1c">Repetir contraseña</label>
+          <div class="pw"><input id="p1c" type="password" autocomplete="new-password" required placeholder="Repite tu clave"><button type="button" data-eye>Ver</button></div>
+        </div>
+      </div>
 
       <p class="err" id="signupErr" role="alert"></p>
       <button class="btn" type="submit">Enviar correo de validación</button>
@@ -624,13 +695,9 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
         <button class="btn" type="submit" style="margin-top:6px">Confirmar e ingresar</button>
       </form>
 
-      <div class="mail-banner" id="mailPreviewBox">
-        <strong>Bandeja local (sin servidor SMTP):</strong>
-        <span id="mailPreviewText">Pulsa abajo para ver el código generado para esta sesión.</span>
-        <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="mini-add" id="btnShowMail">Ver correo de validación</button>
-          <button type="button" class="mini-add" id="btnResendCode">Reenviar código</button>
-        </div>
+      <div class="center" style="margin-top:14px">
+        <p class="sub" id="mailStatusText" style="font-size:.78rem;margin-bottom:8px">Revisa tu bandeja de entrada o spam.</p>
+        <button type="button" class="link" id="btnResendCode" style="font-size:.82rem">Reenviar código a mi correo</button>
       </div>
     </div>
   </div>
@@ -860,6 +927,7 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
           <h2 id="profName" style="font-size:1.3rem">Mi Perfil</h2>
           <span class="verified-pill" id="profVerifiedBadge">✓ Verificado</span>
         </div>
+        <span class="user-handle" id="profHandle">@usuario</span>
         <p class="sub" id="profMeta">Surco, Lima</p>
       </div>
       <button type="button" class="btn btn-sm btn-soft" id="btnEditProfile">Editar</button>
@@ -1017,7 +1085,37 @@ function fillSizeSelect(sel, cat, currentVal){
   sel.innerHTML=list.map(sz=>`<option value="${sz}" ${sz===currentVal?'selected':''}>${sz}</option>`).join('');
 }
 
-const STORE_KEY='rewild_state_v6';
+/* CONFIGURACIÓN DE CORREO REAL (EmailJS - gratis para GitHub Pages) */
+const EMAILJS_CONFIG={
+  publicKey:'PEGA_TU_PUBLIC_KEY',
+  serviceId:'PEGA_TU_SERVICE_ID',
+  templateId:'PEGA_TU_TEMPLATE_ID'
+};
+function isEmailJSReady(){
+  return typeof emailjs!=='undefined'
+    && EMAILJS_CONFIG.publicKey && !EMAILJS_CONFIG.publicKey.startsWith('PEGA_')
+    && EMAILJS_CONFIG.serviceId && !EMAILJS_CONFIG.serviceId.startsWith('PEGA_')
+    && EMAILJS_CONFIG.templateId && !EMAILJS_CONFIG.templateId.startsWith('PEGA_');
+}
+async function sendVerificationEmail(toEmail, toName, username, code){
+  if(!isEmailJSReady()){
+    return {ok:false, reason:'not_configured'};
+  }
+  try{
+    emailjs.init({publicKey:EMAILJS_CONFIG.publicKey});
+    await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+      to_email:toEmail,
+      to_name:toName,
+      username:'@'+username,
+      otp_code:code
+    });
+    return {ok:true};
+  }catch(err){
+    return {ok:false, reason:err?.text||err?.message||'Error al enviar'};
+  }
+}
+
+const STORE_KEY='rewild_state_v7';
 const SAMPLE_CLOSET=[
   {id:1,n:'Camisa de lino crema',c:'Tops',size:'M',u:14,price:55,fabric:'Lino',img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=75'},
   {id:2,n:'Chompa verde salvia',c:'Tops',size:'S',u:2,price:65,fabric:'Lana',img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=75'},
@@ -1031,6 +1129,7 @@ const DEFAULT_STATE={
   account:null, /* {email, pass, verified, code} */
   profile:{
     name:'Usuario',
+    username:'usuario',
     district:'Surco, Lima',
     bio:'Consumo consciente',
     birth:'',
@@ -1090,40 +1189,59 @@ $$('[data-eye]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,h=i.
 /* REGISTRO CON NACIMIENTO, TELÉFONO Y CÓDIGO DE VALIDACIÓN */
 function genCode(){return String(Math.floor(100000+Math.random()*900000))}
 
-function openVerifyScreen(){
+function openVerifyScreen(statusMsg){
   $('#verifyEmailText').textContent=state.account?.email||'tu correo';
   $('#verifyErr').textContent='';
-  $('#mailPreviewText').textContent='Pulsa abajo para abrir el correo de validación.';
+  $('#mailStatusText').textContent=statusMsg||'Revisa tu bandeja de entrada o spam.';
   $$('.otp-box').forEach(b=>b.value='');
   show('verify');
   $('.otp-box')?.focus();
 }
 
-$('#signupForm').onsubmit=e=>{
+$('#signupForm').onsubmit=async e=>{
   e.preventDefault();
   const name=$('#sName').value.trim();
+  const username=$('#sUser').value.trim().replace(/^@/,'').toLowerCase();
   const birth=$('#sBirth').value;
   const phone=$('#sPhone').value.replace(/\D/g,'');
   const email=$('#e1').value.trim().toLowerCase();
   const pass=$('#p1').value;
+  const pass2=$('#p1c').value;
   const er=$('#signupErr');
 
   if(name.length<2){er.textContent='Escribe tu nombre.';$('#sName').focus();return}
+  if(!/^[a-z0-9._]{3,20}$/.test(username)){er.textContent='El usuario debe tener 3–20 caracteres (letras, números, . o _ sin espacios).';$('#sUser').focus();return}
   if(!birth){er.textContent='Selecciona tu fecha de nacimiento.';$('#sBirth').focus();return}
   if(!/^9\d{8}$/.test(phone)){er.textContent='Ingresa un celular de Perú válido (9 dígitos, empieza con 9).';$('#sPhone').focus();return}
   if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Escribe un correo electrónico válido.';$('#e1').focus();return}
   if(pass.length<6){er.textContent='La contraseña debe tener al menos 6 caracteres.';$('#p1').focus();return}
+  if(pass!==pass2){er.textContent='Las contraseñas no coinciden. Verifica ambos campos.';$('#p1c').focus();return}
 
   er.textContent='';
   const code=genCode();
-  state.account={email,pass,verified:false,code};
+  state.account={email,username,pass,verified:false,code};
   state.profile.name=name;
+  state.profile.username=username;
   state.profile.birth=birth;
   state.profile.phone='+51 '+phone;
   state.profile.email=email;
   saveState();
-  openVerifyScreen();
-  toast('Correo de validación enviado a '+email);
+
+  const btn=$('#signupForm button[type=submit]');
+  const prevTxt=btn.textContent;
+  btn.disabled=true;btn.textContent='Enviando correo...';
+  const res=await sendVerificationEmail(email, name, username, code);
+  btn.disabled=false;btn.textContent=prevTxt;
+
+  if(res.ok){
+    openVerifyScreen('Enviamos el código real a '+email+'. Revisa tu bandeja de entrada o spam.');
+    toast('Correo de validación enviado a '+email);
+  }else if(res.reason==='not_configured'){
+    openVerifyScreen('Falta pegar tus 3 claves de EmailJS en index.html para enviar correos reales.');
+    $('#verifyErr').textContent='Configura EMAILJS_CONFIG en index.html para activar el envío real a tu correo.';
+  }else{
+    openVerifyScreen('No se pudo enviar el correo ('+res.reason+'). Intenta reenviar.');
+  }
 };
 
 /* OTP cajas con salto automático */
@@ -1142,32 +1260,20 @@ otpBoxes.forEach((box,idx)=>{
   };
 });
 
-$('#btnShowMail').onclick=()=>{
-  if(!state.account)return;
-  openModal(`
-    <span class="soft-pill" style="margin-bottom:8px">Correo de validación · REWILD</span>
-    <h3>Confirma tu cuenta</h3>
-    <p class="sub" style="margin:6px 0 12px">Para: <strong>${state.account.email}</strong></p>
-    <div style="background:var(--forest);color:var(--cream);border-radius:18px;padding:18px;text-align:center;margin-bottom:14px">
-      <div style="font-size:.76rem;opacity:.85;margin-bottom:4px">Tu código de verificación</div>
-      <div style="font-family:monospace;font-size:1.9rem;font-weight:700;letter-spacing:.22em;color:var(--yellow)">${state.account.code}</div>
-    </div>
-    <button type="button" class="btn" id="autoFillCode">Pegar código y validar</button>
-    <button type="button" class="link" style="display:block;margin:8px auto 0" id="closeMailModal">Cerrar</button>
-  `);
-  $('#autoFillCode').onclick=()=>{
-    state.account.code.split('').forEach((ch,i)=>{if(otpBoxes[i])otpBoxes[i].value=ch});
-    closeModal();
-    toast('Código pegado. Pulsa "Confirmar e ingresar"');
-  };
-  $('#closeMailModal').onclick=closeModal;
-};
-
-$('#btnResendCode').onclick=()=>{
+$('#btnResendCode').onclick=async()=>{
   if(!state.account)return;
   state.account.code=genCode();
   saveState();
-  toast('Nuevo código enviado a '+state.account.email);
+  const res=await sendVerificationEmail(state.account.email, state.profile.name, state.profile.username||'usuario', state.account.code);
+  if(res.ok){
+    $('#verifyErr').textContent='';
+    $('#mailStatusText').textContent='Nuevo código enviado a '+state.account.email+'.';
+    toast('Nuevo código enviado a tu correo');
+  }else if(res.reason==='not_configured'){
+    $('#verifyErr').textContent='Configura EMAILJS_CONFIG en index.html para enviar correos reales.';
+  }else{
+    $('#verifyErr').textContent='Error al reenviar: '+res.reason;
+  }
 };
 
 $('#verifyForm').onsubmit=e=>{
@@ -1839,6 +1945,7 @@ function drawProfile(){
   const sz=p.sizes||{tops:'M',bottoms:'28',shoes:'38'};
   $('#profAvatar').textContent=(p.name||'R').charAt(0).toUpperCase();
   $('#profName').textContent=p.name||'Mi Perfil';
+  $('#profHandle').textContent='@'+(p.username||'usuario');
   $('#profMeta').textContent=(p.district||'Lima')+(p.bio?' · '+p.bio:'');
   $('#headerDistrict').textContent=p.district||'Lima, PE';
 
@@ -1921,7 +2028,10 @@ $('#btnEditProfile').onclick=()=>{
   openModal(`
     <h3>Editar perfil</h3>
     <form id="profForm">
-      <label for="pfName">Nombre</label><input id="pfName" required value="${state.profile.name||''}">
+      <div class="row">
+        <div><label for="pfName">Nombre</label><input id="pfName" required value="${state.profile.name||''}"></div>
+        <div><label for="pfUser">Usuario (@)</label><input id="pfUser" required maxlength="20" value="${state.profile.username||''}"></div>
+      </div>
       <label for="pfDist">Distrito (Lima / Perú)</label><input id="pfDist" required value="${state.profile.district||''}">
       <div class="row">
         <div><label for="pfBirth">Nacimiento</label><input id="pfBirth" type="date" value="${state.profile.birth||''}"></div>
@@ -1934,6 +2044,8 @@ $('#btnEditProfile').onclick=()=>{
   $('#profForm').onsubmit=e=>{
     e.preventDefault();
     state.profile.name=$('#pfName').value.trim()||'Usuario';
+    const u=$('#pfUser').value.trim().replace(/^@/,'').toLowerCase();
+    if(/^[a-z0-9._]{3,20}$/.test(u))state.profile.username=u;
     state.profile.district=$('#pfDist').value.trim()||'Lima';
     state.profile.birth=$('#pfBirth').value;
     const ph=$('#pfPhone').value.replace(/\D/g,'');
