@@ -828,6 +828,63 @@ nav button{font-size:.72rem}
   margin-top:6px;font-size:.76rem;color:var(--muted);flex-wrap:wrap;
 }
 
+
+/* ====== MEJORAS FINALES: ÍCONOS CABECERA GRANDES, CHAT AMPLIO Y NOTAS DE VOZ ====== */
+.icon-btn{
+  width:48px !important;height:48px !important;font-size:1.3rem !important;
+}
+.icon-btn .dot-badge{
+  min-width:20px;height:20px;font-size:.7rem;top:-3px;right:-3px;
+}
+.chat-box{
+  max-height:360px !important;min-height:240px;padding:15px !important;gap:11px !important;
+}
+.chat-audio-btn{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  border:1px solid rgba(255,255,255,.85);background:rgba(107,143,113,.2);color:var(--forest);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;cursor:pointer;
+  transition:all .18s var(--spring);
+}
+.chat-audio-btn:hover{background:var(--forest);color:var(--cream)}
+.chat-audio-btn.rec{
+  background:var(--danger);color:#fff;animation:pulseRec 1s infinite;
+}
+@keyframes pulseRec{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.msg audio{width:210px;max-width:100%;height:36px;display:block;margin-top:4px;border-radius:99px}
+
+
+/* ====== DISEÑO RESPONSIVE DESKTOP + MOBILE (MAPA AL LADO Y MODALES AMPLIOS) ====== */
+.addr-split{
+  display:grid;grid-template-columns:1fr;gap:14px;align-items:stretch;
+}
+.addr-map-col{display:flex;flex-direction:column}
+.addr-map-col .map-picker-box{height:220px;flex:1}
+
+@media(min-width:740px){
+  .sheet.wide{max-width:860px;padding:24px 26px 26px}
+  .addr-split{
+    grid-template-columns:1fr 1.15fr;gap:22px;align-items:stretch;
+  }
+  .addr-map-col .map-picker-box{min-height:360px;height:100%}
+  .checkout-split{
+    display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;
+  }
+}
+@media(min-width:960px){
+  #app{max-width:1060px;padding:20px 28px 116px}
+  .app-header{margin:-20px -28px 18px;padding:14px 28px 12px}
+  .impact-strip{gap:14px}
+  .prod-grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .profile-hero{
+    flex-direction:row;text-align:left;justify-content:space-between;padding:22px 26px;gap:20px;
+  }
+  .profile-hero-left{display:flex;align-items:center;gap:18px}
+  .profile-hero .avatar-wrap{margin-bottom:0}
+  .profile-hero-info{text-align:left}
+  .profile-hero-info > div{justify-content:flex-start !important}
+  .fab{right:max(28px, calc(50% - 500px))}
+}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1234,17 +1291,21 @@ nav button{font-size:.72rem}
   <!-- MÓDULO 5: PERFIL CENTRADO + DIRECCIONES + PAGOS + TALLAS + AJUSTES -->
   <section data-m="profile" hidden>
     <div class="profile-hero">
-      <div class="avatar-wrap" id="avatarUploadTrigger" title="Toca para cambiar foto de perfil">
-        <div class="avatar" id="profAvatar">R</div>
-        <span class="avatar-cam" aria-hidden="true">📷</span>
-        <input type="file" id="avatarFile" accept="image/*" hidden>
+      <div class="profile-hero-left">
+        <div class="avatar-wrap" id="avatarUploadTrigger" title="Toca para cambiar foto de perfil">
+          <div class="avatar" id="profAvatar">R</div>
+          <span class="avatar-cam" aria-hidden="true">📷</span>
+          <input type="file" id="avatarFile" accept="image/*" hidden>
+        </div>
+        <div class="profile-hero-info">
+          <div style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap">
+            <h2 id="profName" style="font-size:1.4rem">Mi Perfil</h2>
+            <span class="verified-pill">✓ Verificado</span>
+          </div>
+          <span class="user-handle" id="profHandle">@usuario</span>
+          <p class="sub" id="profMeta" style="margin-top:3px">Surco, Lima</p>
+        </div>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap">
-        <h2 id="profName" style="font-size:1.4rem">Mi Perfil</h2>
-        <span class="verified-pill">✓ Verificado</span>
-      </div>
-      <span class="user-handle" id="profHandle">@usuario</span>
-      <p class="sub" id="profMeta" style="margin-top:3px">Surco, Lima</p>
       <button type="button" class="btn btn-sm btn-soft" style="margin-top:10px" id="btnEditProfile">Editar perfil</button>
     </div>
 
@@ -2518,8 +2579,8 @@ function openCheckoutModal(x){
 function openInboxModal(){
   const ids=Object.keys(state.chats||{});
   openModal(`
-    <div class="top-row" style="margin-bottom:10px">
-      <h3>Mensajes</h3>
+    <div class="top-row" style="margin-bottom:12px">
+      <h2>Mensajes</h2>
       <span class="soft-pill">${ids.length} chats</span>
     </div>
     ${ids.length ? ids.map(id=>{
@@ -2536,8 +2597,8 @@ function openInboxModal(){
         <span class="sub">›</span>
       </div>`;
     }).join('') : '<p class="sub">Aún no tienes conversaciones. Escribe a un vendedor desde RE:WILD.</p>'}
-    <button type="button" class="link" style="display:block;margin:8px auto 0" id="closeInbox">Cerrar</button>
-  `);
+    <button type="button" class="link" style="display:block;margin:10px auto 0" id="closeInbox">Cerrar</button>
+  `, true);
   $$('[data-openchat]').forEach(r=>r.onclick=()=>{
     const x=state.secondLifeFeed.find(i=>i.id===+r.dataset.openchat);
     if(x)openChatModal(x);
@@ -2569,6 +2630,7 @@ function generateNaturalReply(txt, x){
   return `¡Perfecto! Cualquier cosa me dices si prefieres coordinar punto medio por ${x.dist} o envío rápido por app.`;
 }
 
+let activeRecorder=null, activeStream=null;
 function openChatModal(x){
   if(!state.chats[x.id]){
     state.chats[x.id]=[{from:'them',text:`¡Hola! Qué gusto saludarte 😊 Sí, ${x.n} (Talla ${x.size}, ${x.color}) sigue disponible en ${x.dist}.`}];
@@ -2581,22 +2643,24 @@ function openChatModal(x){
     box.innerHTML=state.chats[x.id].map(m=>`
       <div class="msg-row ${m.from}">
         ${m.from==='them'?avatarHtml(x.sellerAvatar, sellerName):avatarHtml(state.profile.photo, myName)}
-        <div class="msg ${m.from}">${m.text}</div>
+        <div class="msg ${m.from}">
+          ${m.audio?`<span>🎤 Nota de voz</span><audio controls src="${m.audio}"></audio>`:m.text}
+        </div>
       </div>`).join('')
       + (typing?`<div class="typing-ind">${sellerName} está escribiendo...</div>`:'');
     box.scrollTop=box.scrollHeight;
   };
   openModal(`
-    <div class="top-row" style="margin-bottom:8px">
+    <div class="top-row" style="margin-bottom:10px">
       <div class="chat-head-user">
         ${avatarHtml(x.sellerAvatar, sellerName)}
         <div>
-          <h3 style="font-size:1rem">${sellerName} <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)}</span></h3>
-          <p class="sub" style="font-size:.74rem">${x.n} · Talla ${x.size} · ${x.price>0?'S/ '+x.price:x.mode}</p>
+          <h3 style="font-size:1.12rem">${sellerName} <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)}</span></h3>
+          <p class="sub" style="font-size:.82rem">${x.n} · Talla ${x.size} · ${x.price>0?'S/ '+x.price:x.mode}</p>
         </div>
       </div>
-      <div style="display:flex;gap:5px">
-        <button type="button" class="mini-add" id="readChatVoice" title="Escuchar último mensaje">🔊</button>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="mini-add" id="readChatVoice" title="Escuchar último mensaje" aria-label="Escuchar último mensaje">🔊 Escuchar</button>
         <button type="button" class="mini-add" id="goPayFromChat">💳 Pagar</button>
       </div>
     </div>
@@ -2604,24 +2668,34 @@ function openChatModal(x){
     <div class="quick-replies">
       <button type="button" data-qr="¡Hola! ¿Sigue disponible?">¿Sigue disponible?</button>
       <button type="button" data-qr="¿Aceptas Yape o Plin?">¿Yape/Plin?</button>
-      <button type="button" data-qr="¿Coordinamos envío por inDrive o Uber?">Envío por app</button>
+      <button type="button" data-qr="¿Coordinamos envío por Olva, Shalom o inDrive?">Envío / Courier</button>
       <button type="button" data-qr="¿Quedamos en un punto medio?">Punto medio</button>
     </div>
-    <form id="chatForm" style="display:flex;gap:8px">
-      <input id="chatIn" placeholder="Escribe un mensaje..." required style="flex:1">
+    <form id="chatForm" style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="chat-audio-btn" id="chatMicBtn" aria-label="Grabar y enviar nota de voz" title="Enviar nota de voz">🎤</button>
+      <input id="chatIn" placeholder="Escribe un mensaje o graba un audio..." style="flex:1">
       <button type="submit" class="btn btn-sm">Enviar</button>
     </form>
-    <div class="top-row" style="margin-top:8px">
-      <button type="button" class="link" style="font-size:.8rem" id="chatToInbox">← Todos los chats</button>
-      <button type="button" class="link" style="font-size:.8rem" id="chatClose">Cerrar</button>
+    <p class="sub" id="recStatus" style="font-size:.76rem;margin-top:5px;min-height:1.1em"></p>
+    <div class="top-row" style="margin-top:6px">
+      <button type="button" class="link" style="font-size:.86rem" id="chatToInbox">← Todos los chats</button>
+      <button type="button" class="link" style="font-size:.86rem" id="chatClose">Cerrar</button>
     </div>
-  `);
+  `, true);
   renderMsgs();
+
   $('#readChatVoice').onclick=()=>{
     const msgs=state.chats[x.id]||[];
     const last=msgs[msgs.length-1];
-    if(last)speakNatural((last.from==='them'?sellerName+' dice: ':'Tú dijiste: ')+last.text);
+    if(!last)return;
+    if(last.audio){
+      const auds=$$('#chatBox audio');
+      if(auds.length)auds[auds.length-1].play();
+      return;
+    }
+    speakNatural((last.from==='them'?sellerName+' dice: ':'Tú dijiste: ')+last.text);
   };
+
   const sendText=txt=>{
     if(!txt.trim())return;
     state.chats[x.id].push({from:'me',text:txt.trim()});
@@ -2632,6 +2706,45 @@ function openChatModal(x){
       saveState();renderMsgs(false);
     },850);
   };
+
+  /* Grabación de nota de voz real para accesibilidad */
+  $('#chatMicBtn').onclick=async()=>{
+    const btn=$('#chatMicBtn'), st=$('#recStatus');
+    if(activeRecorder && activeRecorder.state==='recording'){
+      activeRecorder.stop();
+      btn.classList.remove('rec'); btn.textContent='🎤';
+      st.textContent='Enviando audio...';
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      toast('Tu navegador no permite grabar audio desde micrófono');
+      return;
+    }
+    try{
+      activeStream=await navigator.mediaDevices.getUserMedia({audio:true});
+      const chunks=[];
+      activeRecorder=new MediaRecorder(activeStream);
+      activeRecorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data)};
+      activeRecorder.onstop=()=>{
+        activeStream.getTracks().forEach(t=>t.stop());
+        const blob=new Blob(chunks,{type:'audio/webm'});
+        const url=URL.createObjectURL(blob);
+        state.chats[x.id].push({from:'me',audio:url,text:'Nota de voz'});
+        saveState();updateHeaderBars();renderMsgs(true);
+        if($('#recStatus'))$('#recStatus').textContent='';
+        setTimeout(()=>{
+          state.chats[x.id].push({from:'them',text:'¡Recibí tu audio! Claro que sí, coordinamos por acá sin problema 😊'});
+          saveState();renderMsgs(false);
+        },900);
+      };
+      activeRecorder.start();
+      btn.classList.add('rec'); btn.textContent='⏹';
+      st.textContent='🔴 Grabando nota de voz... toca ⏹ para enviar';
+    }catch{
+      toast('Permite el acceso al micrófono para enviar notas de voz');
+    }
+  };
+
   $$('[data-qr]').forEach(b=>b.onclick=()=>sendText(b.dataset.qr));
   $('#chatForm').onsubmit=e=>{e.preventDefault();sendText($('#chatIn').value);$('#chatIn').value=''};
   $('#goPayFromChat').onclick=()=>openCheckoutModal(x);
@@ -2727,6 +2840,22 @@ const PERU_UBIGEO={
 const PERU_DEPTS=Object.keys(PERU_UBIGEO);
 
 let activeAddrMap=null;
+async function reverseGeocodePeru(lat, lng){
+  try{
+    const res=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=es`);
+    if(!res.ok)return null;
+    const data=await res.json();
+    const a=data.address||{};
+    const road=a.road||a.pedestrian||a.residential||a.neighbourhood||'';
+    const num=a.house_number?(' '+a.house_number):'';
+    const street=(road+num).trim() || (data.display_name||'').split(',').slice(0,2).join(',').trim();
+    const distRaw=a.suburb||a.city_district||a.town||a.city||a.municipality||'';
+    return {street, distRaw};
+  }catch{
+    return null;
+  }
+}
+
 function openAddressModal(onDone=null, existing=null){
   const isEdit=!!existing;
   let initDept=(existing && existing.dept && PERU_UBIGEO[existing.dept])?existing.dept:'Lima';
@@ -2742,44 +2871,58 @@ function openAddressModal(onDone=null, existing=null){
   let pickedLng=(existing && typeof existing.lng==='number')?existing.lng:defaultCoords[1];
 
   openModal(`
-    <h3>${isEdit?'Editar dirección':'Agregar nueva dirección'}</h3>
-    <p class="sub" style="margin-bottom:8px">Elige tu departamento, distrito y fija el punto exacto en el mapa.</p>
+    <div class="top-row" style="margin-bottom:10px">
+      <div>
+        <h3>${isEdit?'Editar dirección':'Agregar nueva dirección'}</h3>
+        <p class="sub" style="font-size:.82rem">Al mover el pin en el mapa se actualiza tu dirección automáticamente.</p>
+      </div>
+      <button type="button" class="mini-add" id="closeAddrX">✕</button>
+    </div>
     <form id="addrForm">
-      <div class="row">
+      <div class="addr-split">
+        <!-- COLUMNA IZQUIERDA: FORMULARIO -->
         <div>
-          <label for="aLabel">Etiqueta</label>
-          <select id="aLabel">${['Casa','Trabajo','Universidad','Otro'].map(l=>`<option ${existing&&existing.label===l?'selected':''}>${l}</option>`).join('')}</select>
+          <div class="row">
+            <div>
+              <label for="aLabel">Etiqueta</label>
+              <select id="aLabel">${['Casa','Trabajo','Universidad','Otro'].map(l=>`<option ${existing&&existing.label===l?'selected':''}>${l}</option>`).join('')}</select>
+            </div>
+            <div>
+              <label for="aDept">Departamento</label>
+              <select id="aDept">${PERU_DEPTS.map(d=>`<option value="${d}" ${d===initDept?'selected':''}>${d}</option>`).join('')}</select>
+            </div>
+          </div>
+
+          <label for="aDist">Distrito</label>
+          <select id="aDist"></select>
+
+          <label for="aStreet">Dirección exacta</label>
+          <input id="aStreet" required placeholder="Toca el mapa o escribe Av. / Calle y N°" value="${existing?existing.street:''}">
+
+          <label for="aRef">Referencia (opcional)</label>
+          <input id="aRef" placeholder="Ej. Frente al parque, puerta blanca" value="${existing?existing.ref:''}">
+
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="aDef" ${!existing||existing.isDefault?'checked':''}> Usar como dirección principal</label>
+          <button class="btn" style="margin-top:12px" type="submit">Guardar dirección</button>
         </div>
-        <div>
-          <label for="aDept">Departamento</label>
-          <select id="aDept">${PERU_DEPTS.map(d=>`<option value="${d}" ${d===initDept?'selected':''}>${d}</option>`).join('')}</select>
+
+        <!-- COLUMNA DERECHA (EN DESKTOP): MAPA GRANDE INTERACTIVO -->
+        <div class="addr-map-col">
+          <div class="top-row" style="margin-bottom:6px">
+            <label style="margin:0">Punto exacto en el mapa</label>
+            <button type="button" class="mini-add" id="btnMyGps">📍 Mi ubicación</button>
+          </div>
+          <div id="addrMapBox" class="map-picker-box" aria-label="Mapa para seleccionar punto exacto"></div>
+          <div class="map-coords-bar">
+            <span id="mapGeoStatus">Toca o arrastra el pin para actualizar la dirección</span>
+            <strong id="mapCoordTxt">${pickedLat.toFixed(4)}, ${pickedLng.toFixed(4)}</strong>
+          </div>
         </div>
       </div>
-
-      <label for="aDist">Distrito</label>
-      <select id="aDist"></select>
-
-      <label for="aStreet">Dirección exacta</label>
-      <input id="aStreet" required placeholder="Av. / Calle / Mz. Lt." value="${existing?existing.street:''}">
-
-      <div class="map-picker-wrap">
-        <div class="top-row" style="margin-bottom:5px">
-          <label style="margin:0">Punto exacto en el mapa</label>
-          <button type="button" class="mini-add" id="btnMyGps">📍 Mi ubicación</button>
-        </div>
-        <div id="addrMapBox" class="map-picker-box" aria-label="Mapa para seleccionar punto exacto"></div>
-        <div class="map-coords-bar">
-          <span>Toca o arrastra el pin para mayor precisión</span>
-          <strong id="mapCoordTxt">${pickedLat.toFixed(4)}, ${pickedLng.toFixed(4)}</strong>
-        </div>
-      </div>
-
-      <label for="aRef">Referencia (opcional)</label>
-      <input id="aRef" placeholder="Ej. Frente al parque, puerta blanca" value="${existing?existing.ref:''}">
-      <label class="check"><input type="checkbox" id="aDef" ${!existing||existing.isDefault?'checked':''}> Usar como dirección principal</label>
-      <button class="btn" style="margin-top:10px" type="submit">Guardar dirección</button>
     </form>
-  `);
+  `, true);
+
+  $('#closeAddrX').onclick=closeModal;
 
   const fillDists=(dept, selDist)=>{
     const dists=Object.keys(PERU_UBIGEO[dept].distritos);
@@ -2787,7 +2930,22 @@ function openAddressModal(onDone=null, existing=null){
   };
   fillDists(initDept, initDist);
 
-  /* Inicializar mapa interactivo Leaflet */
+  const matchDistrictFromGeo=(distRaw)=>{
+    if(!distRaw)return;
+    const norm=distRaw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    for(const dept of PERU_DEPTS){
+      for(const d of Object.keys(PERU_UBIGEO[dept].distritos)){
+        const dn=d.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+        if(norm.includes(dn) || dn.includes(norm)){
+          $('#aDept').value=dept;
+          fillDists(dept, d);
+          return;
+        }
+      }
+    }
+  };
+
+  /* Inicializar mapa interactivo Leaflet + actualización automática de dirección */
   setTimeout(()=>{
     if(activeAddrMap){try{activeAddrMap.remove()}catch{} activeAddrMap=null;}
     if(typeof L==='undefined'){
@@ -2801,36 +2959,49 @@ function openAddressModal(onDone=null, existing=null){
     }).addTo(map);
     const marker=L.marker([pickedLat,pickedLng],{draggable:true}).addTo(map);
 
-    const setPin=(lat,lng,pan=false)=>{
+    const setPin=async(lat,lng,pan=false,updateAddress=true)=>{
       pickedLat=lat; pickedLng=lng;
       marker.setLatLng([lat,lng]);
-      if(pan)map.setView([lat,lng],15,{animate:true});
-      const el=$('#mapCoordTxt'); if(el)el.textContent=lat.toFixed(4)+', '+lng.toFixed(4);
+      if(pan)map.setView([lat,lng],16,{animate:true});
+      const cEl=$('#mapCoordTxt'), stEl=$('#mapGeoStatus');
+      if(cEl)cEl.textContent=lat.toFixed(4)+', '+lng.toFixed(4);
+      if(updateAddress){
+        if(stEl)stEl.textContent='Buscando dirección exacta...';
+        const geo=await reverseGeocodePeru(lat,lng);
+        if(geo && geo.street && $('#aStreet')){
+          $('#aStreet').value=geo.street;
+          matchDistrictFromGeo(geo.distRaw);
+          if(stEl)stEl.textContent='✓ Dirección actualizada desde el mapa';
+        }else if(stEl){
+          stEl.textContent='Pin fijado (puedes escribir la calle manualmente)';
+        }
+      }
     };
-    marker.on('dragend',()=>{const p=marker.getLatLng();setPin(p.lat,p.lng,false)});
-    map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng,false));
+
+    marker.on('dragend',()=>{const p=marker.getLatLng();setPin(p.lat,p.lng,false,true)});
+    map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng,false,true));
 
     $('#aDept').onchange=e=>{
       const d=e.target.value;
       const firstDist=Object.keys(PERU_UBIGEO[d].distritos)[0];
       fillDists(d, firstDist);
       const c=PERU_UBIGEO[d].distritos[firstDist]||PERU_UBIGEO[d].coords;
-      setPin(c[0],c[1],true);
+      setPin(c[0],c[1],true,false);
     };
     $('#aDist').onchange=e=>{
       const dept=$('#aDept').value, dist=e.target.value;
       const c=PERU_UBIGEO[dept].distritos[dist]||PERU_UBIGEO[dept].coords;
-      setPin(c[0],c[1],true);
+      setPin(c[0],c[1],true,false);
     };
     $('#btnMyGps').onclick=()=>{
       if(!navigator.geolocation){toast('Tu navegador no soporta GPS');return}
       toast('Ubicando tu punto exacto...');
       navigator.geolocation.getCurrentPosition(
-        pos=>{setPin(pos.coords.latitude,pos.coords.longitude,true);toast('Ubicación exacta marcada en el mapa')},
+        pos=>{setPin(pos.coords.latitude,pos.coords.longitude,true,true);toast('Ubicación marcada en el mapa')},
         ()=>toast('No se pudo obtener el GPS; arrastra el pin manualmente')
       );
     };
-    setTimeout(()=>map.invalidateSize(),180);
+    setTimeout(()=>map.invalidateSize(),200);
   },60);
 
   $('#addrForm').onsubmit=e=>{
