@@ -556,7 +556,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 /* ========== BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE (ESTILO ANDROID) ========== */
 .a11y-fab{
   position:fixed;left:14px;bottom:92px;z-index:40;
-  width:48px;height:48px;border-radius:50%;
+  width:58px;height:58px;border-radius:50%;
   border:1.5px solid rgba(255,255,255,.92);
   background:rgba(30,58,47,.72);color:var(--cream);
   backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
@@ -635,7 +635,7 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
   .side h2{font-size:2.4rem;color:#fff;margin-bottom:8px}
   .side p{color:rgba(246,241,231,.92)}
   .mobile-only{display:none !important}
-  .desk-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:20px}
+  .desk-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:22px}
   .desk-nav button{background:none;border:0;cursor:pointer;font-size:.86rem;color:var(--muted);font-weight:500;padding:6px 10px;border-radius:99px}
   .desk-nav button.active{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:6px}
   .desk-nav button.outline{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);padding:8px 16px;color:var(--forest)}
@@ -675,8 +675,9 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 }
 
 
-.brand-logo-img{height:38px;width:auto;object-fit:contain;display:block}
-.brand-logo-lg{height:58px;width:auto;object-fit:contain;display:block;margin:0 auto}
+.brand-logo-img{height:48px;width:auto;max-width:170px;object-fit:contain;display:block}
+.brand-logo-lg{height:82px;width:auto;max-width:250px;object-fit:contain;display:block;margin:0 auto}
+.auth-brand-top{display:flex;justify-content:center;margin-bottom:14px}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
@@ -686,7 +687,7 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 
 <!-- BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE (VISIBLE EN TODA LA APP Y REGISTRO) -->
 <button type="button" class="a11y-fab" id="a11yFab" aria-label="Menú de accesibilidad (arrastrable)" title="Accesibilidad">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="4.5" r="1.8"/>
     <path d="M5 8.5h14"/>
     <path d="M12 8.5v5.5"/>
@@ -722,24 +723,22 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
     </div>
   </div>
   <div class="form">
+    <div class="auth-brand-top">
+      <img class="brand-logo-lg" src="logos/logo_transparente_rewild.svg" alt="REWILD">
+    </div>
     <div class="desk-nav">
-      <button type="button" class="active" data-go="w">Bienvenida</button>
+      <button type="button" class="active" data-go="w">Bienvenida/o</button>
       <button type="button" data-go="login">Iniciar sesión</button>
       <button type="button" class="outline" data-go="signup">Crear cuenta</button>
-    </div>
-    <div class="center">
-      <img class="brand-logo-lg" src="logos/logo_transparente_rewild.svg" alt="REWILD" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logos/logo_transparente_rewild.svg'}">
-        <svg class="brand-leaf" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
-      </div>
     </div>
     <div class="hero mobile-only">
       <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Prendas naturales" onerror="this.remove()">
       <span class="chip">PRENDAS CON HISTORIA</span>
     </div>
-    <h1 class="center" style="margin:22px 0 8px">Viste de nuevo, consume con propósito.</h1>
-    <p class="center sub" style="margin-bottom:8px">Organiza tu armario, decide mejor antes de comprar e intercambia o vende ropa a precios justos.</p>
+    <h1 class="center" style="margin:12px 0 10px">Viste de nuevo, consume con propósito.</h1>
+    <p class="center sub" style="margin-bottom:14px">Organiza tu armario, decide mejor antes de comprar e intercambia o vende ropa a precios justos.</p>
     <div class="center mobile-only"><div class="pill-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
-    <button class="btn" style="margin-top:14px" data-go="signup">Crear cuenta</button>
+    <button class="btn" style="margin-top:10px" data-go="signup">Crear cuenta</button>
     <button class="glass" style="margin-top:10px" data-go="login">Ya tengo cuenta</button>
   </div>
 </section>
@@ -752,16 +751,17 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
     <div class="side-copy"><h2>Tu ropa merece otra historia.</h2><p>Viste de nuevo, consume con propósito.</p></div>
   </div>
   <div class="form">
+    <div class="auth-brand-top">
+      <img class="brand-logo-lg" style="height:66px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
+    </div>
     <div class="desk-nav">
-      <button type="button" data-go="w">Bienvenida</button>
+      <button type="button" data-go="w">Bienvenida/o</button>
       <button type="button" data-go="login">Iniciar sesión</button>
       <button type="button" class="outline active" data-go="signup">Crear cuenta</button>
     </div>
-    <div class="top-row" style="margin-bottom:8px">
+    <div class="top-row mobile-only" style="margin-bottom:8px">
       <button class="glass" style="width:42px;padding:9px;margin:0" data-go="w" aria-label="Volver">‹</button>
-      <img class="brand-logo-img" src="logos/logo_transparente_rewild.svg" alt="REWILD" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logos/logo_transparente_rewild.svg'}">
-        <svg class="brand-leaf" style="width:18px;height:18px" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
-      </div>
+      <span class="soft-pill">Registro +18</span>
     </div>
     <h1>Crea tu cuenta</h1>
     <p class="sub">Exclusivo para mayores de 18 años en Perú.</p>
@@ -859,16 +859,17 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
     <div class="side-copy"><h2>Tu ropa merece otra historia.</h2><p>Viste de nuevo, consume con propósito.</p></div>
   </div>
   <div class="form">
+    <div class="auth-brand-top">
+      <img class="brand-logo-lg" style="height:66px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
+    </div>
     <div class="desk-nav">
-      <button type="button" data-go="w">Bienvenida</button>
+      <button type="button" data-go="w">Bienvenida/o</button>
       <button type="button" class="active" data-go="login">Iniciar sesión</button>
       <button type="button" class="outline" data-go="signup">Crear cuenta</button>
     </div>
-    <div class="top-row" style="margin-bottom:14px">
+    <div class="top-row mobile-only" style="margin-bottom:10px">
       <button class="glass" style="width:42px;padding:9px;margin:0" data-go="w" aria-label="Volver">‹</button>
-      <img class="brand-logo-img" src="logos/logo_transparente_rewild.svg" alt="REWILD" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logos/logo_transparente_rewild.svg'}">
-        <svg class="brand-leaf" style="width:18px;height:18px" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
-      </div>
+      <span class="soft-pill">Acceso</span>
     </div>
     <h1>Inicia sesión</h1>
     <p class="sub">Bienvenido de nuevo a REWILD</p>
@@ -888,9 +889,7 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 <main class="view" id="app" aria-label="Aplicación REWILD">
   <header class="app-header">
     <div class="top-row">
-      <img class="brand-logo-img" src="logos/logo_transparente_rewild.svg" alt="REWILD" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='logos/logo_transparente_rewild.svg'}">
-        <svg class="brand-leaf" style="width:18px;height:18px" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
-      </div>
+      <img class="brand-logo-img" src="logos/logo_transparente_rewild.svg" alt="REWILD">
       <div style="display:flex;align-items:center;gap:7px">
         <button type="button" class="icon-btn" id="btnHeaderPay" aria-label="Métodos de pago" title="Métodos de pago">💳</button>
         <button type="button" class="icon-btn" id="btnHeaderInbox" aria-label="Mensajes" title="Mensajes tipo Marketplace">
@@ -1257,9 +1256,9 @@ function renderMediaTag(item, controls=false){
 
 /* CONFIGURACIÓN DE CORREO REAL (EmailJS - gratis para GitHub Pages) */
 const EMAILJS_CONFIG={
-  publicKey:'PEGA_TU_PUBLIC_KEY',
-  serviceId:'PEGA_TU_SERVICE_ID',
-  templateId:'PEGA_TU_TEMPLATE_ID'
+  publicKey:'cvvDFgDWQqTEhpRWu',
+  serviceId:'service_rnn6tp9',
+  templateId:'template_r5b421j'
 };
 function isEmailJSReady(){
   return typeof emailjs!=='undefined'
