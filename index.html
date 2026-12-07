@@ -16,30 +16,64 @@
   --yellow:#E8C965;
   --ink:#1E3A2F;
   --muted:#5E7065;
-  --border:#E4DDD0;
+  --border:rgba(255,255,255,.88);
+  --border-soft:#E4DDD0;
   --danger:#B83B52;
   --spring:cubic-bezier(.34,1.56,.64,1);
   --serif:'Fraunces','Recoleta',Georgia,serif;
   --sans:'Poppins',system-ui,-apple-system,sans-serif;
-  --shadow:0 8px 24px rgba(30,58,47,.08);
+  --shadow:0 10px 28px rgba(30,58,47,.08);
+  --font-scale:1;
   color-scheme:light;
 }
+html{font-size:calc(15px * var(--font-scale));height:100%}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
 body{
+  height:100%;
   font-family:var(--sans);
-  background:var(--cream);
+  background:radial-gradient(circle at 12% 10%,rgba(213,138,155,.11),transparent 38%),radial-gradient(circle at 88% 18%,rgba(107,143,113,.13),transparent 42%),var(--cream);
+  background-attachment:fixed;
   color:var(--ink);
-  font-size:14.5px;
+  font-size:1rem;
   line-height:1.45;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
   -webkit-font-smoothing:antialiased;
 }
+/* Modo Alto Contraste (Accesibilidad) */
+body.high-contrast{
+  --cream:#FFFFFF;
+  --surface:#FFFFFF;
+  --ink:#0A1812;
+  --forest:#0C261C;
+  --forest-2:#143B2B;
+  --muted:#2B3A33;
+  --border:#0C261C;
+  --border-soft:#0C261C;
+  background:#FFFFFF !important;
+}
+body.high-contrast .card,
+body.high-contrast .ios-group,
+body.high-contrast .prod-card,
+body.high-contrast .stat-card,
+body.high-contrast .profile-head,
+body.high-contrast .glass,
+body.high-contrast input,
+body.high-contrast select{
+  background:#fff !important;
+  border:2px solid #0C261C !important;
+  color:#0A1812 !important;
+}
+body.high-contrast .btn{
+  background:#0C261C !important;
+  color:#FFFFFF !important;
+  border:2px solid #0C261C !important;
+}
+
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
-h1{font-size:2rem}
-h2{font-size:1.5rem}
-h3{font-size:1.08rem;font-weight:600}
+h1{font-size:1.95rem}
+h2{font-size:1.45rem}
+h3{font-size:1.06rem;font-weight:600}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--rose);outline-offset:2px}
 img{display:block;max-width:100%}
@@ -50,42 +84,72 @@ img{display:block;max-width:100%}
 
 /* Marca REWILD */
 .brand-mark{display:inline-flex;align-items:center;gap:5px;user-select:none}
-.brand-word{font-family:var(--serif);font-weight:600;font-size:1.65rem;color:var(--forest);letter-spacing:-.5px;line-height:1;display:block}
-.brand-arc{display:block;width:90px;height:10px;margin:-1px auto 0}
+.brand-word{font-family:var(--serif);font-weight:600;font-size:1.6rem;color:var(--forest);letter-spacing:-.5px;line-height:1;display:block}
+.brand-arc{display:block;width:88px;height:10px;margin:-1px auto 0}
 .brand-leaf{width:22px;height:22px;margin-top:-12px;margin-left:-3px;flex:none}
 
-/* Botones con respuesta táctil tipo iOS */
+/* Botones Liquid Glass más translúcidos y elegantes */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;border:0;border-radius:18px;padding:13px 16px;
-  background:var(--forest);color:var(--cream);font-weight:500;cursor:pointer;
+  width:100%;border:1px solid rgba(255,255,255,.24);border-radius:24px;padding:13px 18px;
+  background:rgba(30,58,47,.88);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  color:var(--cream);font-weight:500;cursor:pointer;
+  box-shadow:0 8px 22px rgba(30,58,47,.18),inset 0 1px 1px rgba(255,255,255,.28);
   transition:background .2s,transform .22s var(--spring),box-shadow .2s;
 }
-.btn:hover{background:var(--forest-2)}
+.btn:hover{background:rgba(42,79,64,.92)}
 .btn:active{transform:scale(.96)}
-.btn-sm{padding:8px 13px;border-radius:14px;font-size:.8rem;width:auto}
-.btn-soft{background:rgba(107,143,113,.16);color:var(--forest)}
+.btn-sm{padding:8px 14px;border-radius:18px;font-size:.8rem;width:auto}
+.btn-soft{
+  background:rgba(107,143,113,.16);color:var(--forest);
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.8),0 4px 12px rgba(30,58,47,.06);
+}
 .btn-soft:hover{background:rgba(107,143,113,.26)}
-.btn-danger{background:rgba(184,59,82,.12);color:var(--danger)}
-.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-danger{
+  background:rgba(184,59,82,.13);color:var(--danger);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.75);
+}
+.btn-danger:hover{background:rgba(184,59,82,.88);color:#fff}
 
 .glass{
-  background:rgba(255,255,255,.68);
-  border:1px solid rgba(255,255,255,.95);
-  box-shadow:0 3px 12px rgba(30,58,47,.07);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-radius:18px;color:var(--forest);
+  background:rgba(255,255,255,.42);
+  border:1px solid rgba(255,255,255,.86);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),0 6px 20px rgba(30,58,47,.06);
+  backdrop-filter:blur(22px) saturate(160%);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  border-radius:24px;color:var(--forest);
   padding:12px 16px;cursor:pointer;width:100%;font-weight:500;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   margin-bottom:10px;transition:background .2s,transform .2s var(--spring);
 }
-.glass:hover{background:rgba(255,255,255,.94)}
+.glass:hover{background:rgba(255,255,255,.68)}
 .glass:active{transform:scale(.97)}
+
+.icon-btn{
+  position:relative;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.88);
+  background:rgba(255,255,255,.48);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--forest);
+  box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(30,58,47,.07);
+  transition:transform .2s var(--spring),background .2s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.78)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn .dot-badge{
+  position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;padding:0 4px;
+  border-radius:99px;background:var(--rose);color:#fff;font-size:.62rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;
+}
 
 .link{background:none;border:0;font-weight:600;cursor:pointer;color:var(--forest);padding:4px;text-decoration:underline}
 .center{text-align:center}
-.sub{color:var(--muted);font-size:.85rem}
+.sub{color:var(--muted);font-size:.84rem}
 .soft-pill{
   display:inline-flex;align-items:center;gap:5px;
   font-size:.7rem;background:rgba(107,143,113,.16);color:var(--forest);
@@ -93,52 +157,71 @@ img{display:block;max-width:100%}
 }
 .verified-pill{
   display:inline-flex;align-items:center;gap:4px;
-  font-size:.68rem;background:rgba(107,143,113,.2);color:var(--forest);
+  font-size:.68rem;background:rgba(107,143,113,.22);color:var(--forest);
   padding:3px 9px;border-radius:99px;font-weight:600;
 }
 .size-tag{
   display:inline-flex;align-items:center;justify-content:center;
-  font-size:.66rem;font-weight:700;padding:2px 7px;border-radius:7px;
-  background:rgba(30,58,47,.08);color:var(--forest);margin-left:4px;
+  font-size:.66rem;font-weight:700;padding:2px 8px;border-radius:8px;
+  background:rgba(30,58,47,.09);color:var(--forest);
+}
+.color-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:99px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(30,58,47,.12);color:var(--forest);
+}
+.color-dot{
+  width:11px;height:11px;border-radius:50%;border:1px solid rgba(0,0,0,.18);flex:none;display:inline-block;
+}
+.rating-pill{
+  display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:600;
+  color:#7a5b00;background:rgba(232,201,101,.32);padding:2px 8px;border-radius:99px;
 }
 
 /* Inputs */
 label{display:block;font-weight:500;font-size:.8rem;margin:10px 0 4px}
 input,select,textarea{
-  width:100%;padding:11px 14px;border-radius:15px;
-  border:1px solid var(--border);background:var(--surface);
+  width:100%;padding:11px 14px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.64);
+  box-shadow:inset 0 1px 2px rgba(30,58,47,.05),0 2px 8px rgba(30,58,47,.03);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   transition:border-color .15s,box-shadow .15s;
 }
 input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 0 3px rgba(107,143,113,.16);outline:none}
 .pw{position:relative}
-.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;cursor:pointer;font-size:.78rem;color:var(--muted)}
+.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;padding:8px;cursor:pointer;font-size:.76rem;color:var(--muted)}
 .phone-wrap{display:flex;gap:8px;align-items:center}
 .phone-prefix{
-  flex:none;padding:11px 12px;border-radius:15px;border:1px solid var(--border);
-  background:rgba(107,143,113,.1);font-weight:600;font-size:.84rem;color:var(--forest);
+  flex:none;padding:11px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.85);
+  background:rgba(107,143,113,.14);font-weight:600;font-size:.84rem;color:var(--forest);
 }
-.err{color:#a12c42;font-size:.82rem;min-height:1.2em;margin-top:6px}
+.err{color:#a12c42;font-size:.8rem;min-height:1.2em;margin-top:6px}
 
-/* Verificación OTP tipo iOS */
+/* Barra selectora de color (Accesible con nombre + swatch) */
+.color-bar{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.color-bar::-webkit-scrollbar{display:none}
+.color-opt{
+  flex:none;display:inline-flex;align-items:center;gap:6px;
+  padding:6px 11px;border-radius:99px;border:1.5px solid rgba(30,58,47,.12);
+  background:rgba(255,255,255,.72);cursor:pointer;font-size:.75rem;font-weight:500;
+  transition:all .18s var(--spring);
+}
+.color-opt.on{border-color:var(--forest);background:var(--forest);color:var(--cream)}
+.color-opt .color-dot{width:13px;height:13px}
+
+/* Verificación OTP */
 .otp-row{display:flex;gap:8px;justify-content:center;margin:18px 0 12px}
 .otp-box{
   width:46px;height:54px;text-align:center;font-size:1.35rem;font-weight:600;
-  border-radius:16px;border:1.5px solid var(--border);background:#fff;
+  border-radius:20px;border:1.5px solid rgba(255,255,255,.92);background:rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(30,58,47,.06);
   transition:border-color .18s,transform .18s var(--spring);
 }
 .otp-box:focus{border-color:var(--forest);transform:translateY(-2px)}
-.verify-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:24px;
-  padding:22px 18px;margin-top:16px;box-shadow:var(--shadow);
-}
-.mail-banner{
-  background:rgba(232,201,101,.24);border:1px solid rgba(232,201,101,.7);
-  border-radius:16px;padding:11px 13px;margin:12px 0;font-size:.8rem;color:var(--forest);
-}
 
 /* Hero editorial */
 .hero{
-  height:275px;border-radius:145px 145px 28px 28px;margin:16px 0;
+  height:270px;border-radius:145px 145px 28px 28px;margin:16px 0;
   position:relative;overflow:hidden;
   background:linear-gradient(160deg,#d9cdb2 0 38%,#6B8F71 38% 65%,#b98a8f 65%);
   box-shadow:0 12px 28px rgba(30,58,47,.12);
@@ -146,8 +229,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 .hero img,.side img{width:100%;height:100%;object-fit:cover}
 .chip{
   position:absolute;left:14px;bottom:14px;font-size:.68rem;letter-spacing:.07em;
-  padding:7px 14px;border-radius:99px;background:rgba(246,241,231,.86);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  padding:7px 14px;border-radius:99px;background:rgba(246,241,231,.82);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   border:1px solid rgba(255,255,255,.92);color:var(--forest);font-weight:600;z-index:2;
 }
 .side,.desk-nav{display:none}
@@ -156,46 +239,65 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 .pill-dots span.on{width:18px;background:var(--forest)}
 
 /* App Shell */
-#app{padding-bottom:108px}
+#app{padding-bottom:112px}
 .app-header{
   position:sticky;top:0;z-index:4;
-  background:rgba(246,241,231,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  margin:-20px -18px 14px;padding:14px 18px 10px;border-bottom:1px solid rgba(228,221,208,.7);
+  background:rgba(246,241,231,.78);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  margin:-20px -18px 14px;padding:12px 18px 10px;border-bottom:1px solid rgba(255,255,255,.7);
 }
-.top-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.search-bar{margin-top:10px;position:relative;display:flex;align-items:center}
-.search-bar input{padding:10px 14px 10px 38px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:.85rem}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.addr-bar{
+  margin-top:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:7px 12px;border-radius:16px;background:rgba(255,255,255,.52);
+  border:1px solid rgba(255,255,255,.88);font-size:.76rem;cursor:pointer;
+}
+.addr-bar strong{color:var(--forest)}
+.search-bar{margin-top:8px;position:relative;display:flex;align-items:center}
+.search-bar input{padding:9px 14px 9px 38px;border-radius:99px;background:rgba(255,255,255,.76);font-size:.84rem}
 .search-bar svg{position:absolute;left:13px;width:16px;height:16px;color:var(--muted);pointer-events:none}
+
+/* Superficies Liquid Glass */
+.card,.ios-group,.verify-card,.stat-card,.prod-card,.pause-item,.del-opt{
+  border-radius:26px;
+  background:rgba(255,255,255,.54);
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),0 8px 26px rgba(30,58,47,.06);
+  backdrop-filter:blur(18px) saturate(140%);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+}
+.card{padding:16px;margin:12px 0}
+.verify-card{padding:20px 18px;margin-top:16px}
 
 /* Stats */
 .impact-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:11px 8px;text-align:center}
+.stat-card{padding:11px 8px;text-align:center}
 .stat-card strong{display:block;font-family:var(--serif);font-size:1.2rem;color:var(--forest);line-height:1.1}
 .stat-card span{font-size:.69rem;color:var(--muted);display:block;margin-top:2px}
 
 /* Banners */
-.promo-banner{
-  background:linear-gradient(125deg,var(--forest) 0%,#2E5747 100%);
-  color:var(--cream);border-radius:22px;padding:15px 16px;margin-bottom:14px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  box-shadow:var(--shadow);
+.promo-banner,.loyalty-card,.out{
+  background:linear-gradient(125deg,rgba(30,58,47,.94) 0%,rgba(46,87,71,.92) 100%);
+  color:var(--cream);border-radius:28px;padding:16px;margin-bottom:14px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 12px 28px rgba(30,58,47,.16);
 }
-.promo-banner h3{color:var(--yellow);font-size:1.02rem;margin-bottom:3px}
+.promo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.promo-banner h3,.loyalty-card h3,.out h3{color:var(--yellow);margin-bottom:3px}
 .promo-banner p{font-size:.76rem;opacity:.9}
-.promo-banner button{flex:none;background:var(--cream);color:var(--forest);border:0;border-radius:99px;padding:9px 14px;font-size:.78rem;font-weight:600;cursor:pointer;transition:transform .2s var(--spring)}
-.promo-banner button:active{transform:scale(.94)}
+.promo-banner button{flex:none;background:rgba(246,241,231,.92);color:var(--forest);border:0;border-radius:99px;padding:9px 14px;font-size:.78rem;font-weight:600;cursor:pointer}
+.out{margin-top:14px}
+.out .glass{color:var(--forest);background:rgba(246,241,231,.9);margin-bottom:0}
 
 .fair-banner{
-  background:rgba(107,143,113,.13);border:1px solid rgba(107,143,113,.3);
-  border-radius:18px;padding:12px 14px;margin-bottom:12px;
+  background:rgba(107,143,113,.13);border:1px solid rgba(255,255,255,.8);
+  border-radius:22px;padding:12px 14px;margin-bottom:12px;
 }
 .fair-banner strong{font-size:.84rem;color:var(--forest);display:block;margin-bottom:2px}
 .fair-banner span{font-size:.75rem;color:var(--muted);display:block}
 
 /* Empty state armario */
 .empty-box{
-  grid-column:1/-1;text-align:center;padding:28px 18px;border-radius:22px;
-  background:var(--surface);border:1.5px dashed #cfc6b4;
+  grid-column:1/-1;text-align:center;padding:28px 18px;border-radius:26px;
+  background:rgba(255,255,255,.52);border:1.5px dashed rgba(107,143,113,.5);
 }
 .empty-box h3{margin-bottom:6px}
 .empty-box p{margin-bottom:14px}
@@ -205,34 +307,31 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 .chips-scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:8px 0 10px;scrollbar-width:none}
 .chips-scroll::-webkit-scrollbar{display:none}
 .pill{
-  flex:none;border:1px solid var(--border);background:var(--surface);
-  border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.8rem;font-weight:500;
+  flex:none;border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.56);
+  backdrop-filter:blur(12px);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.79rem;font-weight:500;
   color:var(--forest);transition:all .18s var(--spring);
 }
 .pill:active{transform:scale(.94)}
 .pill[aria-pressed=true],.pill.on{background:var(--forest);color:var(--cream);border-color:var(--forest)}
 
-.filter-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:12px}
-.filter-bar-row select{width:auto;padding:6px 12px;border-radius:99px;font-size:.78rem;background:#fff}
+.filter-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.filter-bar-row select{width:auto;padding:6px 12px;border-radius:99px;font-size:.77rem}
 
 /* Grid visual */
 .prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.prod-card{
-  background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;
-  cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s;display:flex;flex-direction:column;
-}
+.prod-card{overflow:hidden;cursor:pointer;transition:transform .2s var(--spring),box-shadow .2s;display:flex;flex-direction:column}
 .prod-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
 .prod-card:active{transform:scale(.98)}
 .prod-img{position:relative;aspect-ratio:4/5;background:#e8e1d3;overflow:hidden}
 .prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .prod-card:hover .prod-img img{transform:scale(1.04)}
 .badge-top{
-  position:absolute;top:9px;left:9px;font-size:.64rem;font-weight:600;
-  padding:4px 9px;border-radius:99px;background:rgba(246,241,231,.92);color:var(--forest);
-  backdrop-filter:blur(6px);
+  position:absolute;top:9px;left:9px;font-size:.63rem;font-weight:600;
+  padding:4px 9px;border-radius:99px;background:rgba(246,241,231,.88);color:var(--forest);
+  backdrop-filter:blur(8px);
 }
 .badge-size-img{
-  position:absolute;top:9px;right:9px;font-size:.65rem;font-weight:700;
+  position:absolute;top:9px;right:9px;font-size:.64rem;font-weight:700;
   padding:3px 8px;border-radius:9px;background:rgba(30,58,47,.82);color:var(--cream);
   backdrop-filter:blur(6px);
 }
@@ -245,40 +344,30 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 }
 .prod-body{padding:10px 11px 12px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .prod-title{font-weight:600;font-size:.84rem;line-height:1.25;margin-bottom:3px}
-.prod-meta{font-size:.72rem;color:var(--muted)}
+.prod-meta{font-size:.71rem;color:var(--muted);display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .price-line{display:flex;align-items:baseline;gap:6px;margin-top:6px}
 .price-now{font-weight:700;font-size:.94rem;color:var(--forest)}
 .price-old{font-size:.71rem;color:var(--muted);text-decoration:line-through}
-.prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid rgba(228,221,208,.7)}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:7px;border-top:1px solid rgba(30,58,47,.08)}
 .cpu-tag{font-size:.7rem;font-weight:600;color:var(--forest)}
 .mini-add{
-  border:0;background:rgba(107,143,113,.18);color:var(--forest);
-  border-radius:99px;padding:4px 9px;font-size:.69rem;font-weight:600;cursor:pointer;
+  border:1px solid rgba(255,255,255,.75);background:rgba(107,143,113,.18);color:var(--forest);
+  border-radius:99px;padding:4px 10px;font-size:.69rem;font-weight:600;cursor:pointer;
   transition:all .16s var(--spring);
 }
 .mini-add:hover{background:var(--forest);color:var(--cream)}
-.mini-add:active{transform:scale(.92)}
 
-/* Tarjetas generales y resultados */
-.card{border-radius:20px;padding:16px;background:var(--surface);border:1px solid var(--border);margin:12px 0}
-.out{background:var(--forest);color:var(--cream);border-radius:22px;padding:16px;margin-top:14px}
-.out h3{color:var(--yellow);margin-bottom:4px}
-.out .glass{color:var(--forest);background:rgba(246,241,231,.92);margin-bottom:0}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
-
 .fair-box{
-  border-radius:14px;padding:10px 12px;margin-top:10px;font-size:.8rem;
+  border-radius:18px;padding:10px 12px;margin-top:10px;font-size:.8rem;
   background:rgba(107,143,113,.15);color:var(--forest);border:1px solid rgba(107,143,113,.3);
 }
 .fair-box.warn{background:rgba(213,138,155,.18);color:#7e2336;border-color:rgba(213,138,155,.45)}
 
 /* Lista de pausa 48h */
-.pause-item{
-  display:flex;gap:12px;align-items:center;background:var(--surface);
-  border:1px solid var(--border);border-radius:18px;padding:11px;margin-top:10px;
-}
-.pause-thumb{width:52px;height:60px;border-radius:12px;background:#e6dfd1;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.pause-item{display:flex;gap:12px;align-items:center;padding:11px;margin-top:10px}
+.pause-thumb{width:52px;height:60px;border-radius:14px;background:#e6dfd1;flex:none;display:flex;align-items:center;justify-content:center;font-size:1.2rem;overflow:hidden}
 .pause-info{flex:1;min-width:0}
 .timer-badge{display:inline-block;font-size:.68rem;font-weight:600;color:#8a2c3e;background:rgba(213,138,155,.22);padding:2px 8px;border-radius:99px;margin-top:3px}
 
@@ -288,182 +377,239 @@ input:focus,select:focus,textarea:focus{border-color:var(--sage);box-shadow:0 0 
 .bar{height:8px;border-radius:8px;background:#e3dccb;overflow:hidden;margin:10px 0 5px}
 .bar i{display:block;height:100%;background:var(--sage);width:0;transition:width .35s var(--spring)}
 
-/* Chat tipo Marketplace */
+/* Chat tipo Marketplace / Messenger */
 .chat-box{
-  background:#fff;border:1px solid var(--border);border-radius:18px;
-  padding:12px;max-height:210px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px;
+  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.92);border-radius:22px;
+  padding:12px;max-height:220px;overflow-y:auto;margin:10px 0;display:flex;flex-direction:column;gap:8px;
 }
-.msg{max-width:85%;padding:9px 12px;border-radius:15px;font-size:.82rem;line-height:1.35}
-.msg.them{align-self:flex-start;background:var(--cream);color:var(--forest);border-bottom-left-radius:4px}
-.msg.me{align-self:flex-end;background:var(--forest);color:var(--cream);border-bottom-right-radius:4px}
+.msg{max-width:85%;padding:9px 13px;border-radius:18px;font-size:.82rem;line-height:1.35}
+.msg.them{align-self:flex-start;background:var(--cream);color:var(--forest);border-bottom-left-radius:5px}
+.msg.me{align-self:flex-end;background:var(--forest);color:var(--cream);border-bottom-right-radius:5px}
 .quick-replies{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .quick-replies button{
-  border:1px solid var(--border);background:var(--surface);border-radius:99px;
+  border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.65);border-radius:99px;
   padding:5px 10px;font-size:.73rem;cursor:pointer;color:var(--forest);
 }
 .quick-replies button:hover{background:var(--forest);color:var(--cream)}
+.inbox-row{
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;
+  background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);
+  margin-bottom:8px;cursor:pointer;transition:transform .16s var(--spring);
+}
+.inbox-row:active{transform:scale(.98)}
 
-/* Opciones de envío */
+/* Opciones de envío y pago */
 .delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
-.del-opt{
-  border:1.5px solid var(--border);background:var(--surface);border-radius:16px;
-  padding:10px;text-align:left;cursor:pointer;transition:all .18s var(--spring);
-}
-.del-opt.on{border-color:var(--forest);background:rgba(107,143,113,.12);transform:scale(1.01)}
-.del-opt strong{display:block;font-size:.83rem;color:var(--forest)}
-.del-opt span{font-size:.71rem;color:var(--muted);display:block;margin-top:2px}
+.del-opt{padding:11px;text-align:left;cursor:pointer;transition:all .18s var(--spring);border:1.5px solid rgba(255,255,255,.88)}
+.del-opt.on{border-color:var(--forest);background:rgba(107,143,113,.16);transform:scale(1.01)}
+.del-opt strong{display:block;font-size:.82rem;color:var(--forest)}
+.del-opt span{font-size:.7rem;color:var(--muted);display:block;margin-top:2px}
 
-/* ========== PERFIL DIDÁCTICO ESTILO IPHONE (iOS) ========== */
-.profile-head{
-  display:flex;align-items:center;gap:14px;background:var(--surface);
-  border:1px solid var(--border);border-radius:24px;padding:16px;margin-bottom:14px;
-  box-shadow:0 4px 16px rgba(30,58,47,.05);
+/* ========== PERFIL CENTRADO (FOTO ARRIBA + NOMBRE ABAJO) + ESTILO IPHONE ========== */
+.profile-hero{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:22px 18px 18px;border-radius:28px;margin-bottom:14px;position:relative;
+  background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 0 1px 1px #fff,0 8px 26px rgba(30,58,47,.06);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 }
+.avatar-wrap{position:relative;cursor:pointer;margin-bottom:10px}
 .avatar{
-  width:62px;height:62px;border-radius:50%;background:var(--forest);color:var(--yellow);
-  font-family:var(--serif);font-size:1.55rem;display:flex;align-items:center;justify-content:center;flex:none;
-  box-shadow:0 4px 12px rgba(30,58,47,.18);
+  width:84px;height:84px;border-radius:50%;background:var(--forest);color:var(--yellow);
+  font-family:var(--serif);font-size:2rem;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;border:3px solid rgba(255,255,255,.92);
+  box-shadow:0 8px 20px rgba(30,58,47,.18);
 }
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar-cam{
+  position:absolute;bottom:0;right:0;width:28px;height:28px;border-radius:50%;
+  background:var(--cream);color:var(--forest);border:2px solid #fff;
+  display:flex;align-items:center;justify-content:center;font-size:.75rem;
+  box-shadow:0 3px 8px rgba(0,0,0,.15);
+}
+.user-handle{font-size:.8rem;color:var(--sage);font-weight:600;display:block;margin-top:2px}
 
-/* Segmented Control deslizante estilo iOS */
+/* Segmented Control deslizante */
 .ios-seg{
-  position:relative;display:grid;grid-template-columns:repeat(3,1fr);
-  background:rgba(30,58,47,.08);padding:4px;border-radius:16px;margin-bottom:14px;
+  position:relative;display:grid;grid-template-columns:repeat(4,1fr);
+  background:rgba(30,58,47,.08);padding:4px;border-radius:20px;margin-bottom:14px;
+  backdrop-filter:blur(12px);
 }
 .ios-seg-thumb{
-  position:absolute;top:4px;bottom:4px;left:4px;width:calc(33.333% - 2.7px);
-  background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(30,58,47,.12);
+  position:absolute;top:4px;bottom:4px;left:4px;width:calc(25% - 2px);
+  background:rgba(255,255,255,.92);border-radius:16px;box-shadow:0 2px 8px rgba(30,58,47,.12);
   transition:transform .32s var(--spring);pointer-events:none;
 }
 .ios-seg button{
-  position:relative;z-index:1;border:0;background:none;padding:9px 4px;
-  font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;border-radius:12px;
-  transition:color .2s;
+  position:relative;z-index:1;border:0;background:none;padding:9px 2px;
+  font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;border-radius:16px;
 }
 .ios-seg button.on{color:var(--forest)}
 
-/* Listas agrupadas estilo Ajustes de iPhone */
-.ios-group{
-  background:var(--surface);border:1px solid var(--border);border-radius:22px;
-  overflow:hidden;margin-bottom:14px;
-}
+.ios-group{overflow:hidden;margin-bottom:14px}
 .ios-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:13px 15px;border-bottom:1px solid rgba(228,221,208,.75);
-  transition:background .15s;
+  padding:13px 15px;border-bottom:1px solid rgba(30,58,47,.07);transition:background .15s;
 }
 .ios-row:last-child{border-bottom:0}
 .ios-row.tap{cursor:pointer}
 .ios-row.tap:active{background:rgba(107,143,113,.1)}
 .ios-row-left{display:flex;align-items:center;gap:11px;min-width:0}
 .ios-ico{
-  width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;
   background:rgba(107,143,113,.16);color:var(--forest);font-size:1rem;flex:none;
 }
-.ios-row-title{font-weight:500;font-size:.88rem;display:block}
-.ios-row-sub{font-size:.74rem;color:var(--muted);display:block}
+.ios-row-title{font-weight:500;font-size:.87rem;display:block}
+.ios-row-sub{font-size:.73rem;color:var(--muted);display:block}
 
 /* Interruptores movibles estilo iPhone */
-.ios-switch{
-  position:relative;width:50px;height:30px;flex:none;cursor:pointer;display:inline-block;
-}
+.ios-switch{position:relative;width:50px;height:30px;flex:none;cursor:pointer;display:inline-block}
 .ios-switch input{opacity:0;width:0;height:0;position:absolute}
-.ios-track{
-  position:absolute;inset:0;border-radius:99px;background:#d6cfc1;
-  transition:background .25s ease;
-}
+.ios-track{position:absolute;inset:0;border-radius:99px;background:#d6cfc1;transition:background .25s ease}
 .ios-track::before{
   content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;
-  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);
-  transition:transform .3s var(--spring),width .18s ease;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transition:transform .3s var(--spring),width .18s ease;
 }
 .ios-switch:active .ios-track::before{width:28px}
 .ios-switch input:checked + .ios-track{background:var(--sage)}
 .ios-switch input:checked + .ios-track::before{transform:translateX(20px)}
-.ios-switch:active input:checked + .ios-track::before{transform:translateX(16px)}
 
-/* Selector táctil interactivo de tallas */
 .size-picker{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .size-chip{
-  border:1.5px solid var(--border);background:#fff;color:var(--forest);
-  border-radius:12px;padding:7px 12px;font-size:.8rem;font-weight:600;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.88);background:rgba(255,255,255,.7);color:var(--forest);
+  border-radius:14px;padding:7px 12px;font-size:.8rem;font-weight:600;cursor:pointer;
   transition:all .22s var(--spring);
 }
-.size-chip:active{transform:scale(.9)}
-.size-chip.on{
-  background:var(--forest);color:var(--yellow);border-color:var(--forest);
-  transform:translateY(-1px);box-shadow:0 4px 10px rgba(30,58,47,.18);
-}
+.size-chip.on{background:var(--forest);color:var(--yellow);border-color:var(--forest);transform:translateY(-1px)}
 
-.loyalty-card{
-  background:linear-gradient(135deg,var(--forest) 0%,#284E3F 100%);
-  color:var(--cream);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow);
-}
-.loyalty-card h3{color:var(--yellow);margin-bottom:4px}
 .loyalty-steps{display:flex;gap:8px;margin:12px 0 8px}
-.loyalty-dot{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .3s}
+.loyalty-dot{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.22)}
 .loyalty-dot.filled{background:var(--yellow)}
 .coupon-card{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--surface);border:1.5px dashed var(--sage);border-radius:18px;
+  background:rgba(255,255,255,.65);border:1.5px dashed var(--sage);border-radius:20px;
   padding:12px 14px;margin-top:10px;
 }
 .coupon-code{
-  font-family:monospace;font-weight:700;font-size:.86rem;color:var(--forest);
-  background:rgba(232,201,101,.35);padding:4px 9px;border-radius:8px;display:inline-block;margin-top:4px;
+  font-family:monospace;font-weight:700;font-size:.85rem;color:var(--forest);
+  background:rgba(232,201,101,.38);padding:4px 9px;border-radius:8px;display:inline-block;margin-top:4px;
+}
+.size-guide{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:8px}
+.size-guide th,.size-guide td{padding:7px 6px;border-bottom:1px solid rgba(30,58,47,.1);text-align:left}
+
+/* ========== MODAL DE PRENDA LADO A LADO (SIN ACHICAR IMAGEN) ========== */
+.modal-bg{
+  position:fixed;inset:0;background:rgba(30,58,47,.42);backdrop-filter:blur(6px);
+  display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px;
+}
+.modal-bg.on{display:flex}
+.sheet{
+  background:rgba(246,241,231,.9);border:1px solid rgba(255,255,255,.94);
+  backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);
+  width:100%;max-width:500px;max-height:90vh;overflow-y:auto;
+  border-radius:34px;padding:18px 18px 22px;box-shadow:0 20px 48px rgba(0,0,0,.22);
+  animation:sheetUp .26s var(--spring);
+}
+.sheet.wide{max-width:780px}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-handle{width:42px;height:4px;border-radius:99px;background:#cfc7b7;margin:0 auto 14px}
+
+.detail-split{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.detail-media{
+  border-radius:24px;overflow:hidden;background:#e6dfd1;aspect-ratio:4/5;max-height:340px;width:100%;
+}
+.detail-media img{width:100%;height:100%;object-fit:cover}
+@media(min-width:680px){
+  .detail-split{grid-template-columns:1fr 1.12fr;gap:22px;align-items:center}
+  .detail-media{max-height:430px;aspect-ratio:4/5}
 }
 
-.size-guide{width:100%;border-collapse:collapse;font-size:.78rem;margin-top:8px}
-.size-guide th,.size-guide td{padding:7px 6px;border-bottom:1px solid var(--border);text-align:left}
-.size-guide th{color:var(--muted);font-weight:600}
+/* Estrellas para calificar vendedor */
+.star-rate{display:inline-flex;gap:4px;margin:6px 0}
+.star-rate button{border:0;background:none;font-size:1.35rem;cursor:pointer;color:#cfc7b7;transition:transform .15s}
+.star-rate button.on{color:#D99E00}
+.star-rate button:hover{transform:scale(1.18)}
+
+/* ========== GUÍA INTERACTIVA DESLIZABLE (ONBOARDING) ========== */
+.guide-track{
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
+  scrollbar-width:none;padding-bottom:6px;
+}
+.guide-track::-webkit-scrollbar{display:none}
+.guide-slide{
+  flex:0 0 100%;scroll-snap-align:center;border-radius:24px;padding:16px;
+  background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.94);
+}
+.guide-mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.guide-mini-card{border-radius:14px;overflow:hidden;background:#e8e1d3;aspect-ratio:3/4;position:relative}
+.guide-mini-card img{width:100%;height:100%;object-fit:cover}
+.guide-mini-card span{
+  position:absolute;left:5px;bottom:5px;font-size:.6rem;font-weight:600;
+  background:rgba(246,241,231,.9);color:var(--forest);padding:2px 6px;border-radius:99px;
+}
+.guide-dots{display:flex;justify-content:center;gap:6px;margin:10px 0 12px}
+.guide-dots i{width:7px;height:7px;border-radius:99px;background:#c9c1b2;transition:all .2s}
+.guide-dots i.on{width:20px;background:var(--forest)}
+
+/* ========== BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE (ESTILO ANDROID) ========== */
+.a11y-fab{
+  position:fixed;left:14px;bottom:92px;z-index:40;
+  width:48px;height:48px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.92);
+  background:rgba(30,58,47,.72);color:var(--cream);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:0 8px 24px rgba(30,58,47,.26),inset 0 1px 1px rgba(255,255,255,.35);
+  display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;
+  transition:transform .2s var(--spring),background .2s;
+}
+.a11y-fab:active{cursor:grabbing;transform:scale(.94)}
+.a11y-panel{
+  position:fixed;left:16px;bottom:148px;z-index:41;width:min(285px,calc(100vw - 32px));
+  border-radius:26px;padding:15px;display:none;
+  background:rgba(246,241,231,.92);border:1px solid rgba(255,255,255,.96);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+  box-shadow:0 16px 40px rgba(30,58,47,.24);
+}
+.a11y-panel.on{display:block;animation:fadeIn .2s ease}
+.a11y-font-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 12px}
+.a11y-font-row button{
+  padding:8px 4px;border-radius:14px;border:1px solid rgba(30,58,47,.16);
+  background:rgba(255,255,255,.75);font-weight:600;font-size:.82rem;cursor:pointer;
+}
+.a11y-font-row button.on{background:var(--forest);color:var(--cream)}
 
 /* Botón flotante + */
 .fab{
   position:fixed;right:max(18px, calc(50% - 220px));bottom:calc(82px + env(safe-area-inset-bottom,0px));
-  width:52px;height:52px;border-radius:50%;border:0;background:var(--forest);color:var(--cream);
+  width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.28);
+  background:rgba(30,58,47,.88);backdrop-filter:blur(14px);color:var(--cream);
   font-size:1.6rem;line-height:1;box-shadow:0 8px 22px rgba(30,58,47,.28);cursor:pointer;
   display:none;align-items:center;justify-content:center;z-index:6;transition:transform .2s var(--spring);
 }
 .fab.on{display:flex}
-.fab:hover{transform:scale(1.06)}
-.fab:active{transform:scale(.92)}
 
 /* Barra inferior flotante */
 nav{
   position:fixed;left:50%;transform:translateX(-50%);
   bottom:calc(12px + env(safe-area-inset-bottom,0px));
   width:min(460px,calc(100% - 18px));display:none;gap:3px;padding:6px;
-  border-radius:28px;background:rgba(246,241,231,.88);border:1px solid #fff;
-  box-shadow:0 10px 30px rgba(30,58,47,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:6;
+  border-radius:34px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.94);
+  box-shadow:inset 0 1px 1px #fff,0 12px 34px rgba(30,58,47,.16);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);z-index:6;
 }
 nav.on{display:flex}
 nav button{
-  flex:1;border:0;background:none;border-radius:20px;padding:7px 2px;
+  flex:1;border:0;background:none;border-radius:26px;padding:7px 2px;
   font-size:.64rem;font-weight:500;cursor:pointer;color:var(--muted);
   display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .22s var(--spring);
 }
-nav button:active{transform:scale(.92)}
 nav button svg{width:18px;height:18px}
 nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 
-/* Bottom Sheet */
-.modal-bg{
-  position:fixed;inset:0;background:rgba(30,58,47,.45);backdrop-filter:blur(4px);
-  display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px;
-}
-.modal-bg.on{display:flex}
-.sheet{
-  background:var(--cream);width:100%;max-width:480px;max-height:89vh;overflow-y:auto;
-  border-radius:26px;padding:18px 18px 22px;box-shadow:0 16px 44px rgba(0,0,0,.22);
-  animation:sheetUp .26s var(--spring);
-}
-@keyframes sheetUp{from{transform:translateY(26px);opacity:.4}to{transform:none;opacity:1}}
-.sheet-handle{width:42px;height:4px;border-radius:99px;background:#cfc7b7;margin:0 auto 14px}
-
 #toast{
   position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
-  background:var(--forest);color:var(--cream);padding:10px 18px;border-radius:99px;
-  font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:92%;text-align:center;
+  background:rgba(30,58,47,.94);color:var(--cream);padding:10px 18px;border-radius:99px;
+  font-size:.82rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;max-width:92%;text-align:center;
 }
 #toast.on{opacity:1}
 
@@ -473,9 +619,9 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
     align-items:center;padding:36px 56px;
   }
   .view.split.on{display:grid}
-  .view.split > .form{max-width:440px;width:100%}
+  .view.split > .form{max-width:450px;width:100%}
   .side{
-    position:relative;min-height:78vh;border-radius:28px;overflow:hidden;color:#fff;
+    position:relative;min-height:78vh;border-radius:30px;overflow:hidden;color:#fff;
     display:flex;flex-direction:column;justify-content:flex-end;padding:36px;
     background:linear-gradient(160deg,#d9cdb2 0 38%,#6B8F71 38% 65%,#b98a8f 65%);
     box-shadow:0 16px 40px rgba(30,58,47,.14);
@@ -487,10 +633,10 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
   .side h2{font-size:2.4rem;color:#fff;margin-bottom:8px}
   .side p{color:rgba(246,241,231,.92)}
   .mobile-only{display:none !important}
-  .desk-nav{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-bottom:22px}
+  .desk-nav{display:flex;align-items:center;justify-content:flex-end;gap:14px;margin-bottom:20px}
   .desk-nav button{background:none;border:0;cursor:pointer;font-size:.86rem;color:var(--muted);font-weight:500;padding:6px 10px;border-radius:99px}
   .desk-nav button.active{color:var(--forest);font-weight:600;text-decoration:underline;text-underline-offset:6px}
-  .desk-nav button.outline{border:1px solid var(--border);background:rgba(255,255,255,.55);padding:8px 16px;color:var(--forest)}
+  .desk-nav button.outline{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);padding:8px 16px;color:var(--forest)}
   #app{max-width:960px}
   .prod-grid{grid-template-columns:repeat(3,1fr);gap:16px}
   .fab{right:max(24px, calc(50% - 460px))}
@@ -498,64 +644,66 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* iOS Liquid Glass refinements */
-.btn{border-radius:24px;box-shadow:0 6px 18px rgba(30,58,47,.18),inset 0 1px 0 rgba(255,255,255,.22)}
-.btn-sm{border-radius:18px}
-.glass{
-  border-radius:24px;
-  background:rgba(255,255,255,.52);
-  border:1px solid rgba(255,255,255,.88);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.9),0 6px 20px rgba(30,58,47,.07);
-  backdrop-filter:blur(20px) saturate(150%);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);
+/* Zona visual de subir foto o video en la parte superior */
+.media-upload-box{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;min-height:175px;border-radius:24px;margin-bottom:12px;overflow:hidden;cursor:pointer;
+  background:rgba(255,255,255,.55);border:1.8px dashed rgba(107,143,113,.65);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  text-align:center;padding:16px;transition:all .2s var(--spring);
 }
-input,select,textarea{
-  border-radius:20px;
-  background:rgba(255,255,255,.68);
-  border:1px solid rgba(255,255,255,.92);
-  box-shadow:inset 0 1px 2px rgba(30,58,47,.05),0 2px 8px rgba(30,58,47,.03);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+.media-upload-box:hover{background:rgba(255,255,255,.82);border-color:var(--forest)}
+.media-upload-box:active{transform:scale(.98)}
+.media-upload-box.has-media{border-style:solid;border-color:rgba(255,255,255,.92);padding:0;min-height:205px;background:#e8e1d3}
+.media-upload-box img,.media-upload-box video{width:100%;height:215px;object-fit:cover;display:block}
+.media-upload-change{
+  position:absolute;bottom:10px;right:10px;padding:6px 12px;border-radius:99px;
+  background:rgba(30,58,47,.84);color:var(--cream);font-size:.72rem;font-weight:600;
+  backdrop-filter:blur(8px);pointer-events:none;
 }
-.phone-prefix{border-radius:20px;background:rgba(107,143,113,.14);border:1px solid rgba(255,255,255,.85)}
-.card,.ios-group,.verify-card,.profile-head,.stat-card,.prod-card,.pause-item,.del-opt{
-  border-radius:26px;
-  background:rgba(255,255,255,.58);
-  border:1px solid rgba(255,255,255,.88);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.92),0 8px 26px rgba(30,58,47,.07);
-  backdrop-filter:blur(18px) saturate(140%);
-  -webkit-backdrop-filter:blur(18px) saturate(140%);
+.media-upload-ico{
+  width:46px;height:46px;border-radius:50%;background:rgba(107,143,113,.16);color:var(--forest);
+  display:flex;align-items:center;justify-content:center;font-size:1.35rem;
 }
-.promo-banner,.loyalty-card,.out{
-  border-radius:28px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 12px 28px rgba(30,58,47,.16);
+.prod-img video,.detail-media video{width:100%;height:100%;object-fit:cover;display:block}
+.video-pill{
+  position:absolute;bottom:8px;left:8px;font-size:.63rem;font-weight:700;
+  padding:3px 8px;border-radius:99px;background:rgba(30,58,47,.84);color:var(--cream);
+  backdrop-filter:blur(6px);
 }
-.sheet{
-  border-radius:34px;
-  background:rgba(246,241,231,.88);
-  border:1px solid rgba(255,255,255,.92);
-  backdrop-filter:blur(24px) saturate(150%);
-  -webkit-backdrop-filter:blur(24px) saturate(150%);
-}
-nav{
-  border-radius:34px;
-  background:rgba(255,255,255,.62);
-  border:1px solid rgba(255,255,255,.94);
-  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 12px 34px rgba(30,58,47,.16);
-  backdrop-filter:blur(24px) saturate(160%);
-  -webkit-backdrop-filter:blur(24px) saturate(160%);
-}
-nav button{border-radius:26px}
-.ios-seg{border-radius:20px;background:rgba(30,58,47,.07);backdrop-filter:blur(12px)}
-.ios-seg-thumb{border-radius:16px}
-.otp-box{border-radius:20px;background:rgba(255,255,255,.82);box-shadow:inset 0 1px 1px #fff,0 4px 12px rgba(30,58,47,.06)}
-.user-handle{font-size:.78rem;color:var(--sage);font-weight:600;display:block;margin-top:1px}
 
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<!-- BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE (VISIBLE EN TODA LA APP Y REGISTRO) -->
+<button type="button" class="a11y-fab" id="a11yFab" aria-label="Menú de accesibilidad (arrastrable)" title="Accesibilidad">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="4.5" r="1.8"/>
+    <path d="M5 8.5h14"/>
+    <path d="M12 8.5v5.5"/>
+    <path d="M9 20l3-6 3 6"/>
+  </svg>
+</button>
+<div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Opciones de accesibilidad">
+  <div class="top-row" style="margin-bottom:8px">
+    <h3>Accesibilidad</h3>
+    <button type="button" class="mini-add" id="a11yClose">Cerrar</button>
+  </div>
+  <label style="margin-top:4px">Tamaño de letra</label>
+  <div class="a11y-font-row">
+    <button type="button" data-fscale="0.9">A-</button>
+    <button type="button" data-fscale="1" class="on">Normal</button>
+    <button type="button" data-fscale="1.18">A+</button>
+  </div>
+  <div class="ios-row" style="padding:8px 2px">
+    <div><span class="ios-row-title" style="font-size:.82rem">Alto contraste</span><span class="ios-row-sub">Bordes y textos más nítidos</span></div>
+    <label class="ios-switch"><input type="checkbox" id="a11yContrast"><span class="ios-track"></span></label>
+  </div>
+  <button type="button" class="btn btn-sm" style="width:100%;margin-top:10px" id="a11yReadBtn">🔊 Leer pantalla en voz alta</button>
+</div>
 
 <!-- BIENVENIDA -->
 <section class="view split on" id="w" aria-label="Bienvenida">
@@ -586,7 +734,7 @@ nav button{border-radius:26px}
       <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=800&q=80" alt="Prendas naturales" onerror="this.remove()">
       <span class="chip">PRENDAS CON HISTORIA</span>
     </div>
-    <h1 class="center" style="margin:24px 0 8px">Viste de nuevo, consume con propósito.</h1>
+    <h1 class="center" style="margin:22px 0 8px">Viste de nuevo, consume con propósito.</h1>
     <p class="center sub" style="margin-bottom:8px">Organiza tu armario, decide mejor antes de comprar e intercambia o vende ropa a precios justos.</p>
     <div class="center mobile-only"><div class="pill-dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
     <button class="btn" style="margin-top:14px" data-go="signup">Crear cuenta</button>
@@ -594,7 +742,7 @@ nav button{border-radius:26px}
   </div>
 </section>
 
-<!-- CREAR CUENTA (CON NACIMIENTO, TELÉFONO Y VALIDACIÓN OBLIGATORIA) -->
+<!-- CREAR CUENTA (+18 OBLIGATORIO, @USUARIO, DIRECCIÓN Y DOBLE CONTRASEÑA) -->
 <section class="view split" id="signup" aria-label="Crear cuenta">
   <div class="side">
     <span class="chip">CONSUMO CON PROPÓSITO</span>
@@ -607,7 +755,7 @@ nav button{border-radius:26px}
       <button type="button" data-go="login">Iniciar sesión</button>
       <button type="button" class="outline active" data-go="signup">Crear cuenta</button>
     </div>
-    <div class="top-row" style="margin-bottom:10px">
+    <div class="top-row" style="margin-bottom:8px">
       <button class="glass" style="width:42px;padding:9px;margin:0" data-go="w" aria-label="Volver">‹</button>
       <div class="brand-mark" aria-label="REWILD">
         <div>
@@ -618,24 +766,22 @@ nav button{border-radius:26px}
       </div>
     </div>
     <h1>Crea tu cuenta</h1>
-    <p class="sub">Validaremos tu correo antes de ingresar a la app.</p>
-    <form id="signupForm" novalidate style="margin-top:8px">
+    <p class="sub">Exclusivo para mayores de 18 años en Perú.</p>
+
+    <div class="row" style="margin-top:12px">
+      <button class="glass" type="button" style="margin:0;font-size:.82rem" data-social="Google">Google</button>
+      <button class="glass" type="button" style="margin:0;font-size:.82rem" data-social="Apple">Apple</button>
+    </div>
+    <p class="center sub" style="font-size:.76rem;margin:8px 0 2px">O regístrate con tu correo</p>
+
+    <form id="signupForm" novalidate>
       <div class="row">
-        <div>
-          <label for="sName">Nombre</label>
-          <input id="sName" required placeholder="Tu nombre">
-        </div>
-        <div>
-          <label for="sUser">Usuario (@)</label>
-          <input id="sUser" required maxlength="20" placeholder="ej. luciana_pe">
-        </div>
+        <div><label for="sName">Nombre</label><input id="sName" required placeholder="Tu nombre"></div>
+        <div><label for="sUser">Usuario (@)</label><input id="sUser" required maxlength="20" placeholder="ej. luciana_pe"></div>
       </div>
 
       <div class="row">
-        <div>
-          <label for="sBirth">Fecha de nacimiento</label>
-          <input id="sBirth" type="date" required max="2013-12-31">
-        </div>
+        <div><label for="sBirth">Nacimiento (+18)</label><input id="sBirth" type="date" required></div>
         <div>
           <label for="sPhone">Teléfono (Perú)</label>
           <div class="phone-wrap">
@@ -645,28 +791,33 @@ nav button{border-radius:26px}
         </div>
       </div>
 
+      <div class="row">
+        <div><label for="sDist">Distrito</label><input id="sDist" required placeholder="Ej. Surco, Lima"></div>
+        <div><label for="sAddr">Dirección</label><input id="sAddr" required placeholder="Av. / Calle y N°"></div>
+      </div>
+
       <label for="e1">Correo electrónico</label>
       <input id="e1" type="email" autocomplete="email" required placeholder="nombre@correo.com">
 
       <div class="row">
         <div>
           <label for="p1">Contraseña</label>
-          <div class="pw"><input id="p1" type="password" autocomplete="new-password" required placeholder="Mín. 6 caracteres"><button type="button" data-eye>Ver</button></div>
+          <div class="pw"><input id="p1" type="password" autocomplete="new-password" required placeholder="Mín. 6 caract."><button type="button" data-eye>Ver</button></div>
         </div>
         <div>
-          <label for="p1c">Repetir contraseña</label>
-          <div class="pw"><input id="p1c" type="password" autocomplete="new-password" required placeholder="Repite tu clave"><button type="button" data-eye>Ver</button></div>
+          <label for="p1c">Repetir clave</label>
+          <div class="pw"><input id="p1c" type="password" autocomplete="new-password" required placeholder="Repite clave"><button type="button" data-eye>Ver</button></div>
         </div>
       </div>
 
       <p class="err" id="signupErr" role="alert"></p>
       <button class="btn" type="submit">Enviar correo de validación</button>
     </form>
-    <p class="center sub" style="margin-top:12px">¿Ya tienes cuenta? <button class="link" type="button" data-go="login">Inicia sesión</button></p>
+    <p class="center sub" style="margin-top:10px">¿Ya tienes cuenta? <button class="link" type="button" data-go="login">Inicia sesión</button></p>
   </div>
 </section>
 
-<!-- VERIFICACIÓN DE CORREO (OBLIGATORIA ANTES DE ENTRAR) -->
+<!-- VERIFICACIÓN DE CORREO -->
 <section class="view split" id="verify" aria-label="Verificar correo">
   <div class="side">
     <span class="chip">CUENTA SEGURA</span>
@@ -694,7 +845,6 @@ nav button{border-radius:26px}
         <p class="err center" id="verifyErr" role="alert"></p>
         <button class="btn" type="submit" style="margin-top:6px">Confirmar e ingresar</button>
       </form>
-
       <div class="center" style="margin-top:14px">
         <p class="sub" id="mailStatusText" style="font-size:.78rem;margin-bottom:8px">Revisa tu bandeja de entrada o spam.</p>
         <button type="button" class="link" id="btnResendCode" style="font-size:.82rem">Reenviar código a mi correo</button>
@@ -746,19 +896,30 @@ nav button{border-radius:26px}
     <div class="top-row">
       <div class="brand-mark" aria-label="REWILD">
         <div>
-          <span class="brand-word" style="font-size:1.38rem">REWILD</span>
-          <svg class="brand-arc" style="width:74px" viewBox="0 0 120 14" fill="none" aria-hidden="true"><path d="M6 11C42 2 78 2 114 11" stroke="#D58A9B" stroke-width="3.2" stroke-linecap="round"/></svg>
+          <span class="brand-word" style="font-size:1.35rem">REWILD</span>
+          <svg class="brand-arc" style="width:72px" viewBox="0 0 120 14" fill="none" aria-hidden="true"><path d="M6 11C42 2 78 2 114 11" stroke="#D58A9B" stroke-width="3.2" stroke-linecap="round"/></svg>
         </div>
-        <svg class="brand-leaf" style="width:19px;height:19px" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
+        <svg class="brand-leaf" style="width:18px;height:18px" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 25C10 15 18 9 28 6C26 16 20 22 10 24" fill="#6B8F71"/><path d="M4 26C7 17 12 10 20 5C18 13 13 19 6 24" fill="#84A646"/></svg>
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <span class="soft-pill" id="headerDistrict">Lima, PE</span>
-        <button type="button" class="link" style="font-size:.78rem" id="btnLogout">Salir</button>
+      <div style="display:flex;align-items:center;gap:7px">
+        <button type="button" class="icon-btn" id="btnHeaderPay" aria-label="Métodos de pago" title="Métodos de pago">💳</button>
+        <button type="button" class="icon-btn" id="btnHeaderInbox" aria-label="Mensajes" title="Mensajes tipo Marketplace">
+          💬<span class="dot-badge" id="inboxBadge">2</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnHeaderGuide" aria-label="Guía rápida" title="Guía interactiva">?</button>
+        <button type="button" class="link" style="font-size:.76rem" id="btnLogout">Salir</button>
       </div>
     </div>
+
+    <!-- Barra rápida de dirección y pago estilo PedidosYa / Rappi -->
+    <div class="addr-bar" id="topAddrBar" role="button" tabindex="0">
+      <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📍 <strong id="headerAddrText">Surco, Lima</strong></span>
+      <span class="soft-pill" id="headerPayPill" style="flex:none">Yape / Efectivo</span>
+    </div>
+
     <div class="search-bar" id="searchWrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="globalSearch" type="search" placeholder="Buscar por prenda, talla (S, M, 28, 38) o distrito...">
+      <input id="globalSearch" type="search" placeholder="Buscar por prenda, color (rojo, negro), talla o distrito...">
     </div>
   </header>
 
@@ -805,7 +966,7 @@ nav button{border-radius:26px}
       <div class="row">
         <div>
           <label for="tc">Categoría</label>
-          <select id="tc"><option>Tops</option><option>Bottoms</option><option>Abrigos</option><option>Calzado</option></select>
+          <select id="tc"><option>Tops y Polos</option><option>Vestidos y Enterizos</option><option>Pantalones y Faldas</option><option>Abrigos y Casacas</option><option>Calzado</option><option>Accesorios y Bolsos</option></select>
         </div>
         <div>
           <label for="tm">Motivo</label>
@@ -853,14 +1014,14 @@ nav button{border-radius:26px}
     <div class="top-row" style="margin-bottom:8px">
       <div>
         <h2>RE:WILD</h2>
-        <p class="sub">Compra, vende o intercambia por talla (Perú) con chat y envío.</p>
+        <p class="sub">Compra, vende o intercambia con calificación de vendedor, chat y envío.</p>
       </div>
       <button type="button" class="btn btn-sm" id="btnPublishSL">+ Publicar</button>
     </div>
 
     <div class="fair-banner">
       <strong>Precios justos garantizados</strong>
-      <span>Tope de 30% a 45% sobre el valor nuevo. Filtra por tu talla y pide envío con inDrive, Uber o Yango.</span>
+      <span>Tope de 30% a 45% sobre el valor nuevo. Paga con Yape, Plin, tarjeta o efectivo y coordina por chat.</span>
     </div>
 
     <div class="chips-scroll" id="slFilters" role="group" aria-label="Filtrar RE:WILD"></div>
@@ -868,89 +1029,53 @@ nav button{border-radius:26px}
       <select id="slSizeFilter" aria-label="Filtrar por talla">
         <option value="ALL">Todas las tallas</option>
         <option value="MY">Solo mis tallas</option>
-        <option value="XS">Talla XS</option>
-        <option value="S">Talla S</option>
-        <option value="M">Talla M</option>
-        <option value="L">Talla L</option>
-        <option value="XL">Talla XL</option>
-        <option value="Estándar">Estándar</option>
-        <option value="26">Jean 26</option>
-        <option value="28">Jean 28</option>
-        <option value="30">Jean 30</option>
-        <option value="32">Jean 32</option>
-        <option value="34">Jean 34</option>
-        <option value="36">Calzado 36</option>
-        <option value="37">Calzado 37</option>
-        <option value="38">Calzado 38</option>
-        <option value="39">Calzado 39</option>
-        <option value="40">Calzado 40</option>
-        <option value="41">Calzado 41</option>
-        <option value="42">Calzado 42</option>
+        <option value="XS">Talla XS</option><option value="S">Talla S</option><option value="M">Talla M</option><option value="L">Talla L</option><option value="XL">Talla XL</option><option value="Estándar">Estándar</option>
+        <option value="26">Jean 26</option><option value="28">Jean 28</option><option value="30">Jean 30</option><option value="32">Jean 32</option><option value="34">Jean 34</option>
+        <option value="36">Calzado 36</option><option value="37">Calzado 37</option><option value="38">Calzado 38</option><option value="39">Calzado 39</option><option value="40">Calzado 40</option>
       </select>
-      <button type="button" class="link" style="font-size:.76rem" id="btnSizeGuide">Guía de tallas Perú</button>
+      <select id="slColorFilter" aria-label="Filtrar por color">
+        <option value="ALL">Todos los colores</option>
+      </select>
+      <button type="button" class="link" style="font-size:.75rem" id="btnSizeGuide">Guía tallas</button>
     </div>
     <div class="prod-grid" id="slGrid"></div>
-
-    <form class="card" id="slForm" style="margin-top:16px">
-      <h3>¿Qué conviene hacer con tu prenda?</h3>
-      <p class="sub" style="font-size:.8rem;margin-bottom:6px">Elige su estado actual y te sugerimos la mejor opción.</p>
-      <div class="row">
-        <div>
-          <label for="ss">Estado</label>
-          <select id="ss">
-            <option value="new">Como nueva</option>
-            <option value="good">Buen estado</option>
-            <option value="worn">Desgastada</option>
-            <option value="bad">Dañada</option>
-          </select>
-        </div>
-        <div>
-          <label for="sr">Motivo</label>
-          <select id="sr">
-            <option>No me queda</option>
-            <option>No la uso</option>
-            <option>Cambió mi estilo</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" style="margin-top:12px" type="submit">Ver opciones</button>
-    </form>
-    <div id="slOut" aria-live="polite"></div>
   </section>
 
-  <!-- MÓDULO 5: PERFIL DIDÁCTICO ESTILO IPHONE -->
+  <!-- MÓDULO 5: PERFIL CENTRADO + DIRECCIONES + PAGOS + TALLAS + AJUSTES -->
   <section data-m="profile" hidden>
-    <div class="profile-head">
-      <div class="avatar" id="profAvatar">R</div>
-      <div style="flex:1;min-width:0">
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-          <h2 id="profName" style="font-size:1.3rem">Mi Perfil</h2>
-          <span class="verified-pill" id="profVerifiedBadge">✓ Verificado</span>
-        </div>
-        <span class="user-handle" id="profHandle">@usuario</span>
-        <p class="sub" id="profMeta">Surco, Lima</p>
+    <div class="profile-hero">
+      <div class="avatar-wrap" id="avatarUploadTrigger" title="Toca para cambiar foto de perfil">
+        <div class="avatar" id="profAvatar">R</div>
+        <span class="avatar-cam" aria-hidden="true">📷</span>
+        <input type="file" id="avatarFile" accept="image/*" hidden>
       </div>
-      <button type="button" class="btn btn-sm btn-soft" id="btnEditProfile">Editar</button>
+      <div style="display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap">
+        <h2 id="profName" style="font-size:1.4rem">Mi Perfil</h2>
+        <span class="verified-pill">✓ Verificado</span>
+      </div>
+      <span class="user-handle" id="profHandle">@usuario</span>
+      <p class="sub" id="profMeta" style="margin-top:3px">Surco, Lima</p>
+      <button type="button" class="btn btn-sm btn-soft" style="margin-top:10px" id="btnEditProfile">Editar perfil</button>
     </div>
 
-    <!-- Control segmentado deslizante estilo iPhone -->
     <div class="ios-seg" id="profSeg" role="tablist" aria-label="Secciones de perfil">
       <div class="ios-seg-thumb" id="segThumb"></div>
-      <button type="button" class="on" data-ptab="0" role="tab">Club &amp; Datos</button>
-      <button type="button" data-ptab="1" role="tab">Mis Tallas</button>
-      <button type="button" data-ptab="2" role="tab">Ajustes</button>
+      <button type="button" class="on" data-ptab="0" role="tab">Club</button>
+      <button type="button" data-ptab="1" role="tab">Direcciones</button>
+      <button type="button" data-ptab="2" role="tab">Pagos</button>
+      <button type="button" data-ptab="3" role="tab">Tallas</button>
     </div>
 
-    <!-- SUBPESTAÑA 0: CLUB, CUPONES Y DATOS PERSONALES -->
+    <!-- TAB 0: CLUB, DATOS Y AJUSTES -->
     <div data-ppanel="0">
       <div class="loyalty-card">
         <div class="top-row">
           <h3>Club REWILD · Fidelidad</h3>
           <span class="soft-pill" style="background:rgba(232,201,101,.22);color:var(--yellow)" id="profSoldBadge">0 vendidas</span>
         </div>
-        <p style="font-size:.82rem;opacity:.92">Cada 3 prendas vendidas o intercambiadas desbloqueas un cupón en envíos o prendas RE:WILD.</p>
+        <p style="font-size:.81rem;opacity:.92">Cada 3 prendas vendidas o intercambiadas desbloqueas un cupón en envíos o prendas RE:WILD.</p>
         <div class="loyalty-steps" id="loyaltyDots"></div>
-        <div class="top-row" style="font-size:.76rem;opacity:.85">
+        <div class="top-row" style="font-size:.75rem;opacity:.85">
           <span id="loyaltyProgress">0 / 3 para tu próximo cupón</span>
           <span id="couponTotalCount">0 cupones activos</span>
         </div>
@@ -959,7 +1084,7 @@ nav button{border-radius:26px}
       <div class="ios-group">
         <div class="ios-row">
           <div class="ios-row-left"><span class="ios-ico">🎂</span><div><span class="ios-row-title">Nacimiento</span><span class="ios-row-sub" id="profBirthVal">Sin registrar</span></div></div>
-          <span class="soft-pill" id="profAgeBadge">-- años</span>
+          <span class="soft-pill" id="profAgeBadge">+18</span>
         </div>
         <div class="ios-row">
           <div class="ios-row-left"><span class="ios-ico">📱</span><div><span class="ios-row-title">Teléfono</span><span class="ios-row-sub" id="profPhoneVal">Sin registrar</span></div></div>
@@ -983,55 +1108,62 @@ nav button{border-radius:26px}
         </div>
         <div id="myListings"></div>
       </div>
-    </div>
 
-    <!-- SUBPESTAÑA 1: SELECTOR INTERACTIVO DE TALLAS -->
-    <div data-ppanel="1" hidden>
-      <div class="card">
-        <h3>Toca tus tallas habituales (Perú)</h3>
-        <p class="sub" style="margin-bottom:10px">Se guardan al instante y filtran automáticamente RE:WILD.</p>
-
-        <label>Tops, polos y abrigos</label>
-        <div class="size-picker" id="pickTops"></div>
-
-        <label style="margin-top:16px">Jeans y pantalones</label>
-        <div class="size-picker" id="pickBottoms"></div>
-
-        <label style="margin-top:16px">Calzado (EUR / Perú)</label>
-        <div class="size-picker" id="pickShoes"></div>
-      </div>
-    </div>
-
-    <!-- SUBPESTAÑA 2: AJUSTES CON INTERRUPTORES MOVIBLES iOS -->
-    <div data-ppanel="2" hidden>
       <div class="ios-group">
         <div class="ios-row">
           <div class="ios-row-left"><span class="ios-ico">📏</span><div><span class="ios-row-title">Solo mis tallas en RE:WILD</span><span class="ios-row-sub">Filtra el catálogo automáticamente</span></div></div>
           <label class="ios-switch"><input type="checkbox" id="swOnlySize"><span class="ios-track"></span></label>
         </div>
         <div class="ios-row">
-          <div class="ios-row-left"><span class="ios-ico">⏳</span><div><span class="ios-row-title">Recordatorio Pausa 48 h</span><span class="ios-row-sub">Avisar antes de compras impulsivas</span></div></div>
-          <label class="ios-switch"><input type="checkbox" id="swPauseAlert"><span class="ios-track"></span></label>
-        </div>
-        <div class="ios-row">
           <div class="ios-row-left"><span class="ios-ico">🔒</span><div><span class="ios-row-title">Ocultar mi teléfono</span><span class="ios-row-sub">Coordinar solo por el chat interno</span></div></div>
           <label class="ios-switch"><input type="checkbox" id="swHidePhone"><span class="ios-track"></span></label>
         </div>
-        <div class="ios-row">
-          <div class="ios-row-left"><span class="ios-ico">🛵</span><div><span class="ios-row-title">Envíos rápidos activos</span><span class="ios-row-sub">Mostrar inDrive, Uber y Yango</span></div></div>
-          <label class="ios-switch"><input type="checkbox" id="swDelivery"><span class="ios-track"></span></label>
+        <div class="ios-row tap" id="rowOpenGuide">
+          <div class="ios-row-left"><span class="ios-ico">✨</span><div><span class="ios-row-title">Ver guía interactiva de REWILD</span><span class="ios-row-sub">Recorrido deslizable paso a paso</span></div></div>
+          <span class="sub">›</span>
         </div>
       </div>
+    </div>
 
-      <div class="ios-group">
-        <div class="ios-row tap" id="rowLoadSamples">
-          <div class="ios-row-left"><span class="ios-ico">✨</span><div><span class="ios-row-title">Cargar prendas de ejemplo</span><span class="ios-row-sub">Rellena My Closet para probar</span></div></div>
-          <span class="sub">›</span>
+    <!-- TAB 1: MÚLTIPLES DIRECCIONES CON REFERENCIA OPCIONAL -->
+    <div data-ppanel="1" hidden>
+      <div class="card">
+        <div class="top-row" style="margin-bottom:8px">
+          <div>
+            <h3>Mis direcciones</h3>
+            <p class="sub" style="font-size:.78rem">Agrega casa, trabajo o universidad con referencia opcional.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnAddAddr">+ Nueva</button>
         </div>
-        <div class="ios-row tap" id="rowClearCloset">
-          <div class="ios-row-left"><span class="ios-ico" style="background:rgba(184,59,82,.12);color:var(--danger)">🗑</span><div><span class="ios-row-title" style="color:var(--danger)">Vaciar mi armario</span><span class="ios-row-sub">Empieza desde cero con tu propia ropa</span></div></div>
-          <span class="sub">›</span>
+        <div id="addressesList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: MÉTODOS DE PAGO ESTILO PEDIDOSYA / RAPPI -->
+    <div data-ppanel="2" hidden>
+      <div class="card">
+        <div class="top-row" style="margin-bottom:8px">
+          <div>
+            <h3>Métodos de pago</h3>
+            <p class="sub" style="font-size:.78rem">Elige cómo pagar tus compras o envíos en RE:WILD.</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btnAddPay">+ Agregar</button>
         </div>
+        <div id="paymentsList"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: MIS TALLAS -->
+    <div data-ppanel="3" hidden>
+      <div class="card">
+        <h3>Toca tus tallas habituales (Perú)</h3>
+        <p class="sub" style="margin-bottom:10px">Se guardan al instante y filtran RE:WILD.</p>
+        <label>Tops, polos y abrigos</label>
+        <div class="size-picker" id="pickTops"></div>
+        <label style="margin-top:16px">Jeans y pantalones</label>
+        <div class="size-picker" id="pickBottoms"></div>
+        <label style="margin-top:16px">Calzado (EUR / Perú)</label>
+        <div class="size-picker" id="pickShoes"></div>
       </div>
     </div>
   </section>
@@ -1073,16 +1205,64 @@ nav button{border-radius:26px}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
 
-const SIZE_OPTIONS={
-  Tops:['XS','S','M','L','XL','Estándar'],
-  Abrigos:['XS','S','M','L','XL','Estándar'],
-  Bottoms:['26','28','30','32','34','36','S','M','L','Estándar'],
-  Calzado:['35','36','37','38','39','40','41','42','43','44'],
-  Accesorios:['Estándar']
+/* PALETA DE COLORES DE PRENDAS (CON NOMBRE VISIBLE PARA ACCESIBILIDAD) */
+const GARMENT_COLORS=[
+  {name:'Negro',hex:'#1E1E1E'},
+  {name:'Blanco',hex:'#FFFFFF'},
+  {name:'Crema',hex:'#EFE6D5'},
+  {name:'Beige',hex:'#C9B396'},
+  {name:'Rojo / Vino',hex:'#6E1F2A'},
+  {name:'Rosa',hex:'#D58A9B'},
+  {name:'Verde',hex:'#6B8F71'},
+  {name:'Azul / Denim',hex:'#3B5978'},
+  {name:'Gris',hex:'#8C9296'},
+  {name:'Marrón',hex:'#6E4B3A'},
+  {name:'Amarillo',hex:'#E8C965'}
+];
+function getColorHex(name){return (GARMENT_COLORS.find(c=>c.name===name)||{hex:'#CFC7B7'}).hex}
+function renderColorBar(container, selectedName, onPick){
+  container.innerHTML=GARMENT_COLORS.map(c=>`
+    <button type="button" class="color-opt ${c.name===selectedName?'on':''}" data-cname="${c.name}" aria-pressed="${c.name===selectedName}">
+      <span class="color-dot" style="background:${c.hex}"></span>${c.name}
+    </button>`).join('');
+  $$('.color-opt',container).forEach(b=>b.onclick=()=>{
+    onPick(b.dataset.cname);
+    renderColorBar(container,b.dataset.cname,onPick);
+  });
+}
+
+/* CATEGORÍAS Y SUBCATEGORÍAS ESTILO FALABELLA / RETAIL */
+const CATEGORY_TREE={
+  'Tops y Polos':['Polos','Blusas','Camisas','Tops / Crop tops','Poleras / Hoodies','Chompas / Sweaters','Cárdigans'],
+  'Vestidos y Enterizos':['Vestido casual','Vestido de fiesta','Vestido midi / largo','Enterizo / Jumpsuit','Conjunto / Set'],
+  'Pantalones y Faldas':['Jeans','Pantalón de vestir','Jogger / Cargo','Shorts','Faldas','Leggings'],
+  'Abrigos y Casacas':['Casacas','Casaca cuero / eco','Casaca denim','Blazers','Abrigos / Trench','Chalecos'],
+  'Calzado':['Zapatillas','Botines','Botas','Sandalias','Tacos / Stilettos','Mocasines / Loafers','Balerinas'],
+  'Accesorios y Bolsos':['Carteras / Bolsos','Mochilas','Tote bags','Correas','Gorras / Sombreros','Bufandas / Pañuelos','Lentes']
 };
+const MAIN_CATS=Object.keys(CATEGORY_TREE);
+
+const SIZE_OPTIONS={
+  'Tops y Polos':['XS','S','M','L','XL','Estándar'],
+  'Vestidos y Enterizos':['XS','S','M','L','XL','Estándar'],
+  'Pantalones y Faldas':['26','28','30','32','34','36','S','M','L','Estándar'],
+  'Abrigos y Casacas':['XS','S','M','L','XL','Estándar'],
+  'Calzado':['35','36','37','38','39','40','41','42','43','44'],
+  'Accesorios y Bolsos':['Estándar']
+};
+function fillSubcatSelect(sel, cat, currentSub){
+  const list=CATEGORY_TREE[cat]||CATEGORY_TREE['Tops y Polos'];
+  sel.innerHTML=list.map(s=>`<option value="${s}" ${s===currentSub?'selected':''}>${s}</option>`).join('');
+}
 function fillSizeSelect(sel, cat, currentVal){
-  const list=SIZE_OPTIONS[cat]||SIZE_OPTIONS.Tops;
+  const list=SIZE_OPTIONS[cat]||SIZE_OPTIONS['Tops y Polos'];
   sel.innerHTML=list.map(sz=>`<option value="${sz}" ${sz===currentVal?'selected':''}>${sz}</option>`).join('');
+}
+function renderMediaTag(item, controls=false){
+  if(item.mediaType==='video' && item.video){
+    return `<video src="${item.video}" ${controls?'controls':'muted loop playsinline autoplay'} aria-label="${item.n}"></video>${controls?'':'<span class="video-pill">▶ Video</span>'}`;
+  }
+  return `<img src="${item.img}" alt="${item.n}" onerror="this.style.display='none'">`;
 }
 
 /* CONFIGURACIÓN DE CORREO REAL (EmailJS - gratis para GitHub Pages) */
@@ -1098,16 +1278,11 @@ function isEmailJSReady(){
     && EMAILJS_CONFIG.templateId && !EMAILJS_CONFIG.templateId.startsWith('PEGA_');
 }
 async function sendVerificationEmail(toEmail, toName, username, code){
-  if(!isEmailJSReady()){
-    return {ok:false, reason:'not_configured'};
-  }
+  if(!isEmailJSReady())return {ok:false, reason:'not_configured'};
   try{
     emailjs.init({publicKey:EMAILJS_CONFIG.publicKey});
     await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
-      to_email:toEmail,
-      to_name:toName,
-      username:'@'+username,
-      otp_code:code
+      to_email:toEmail, to_name:toName, username:'@'+username, otp_code:code
     });
     return {ok:true};
   }catch(err){
@@ -1115,49 +1290,51 @@ async function sendVerificationEmail(toEmail, toName, username, code){
   }
 }
 
-const STORE_KEY='rewild_state_v7';
-const SAMPLE_CLOSET=[
-  {id:1,n:'Camisa de lino crema',c:'Tops',size:'M',u:14,price:55,fabric:'Lino',img:'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=75'},
-  {id:2,n:'Chompa verde salvia',c:'Tops',size:'S',u:2,price:65,fabric:'Lana',img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=75'},
-  {id:3,n:'Jean recto clásico',c:'Bottoms',size:'28',u:28,price:85,fabric:'Denim',img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=75'},
-  {id:4,n:'Falda midi natural',c:'Bottoms',size:'S',u:1,price:50,fabric:'Algodón',img:'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&w=600&q=75'},
-  {id:5,n:'Casaca denim vintage',c:'Abrigos',size:'M',u:3,price:95,fabric:'Denim',img:'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=75'},
-  {id:6,n:'Zapatillas urbanas',c:'Calzado',size:'38',u:36,price:130,fabric:'Algodón',img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=75'}
-];
-
+const STORE_KEY='rewild_state_v9';
 const DEFAULT_STATE={
-  account:null, /* {email, pass, verified, code} */
+  account:null,
+  guideSeen:false,
+  a11y:{scale:1,contrast:false},
   profile:{
     name:'Usuario',
     username:'usuario',
-    district:'Surco, Lima',
+    photo:'',
     bio:'Consumo consciente',
     birth:'',
     phone:'',
     email:'',
     sizes:{tops:'M',bottoms:'28',shoes:'38'}
   },
-  prefs:{onlyMySize:false,pauseAlert:true,hidePhone:true,fastDelivery:true},
+  addresses:[
+    {id:1,label:'Casa',district:'Surco, Lima',street:'Av. Benavides 3420',ref:'Frente al parque',isDefault:true}
+  ],
+  payments:[
+    {id:1,type:'Yape',detail:'987 ••• 321',isDefault:true},
+    {id:2,type:'Plin',detail:'987 ••• 321',isDefault:false},
+    {id:3,type:'Efectivo',detail:'Pago contra entrega',isDefault:false}
+  ],
+  prefs:{onlyMySize:false,hidePhone:true},
   savedMoney:89,
   soldCount:2,
   coupons:[
     {code:'REWILD-ENVIO10',desc:'S/ 10 dto. en envío o compra RE:WILD',used:false}
   ],
-  closet:SAMPLE_CLOSET.slice(),
+  closet:[], /* Empieza limpio; la guía interactiva muestra cómo luce lleno */
   pauseItems:[
-    {id:101,n:'Top en oferta',price:39.9,uses:4,cat:'Tops',hours:46},
-    {id:102,n:'Casaca tendencia',price:89.9,uses:7,cat:'Abrigos',hours:31}
+    {id:101,n:'Top en oferta',price:39.9,uses:4,cat:'Tops',hours:46}
   ],
   secondLifeFeed:[
-    {id:201,n:'Casaca jean oversize',c:'Abrigos',size:'M',mode:'Reventa justa',price:35,refPrice:110,dist:'Surco, Lima',state:'Como nueva',seller:'Valeria M.',mine:false,sold:false,img:'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=75'},
-    {id:202,n:'Blazer lino arena',c:'Abrigos',size:'M',mode:'Reventa justa',price:38,refPrice:125,dist:'Miraflores, Lima',state:'Como nueva',seller:'Camila R.',mine:false,sold:false,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=75'},
-    {id:203,n:'Polo algodón básico',c:'Tops',size:'S',mode:'Reventa justa',price:15,refPrice:45,dist:'San Miguel, Lima',state:'Buen estado',seller:'Diego P.',mine:false,sold:false,img:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=75'},
-    {id:204,n:'Jean recto azul',c:'Bottoms',size:'28',mode:'Intercambio',price:0,refPrice:95,dist:'Surco, Lima',state:'Buen estado',seller:'Sofía T.',mine:false,sold:false,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=75'},
-    {id:205,n:'Zapatillas lona crema',c:'Calzado',size:'38',mode:'Reventa justa',price:42,refPrice:140,dist:'Barranco, Lima',state:'Buen estado',seller:'Mateo G.',mine:false,sold:false,img:'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=75'},
-    {id:206,n:'Tote bag upcycling denim',c:'Accesorios',size:'Estándar',mode:'Upcycling',price:18,refPrice:45,dist:'Barranco, Lima',state:'Transformada',seller:'Taller Verde',mine:false,sold:false,img:'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=75'},
-    {id:207,n:'Chompa tejida crema',c:'Tops',size:'M',mode:'Reventa justa',price:26,refPrice:80,dist:'Surco, Lima',state:'Como nueva',seller:'Tú',mine:true,sold:false,img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=75'}
+    {id:201,n:'Casaca cuero vino',c:'Abrigos y Casacas',sub:'Casaca cuero / eco',size:'M',color:'Rojo / Vino',mode:'Reventa justa',price:38,refPrice:120,dist:'Surco, Lima',state:'Como nueva',seller:'Valeria M.',rating:4.9,reviews:18,mine:false,sold:false,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=75'},
+    {id:202,n:'Blazer lino arena',c:'Abrigos y Casacas',sub:'Blazers',size:'M',color:'Beige',mode:'Reventa justa',price:36,refPrice:125,dist:'Miraflores, Lima',state:'Como nueva',seller:'Camila R.',rating:4.8,reviews:12,mine:false,sold:false,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=75'},
+    {id:203,n:'Vestido midi crema',c:'Vestidos y Enterizos',sub:'Vestido midi / largo',size:'S',color:'Crema',mode:'Reventa justa',price:34,refPrice:110,dist:'San Miguel, Lima',state:'Como nueva',seller:'Lucía V.',rating:4.9,reviews:14,mine:false,sold:false,img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=75'},
+    {id:204,n:'Jean recto azul',c:'Pantalones y Faldas',sub:'Jeans',size:'28',color:'Azul / Denim',mode:'Intercambio',price:0,refPrice:95,dist:'Surco, Lima',state:'Buen estado',seller:'Sofía T.',rating:5.0,reviews:21,mine:false,sold:false,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=75'},
+    {id:205,n:'Botines negros urbanos',c:'Calzado',sub:'Botines',size:'38',color:'Negro',mode:'Reventa justa',price:45,refPrice:150,dist:'Barranco, Lima',state:'Buen estado',seller:'Mateo G.',rating:4.7,reviews:11,mine:false,sold:false,img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=75'},
+    {id:206,n:'Chompa tejida salvia',c:'Tops y Polos',sub:'Chompas / Sweaters',size:'M',color:'Verde',mode:'Reventa justa',price:26,refPrice:80,dist:'Surco, Lima',state:'Como nueva',seller:'Tú',rating:5.0,reviews:4,mine:true,sold:false,img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=75'}
   ],
-  chats:{}
+  chats:{
+    201:[{from:'them',text:'¡Hola! La casaca cuero vino (Talla M) sigue disponible en Surco. ¿Te interesa envío o punto medio?'}],
+    204:[{from:'them',text:'Hola! Acepto intercambio por un top o casaca talla M.'}]
+  }
 };
 
 let state;
@@ -1167,10 +1344,72 @@ try{
 }catch{
   state=structuredClone(DEFAULT_STATE);
 }
-if(!state.prefs)state.prefs={onlyMySize:false,pauseAlert:true,hidePhone:true,fastDelivery:true};
-if(!state.profile.sizes)state.profile.sizes={tops:'M',bottoms:'28',shoes:'38'};
+if(!state.addresses||!state.addresses.length)state.addresses=DEFAULT_STATE.addresses.slice();
+if(!state.payments||!state.payments.length)state.payments=DEFAULT_STATE.payments.slice();
+if(!state.a11y)state.a11y={scale:1,contrast:false};
 function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch{}}
 
+function getDefaultAddr(){return state.addresses.find(a=>a.isDefault)||state.addresses[0]}
+function getDefaultPay(){return state.payments.find(p=>p.isDefault)||state.payments[0]}
+
+/* ========== ACCESIBILIDAD MOVIBLE (ESTILO ANDROID) ========== */
+const a11yFab=$('#a11yFab'), a11yPanel=$('#a11yPanel');
+function applyA11y(){
+  document.documentElement.style.setProperty('--font-scale', state.a11y.scale||1);
+  document.body.classList.toggle('high-contrast', !!state.a11y.contrast);
+  $('#a11yContrast').checked=!!state.a11y.contrast;
+  $$('[data-fscale]').forEach(b=>b.classList.toggle('on', +b.dataset.fscale===+(state.a11y.scale||1)));
+}
+applyA11y();
+
+let dragOn=false, moved=false, dx=0, dy=0;
+a11yFab.addEventListener('pointerdown',e=>{
+  dragOn=true; moved=false;
+  const r=a11yFab.getBoundingClientRect();
+  dx=e.clientX-r.left; dy=e.clientY-r.top;
+  a11yFab.setPointerCapture(e.pointerId);
+});
+a11yFab.addEventListener('pointermove',e=>{
+  if(!dragOn)return;
+  moved=true;
+  const x=Math.max(8, Math.min(window.innerWidth-56, e.clientX-dx));
+  const y=Math.max(8, Math.min(window.innerHeight-56, e.clientY-dy));
+  a11yFab.style.left=x+'px'; a11yFab.style.top=y+'px'; a11yFab.style.bottom='auto';
+});
+a11yFab.addEventListener('pointerup',e=>{
+  if(!dragOn)return;
+  dragOn=false;
+  if(!moved){
+    a11yPanel.classList.toggle('on');
+  }
+});
+$('#a11yClose').onclick=()=>a11yPanel.classList.remove('on');
+$$('[data-fscale]').forEach(b=>b.onclick=()=>{
+  state.a11y.scale=+b.dataset.fscale; saveState(); applyA11y();
+});
+$('#a11yContrast').onchange=e=>{
+  state.a11y.contrast=e.target.checked; saveState(); applyA11y();
+};
+
+let speaking=false;
+$('#a11yReadBtn').onclick=()=>{
+  if(!('speechSynthesis' in window)){toast('Tu navegador no soporta lectura en voz alta');return}
+  if(speaking){
+    window.speechSynthesis.cancel(); speaking=false;
+    $('#a11yReadBtn').textContent='🔊 Leer pantalla en voz alta'; return;
+  }
+  const activeView=$('.view.on');
+  const txt=(activeView?activeView.innerText:document.body.innerText).replace(/\s+/g,' ').slice(0,1200);
+  const utt=new SpeechSynthesisUtterance(txt);
+  utt.lang='es-PE';
+  utt.onend=()=>{speaking=false;$('#a11yReadBtn').textContent='🔊 Leer pantalla en voz alta'};
+  speaking=true;
+  $('#a11yReadBtn').textContent='⏹ Detener lectura';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utt);
+};
+
+/* ========== VISTAS Y AUTENTICACIÓN (+18 OBLIGATORIO) ========== */
 function show(id){
   if(id==='app' && (!state.account || !state.account.verified)){
     toast('Primero valida tu correo para ingresar');
@@ -1186,7 +1425,19 @@ $$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
 $('#btnLogout').onclick=()=>show('w');
 $$('[data-eye]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling,h=i.type==='password';i.type=h?'text':'password';b.textContent=h?'Ocultar':'Ver'});
 
-/* REGISTRO CON NACIMIENTO, TELÉFONO Y CÓDIGO DE VALIDACIÓN */
+$$('[data-social]').forEach(b=>b.onclick=()=>{
+  toast('Para verificar mayoría de edad (+18) y dirección, completa el registro con tu correo');
+  $('#sName').focus();
+});
+
+function getExactAge(birthStr){
+  if(!birthStr)return -1;
+  const b=new Date(birthStr+'T00:00:00'), now=new Date();
+  let age=now.getFullYear()-b.getFullYear();
+  const m=now.getMonth()-b.getMonth();
+  if(m<0||(m===0 && now.getDate()<b.getDate()))age--;
+  return age;
+}
 function genCode(){return String(Math.floor(100000+Math.random()*900000))}
 
 function openVerifyScreen(statusMsg){
@@ -1204,18 +1455,23 @@ $('#signupForm').onsubmit=async e=>{
   const username=$('#sUser').value.trim().replace(/^@/,'').toLowerCase();
   const birth=$('#sBirth').value;
   const phone=$('#sPhone').value.replace(/\D/g,'');
+  const dist=$('#sDist').value.trim();
+  const addr=$('#sAddr').value.trim();
   const email=$('#e1').value.trim().toLowerCase();
   const pass=$('#p1').value;
   const pass2=$('#p1c').value;
   const er=$('#signupErr');
 
   if(name.length<2){er.textContent='Escribe tu nombre.';$('#sName').focus();return}
-  if(!/^[a-z0-9._]{3,20}$/.test(username)){er.textContent='El usuario debe tener 3–20 caracteres (letras, números, . o _ sin espacios).';$('#sUser').focus();return}
+  if(!/^[a-z0-9._]{3,20}$/.test(username)){er.textContent='Usuario inválido (3–20 caracteres sin espacios).';$('#sUser').focus();return}
   if(!birth){er.textContent='Selecciona tu fecha de nacimiento.';$('#sBirth').focus();return}
+  const age=getExactAge(birth);
+  if(age<18){er.textContent='Acceso restringido: debes ser mayor de 18 años para registrarte en REWILD.';$('#sBirth').focus();return}
   if(!/^9\d{8}$/.test(phone)){er.textContent='Ingresa un celular de Perú válido (9 dígitos, empieza con 9).';$('#sPhone').focus();return}
+  if(dist.length<3||addr.length<4){er.textContent='Ingresa tu distrito y dirección para envíos y entregas.';$('#sDist').focus();return}
   if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Escribe un correo electrónico válido.';$('#e1').focus();return}
   if(pass.length<6){er.textContent='La contraseña debe tener al menos 6 caracteres.';$('#p1').focus();return}
-  if(pass!==pass2){er.textContent='Las contraseñas no coinciden. Verifica ambos campos.';$('#p1c').focus();return}
+  if(pass!==pass2){er.textContent='Las contraseñas no coinciden.';$('#p1c').focus();return}
 
   er.textContent='';
   const code=genCode();
@@ -1225,6 +1481,7 @@ $('#signupForm').onsubmit=async e=>{
   state.profile.birth=birth;
   state.profile.phone='+51 '+phone;
   state.profile.email=email;
+  state.addresses=[{id:Date.now(),label:'Principal',district:dist,street:addr,ref:'',isDefault:true}];
   saveState();
 
   const btn=$('#signupForm button[type=submit]');
@@ -1235,25 +1492,19 @@ $('#signupForm').onsubmit=async e=>{
 
   if(res.ok){
     openVerifyScreen('Enviamos el código real a '+email+'. Revisa tu bandeja de entrada o spam.');
-    toast('Correo de validación enviado a '+email);
+    toast('Correo de validación enviado');
   }else if(res.reason==='not_configured'){
-    openVerifyScreen('Falta pegar tus 3 claves de EmailJS en index.html para enviar correos reales.');
-    $('#verifyErr').textContent='Configura EMAILJS_CONFIG en index.html para activar el envío real a tu correo.';
+    openVerifyScreen('Falta pegar tus 3 claves de EmailJS en EMAILJS_CONFIG para enviar correos reales.');
+    $('#verifyErr').textContent='Configura EMAILJS_CONFIG en este archivo para activar el envío real.';
   }else{
-    openVerifyScreen('No se pudo enviar el correo ('+res.reason+'). Intenta reenviar.');
+    openVerifyScreen('No se pudo enviar ('+res.reason+'). Intenta reenviar.');
   }
 };
 
-/* OTP cajas con salto automático */
 const otpBoxes=$$('.otp-box');
 otpBoxes.forEach((box,idx)=>{
-  box.oninput=()=>{
-    box.value=box.value.replace(/\D/g,'').slice(-1);
-    if(box.value && idx<otpBoxes.length-1)otpBoxes[idx+1].focus();
-  };
-  box.onkeydown=e=>{
-    if(e.key==='Backspace' && !box.value && idx>0)otpBoxes[idx-1].focus();
-  };
+  box.oninput=()=>{box.value=box.value.replace(/\D/g,'').slice(-1);if(box.value && idx<5)otpBoxes[idx+1].focus()};
+  box.onkeydown=e=>{if(e.key==='Backspace' && !box.value && idx>0)otpBoxes[idx-1].focus()};
   box.onpaste=e=>{
     const txt=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6);
     if(txt.length){e.preventDefault();txt.split('').forEach((ch,i)=>{if(otpBoxes[i])otpBoxes[i].value=ch});otpBoxes[Math.min(txt.length,5)].focus();}
@@ -1262,60 +1513,37 @@ otpBoxes.forEach((box,idx)=>{
 
 $('#btnResendCode').onclick=async()=>{
   if(!state.account)return;
-  state.account.code=genCode();
-  saveState();
+  state.account.code=genCode(); saveState();
   const res=await sendVerificationEmail(state.account.email, state.profile.name, state.profile.username||'usuario', state.account.code);
-  if(res.ok){
-    $('#verifyErr').textContent='';
-    $('#mailStatusText').textContent='Nuevo código enviado a '+state.account.email+'.';
-    toast('Nuevo código enviado a tu correo');
-  }else if(res.reason==='not_configured'){
-    $('#verifyErr').textContent='Configura EMAILJS_CONFIG en index.html para enviar correos reales.';
-  }else{
-    $('#verifyErr').textContent='Error al reenviar: '+res.reason;
-  }
+  if(res.ok){$('#verifyErr').textContent='';$('#mailStatusText').textContent='Nuevo código enviado a '+state.account.email+'.';toast('Código reenviado')}
+  else{$('#verifyErr').textContent=res.reason==='not_configured'?'Configura EMAILJS_CONFIG para enviar correos reales.':'Error: '+res.reason}
 };
 
 $('#verifyForm').onsubmit=e=>{
   e.preventDefault();
   const entered=otpBoxes.map(b=>b.value).join('');
-  if(!state.account || entered!==state.account.code){
-    $('#verifyErr').textContent='Código incorrecto. Revisa tu correo de validación.';
-    return;
-  }
+  if(!state.account || entered!==state.account.code){$('#verifyErr').textContent='Código incorrecto.';return}
   $('#verifyErr').textContent='';
-  state.account.verified=true;
-  saveState();
-  drawProfile();
-  mod('closet');
-  show('app');
-  toast('¡Correo validado! Bienvenido a REWILD');
+  state.account.verified=true; saveState();
+  drawProfile(); mod('closet'); show('app');
+  if(!state.guideSeen){state.guideSeen=true;saveState();openInteractiveGuide();}
+  toast('¡Cuenta validada! Bienvenido a REWILD');
 };
 
-/* INICIAR SESIÓN (BLOQUEA SI NO ESTÁ VERIFICADO) */
 $('#loginForm').onsubmit=e=>{
   e.preventDefault();
   const email=$('#e2').value.trim().toLowerCase(), pass=$('#p2').value, er=$('#loginErr');
-  if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Escribe un correo válido.';$('#e2').focus();return}
-  if(pass.length<6){er.textContent='Ingresa tu contraseña (mín. 6 caracteres).';$('#p2').focus();return}
-
-  if(!state.account || state.account.email!==email){
-    er.textContent='No encontramos una cuenta con ese correo. Crea tu cuenta primero.';
-    return;
-  }
-  if(state.account.pass!==pass){
-    er.textContent='Contraseña incorrecta.';
-    return;
-  }
+  if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Escribe un correo válido.';return}
+  if(pass.length<6){er.textContent='Ingresa tu contraseña.';return}
+  if(!state.account || state.account.email!==email){er.textContent='No encontramos una cuenta con ese correo.';return}
+  if(state.account.pass!==pass){er.textContent='Contraseña incorrecta.';return}
   er.textContent='';
-  if(!state.account.verified){
-    toast('Tu cuenta aún no ha sido validada por correo');
-    openVerifyScreen();
-    return;
-  }
-  mod('closet');show('app');
+  if(!state.account.verified){toast('Valida tu correo antes de ingresar');openVerifyScreen();return}
+  mod('closet'); show('app');
+  if(!state.guideSeen){state.guideSeen=true;saveState();openInteractiveGuide();}
 };
 
+/* ========== NAVEGACIÓN PRINCIPAL ========== */
 let currentMod='closet';
 function mod(k){
   currentMod=k;
@@ -1328,29 +1556,124 @@ function mod(k){
 }
 $$('#nav button').forEach(b=>b.onclick=()=>mod(b.dataset.mod));
 
-let flt='Todo', slFlt='Todo', slSize=state.prefs.onlyMySize?'MY':'ALL', query='';
+/* POBLAR FILTRO DE COLORES EN RE:WILD */
+$('#slColorFilter').innerHTML='<option value="ALL">Todos los colores</option>'+GARMENT_COLORS.map(c=>`<option value="${c.name}">${c.name}</option>`).join('');
+
+let flt='Todo', slFlt='Todo', slSize=state.prefs.onlyMySize?'MY':'ALL', slColor='ALL', query='';
 $('#slSizeFilter').value=slSize;
 $('#globalSearch').oninput=e=>{query=e.target.value.trim().toLowerCase();drawCloset();drawSecondLife()};
 $('#slSizeFilter').onchange=e=>{slSize=e.target.value;state.prefs.onlyMySize=(slSize==='MY');saveState();drawSecondLife()};
+$('#slColorFilter').onchange=e=>{slColor=e.target.value;drawSecondLife()};
+
+function updateHeaderBars(){
+  const a=getDefaultAddr(), p=getDefaultPay();
+  $('#headerAddrText').textContent=a?(a.label+': '+a.street+' · '+a.district):'Agregar dirección';
+  $('#headerPayPill').textContent=p?(p.type+(p.detail?' · '+p.detail.slice(0,12):'')):'Elegir pago';
+  const totalChats=Object.keys(state.chats||{}).length;
+  $('#inboxBadge').textContent=totalChats;
+  $('#inboxBadge').style.display=totalChats?'flex':'none';
+}
 
 function updateStats(){
   $('#stTotal').textContent=state.closet.length;
   $('#stLow').textContent=state.closet.filter(p=>p.u<=3).length;
   $('#stSaved').textContent='S/ '+Math.round(state.savedMoney);
-  $('#headerDistrict').textContent=state.profile.district||'Lima, PE';
+  updateHeaderBars();
 }
 
-/* MY CLOSET */
+/* ========== MODALES ========== */
+const modalBg=$('#modalBg'), sheet=$('#modalSheet');
+function openModal(html, wide=false){
+  sheet.classList.toggle('wide', wide);
+  sheet.innerHTML='<div class="sheet-handle"></div>'+html;
+  modalBg.classList.add('on');
+}
+function closeModal(){modalBg.classList.remove('on');sheet.classList.remove('wide')}
+modalBg.onclick=e=>{if(e.target===modalBg)closeModal()};
+
+/* ========== GUÍA INTERACTIVA DESLIZABLE (MUESTRA ARMARIO LLENO SIN RELLENAR EL TUYO) ========== */
+function openInteractiveGuide(){
+  const slides=[
+    {
+      badge:'Paso 1 de 4 · My Closet',
+      title:'Así se verá tu armario digital',
+      desc:'Sube tus prendas con foto, color y talla. Verás cuántas veces las usas y su costo real por puesta.',
+      html:`<div class="guide-mini-grid">
+        <div class="guide-mini-card"><img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=400&q=70" alt="Camisa lino"><span>Crema · M</span></div>
+        <div class="guide-mini-card"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=70" alt="Casaca vino"><span>Vino · M</span></div>
+        <div class="guide-mini-card"><img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=400&q=70" alt="Jean azul"><span>Denim · 28</span></div>
+      </div>`
+    },
+    {
+      badge:'Paso 2 de 4 · Think Before',
+      title:'Frena compras impulsivas',
+      desc:'Antes de pagar una oferta, evalúa su costo por uso y guárdala en tu Lista de Pausa 48 h.',
+      html:`<div class="fair-box" style="text-align:center"><strong>Pausa consciente 48 h</strong><br>Si decides no comprar, ese monto se suma a tu marcador de ahorro.</div>`
+    },
+    {
+      badge:'Paso 3 de 4 · RE:WILD + Chat',
+      title:'Compra y vende a precios justos',
+      desc:'Filtra por talla y color, revisa la calificación del vendedor, chatea directo y pide envío por inDrive, Uber o Yango.',
+      html:`<div class="fair-box" style="text-align:center"><strong>★ 4.9 Vendedor verificado</strong> · Paga con Yape, Plin, tarjeta o efectivo.</div>`
+    },
+    {
+      badge:'Paso 4 de 4 · Club REWILD',
+      title:'Gana cupones por circular ropa',
+      desc:'Cada 3 prendas vendidas o intercambiadas desbloqueas cupones de descuento automáticamente.',
+      html:`<div class="fair-box" style="text-align:center"><strong>3 prendas circuladas = 1 cupón</strong><br>Además puedes usar el botón flotante de accesibilidad cuando quieras.</div>`
+    }
+  ];
+  let idx=0;
+  openModal(`
+    <div class="top-row" style="margin-bottom:8px">
+      <h3>Guía rápida de REWILD</h3>
+      <button type="button" class="mini-add" id="skipGuide">Omitir</button>
+    </div>
+    <div class="guide-track" id="guideTrack">
+      ${slides.map(s=>`<div class="guide-slide">
+        <span class="soft-pill" style="margin-bottom:6px">${s.badge}</span>
+        <h3>${s.title}</h3>
+        <p class="sub" style="margin:4px 0 8px">${s.desc}</p>
+        ${s.html}
+      </div>`).join('')}
+    </div>
+    <div class="guide-dots" id="guideDots">${slides.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>
+    <div class="row">
+      <button type="button" class="glass" style="margin:0" id="gPrev">Anterior</button>
+      <button type="button" class="btn" id="gNext">Siguiente</button>
+    </div>
+  `);
+  const track=$('#guideTrack'), dots=$$('#guideDots i');
+  const syncUI=()=>{
+    dots.forEach((d,i)=>d.classList.toggle('on',i===idx));
+    $('#gNext').textContent=idx===slides.length-1?'¡Empezar ahora!':'Siguiente';
+  };
+  track.onscroll=()=>{
+    const w=track.clientWidth||1;
+    idx=Math.round(track.scrollLeft/w);
+    syncUI();
+  };
+  $('#gPrev').onclick=()=>{idx=Math.max(0,idx-1);track.scrollTo({left:idx*track.clientWidth,behavior:'smooth'});syncUI()};
+  $('#gNext').onclick=()=>{
+    if(idx===slides.length-1){closeModal();return}
+    idx++;track.scrollTo({left:idx*track.clientWidth,behavior:'smooth'});syncUI();
+  };
+  $('#skipGuide').onclick=closeModal;
+}
+$('#btnHeaderGuide').onclick=openInteractiveGuide;
+$('#rowOpenGuide').onclick=openInteractiveGuide;
+
+/* ========== MY CLOSET ========== */
 function drawCloset(){
   updateStats();
-  $('#filters').innerHTML=['Todo','Poco uso','Tops','Bottoms','Abrigos','Calzado']
+  $('#filters').innerHTML=['Todo','Poco uso',...MAIN_CATS]
     .map(f=>`<button type="button" class="pill" aria-pressed="${f===flt}" data-f="${f}">${f}</button>`).join('');
   $$('#filters .pill').forEach(b=>b.onclick=()=>{flt=b.dataset.f;drawCloset()});
 
   const list=state.closet.filter(p=>{
     const mFlt=flt==='Todo'||(flt==='Poco uso'?p.u<=3:p.c===flt);
-    const sz=(p.size||'').toLowerCase();
-    const mQ=!query||p.n.toLowerCase().includes(query)||p.c.toLowerCase().includes(query)||sz===query;
+    const sz=(p.size||'').toLowerCase(), col=(p.color||'').toLowerCase(), sb=(p.sub||'').toLowerCase();
+    const mQ=!query||p.n.toLowerCase().includes(query)||p.c.toLowerCase().includes(query)||sb.includes(query)||sz===query||col.includes(query);
     return mFlt&&mQ;
   });
   $('#closetCount').textContent=list.length+' prendas';
@@ -1358,15 +1681,15 @@ function drawCloset(){
   if(!state.closet.length){
     $('#closetGrid').innerHTML=`
       <div class="empty-box">
-        <h3>Tu armario está listo para empezar</h3>
-        <p class="sub">Agrega tus prendas reales con su talla y foto, o carga ejemplos para explorar.</p>
+        <h3>Empieza tu armario real</h3>
+        <p class="sub">Agrega tus prendas con foto, color y talla de Perú, o desliza la guía interactiva para ver cómo funciona.</p>
         <div class="empty-actions">
-          <button type="button" class="btn btn-sm" id="emptyAddBtn">+ Agregar mi primera prenda</button>
-          <button type="button" class="btn btn-sm btn-soft" id="emptySampleBtn">Cargar ejemplos</button>
+          <button type="button" class="btn btn-sm" id="emptyAddBtn">+ Agregar prenda</button>
+          <button type="button" class="btn btn-sm btn-soft" id="emptyGuideBtn">Ver guía interactiva</button>
         </div>
       </div>`;
     $('#emptyAddBtn').onclick=()=>openAddEditGarment();
-    $('#emptySampleBtn').onclick=()=>{state.closet=SAMPLE_CLOSET.slice();saveState();drawCloset();toast('Prendas de ejemplo cargadas')};
+    $('#emptyGuideBtn').onclick=openInteractiveGuide;
     return;
   }
 
@@ -1374,14 +1697,17 @@ function drawCloset(){
     const cpu=(p.price/Math.max(p.u,1)).toFixed(1);
     return `<article class="prod-card" data-open="${p.id}">
       <div class="prod-img">
-        <img src="${p.img}" alt="${p.n}" onerror="this.style.display='none'">
+        ${renderMediaTag(p, false)}
         <span class="badge-top ${p.u<=3?'badge-warn':''}">${p.u<=3?'Poco usada':'Activa'}</span>
         ${p.size?`<span class="badge-size-img">${p.size}</span>`:''}
       </div>
       <div class="prod-body">
         <div>
           <div class="prod-title">${p.n}</div>
-          <div class="prod-meta">${p.c} · Talla ${p.size||'Estándar'} · ${p.u} usos</div>
+          <div class="prod-meta">
+            <span class="color-dot" style="background:${getColorHex(p.color)}"></span>
+            <span>${p.sub||p.c} · ${p.u} usos</span>
+          </div>
         </div>
         <div class="prod-foot">
           <span class="cpu-tag">S/ ${cpu}/uso</span>
@@ -1406,72 +1732,57 @@ $('#outfitBtn').onclick=()=>{
     const w=l.flatMap(p=>Array(p.u<=3?3:1).fill(p));
     return w[Math.floor(Math.random()*w.length)];
   };
-  const set=['Tops','Bottoms','Calzado','Abrigos'].map(pick).filter(Boolean);
+  const dress=pick('Vestidos y Enterizos');
+  const set=dress?[dress,pick('Calzado'),pick('Abrigos y Casacas'),pick('Accesorios y Bolsos')].filter(Boolean):['Tops y Polos','Pantalones y Faldas','Calzado','Abrigos y Casacas'].map(pick).filter(Boolean);
   const o=$('#outfit');o.hidden=false;
   o.innerHTML=set.length<2
-    ? '<h3>Agrega más prendas</h3><p style="font-size:.84rem">Registra al menos un top y un bottom en My Closet para sugerirte combinaciones.</p>'
+    ? '<h3>Agrega más prendas</h3><p style="font-size:.84rem">Registra al menos un top y un bottom en My Closet para sugerir combinaciones.</p>'
     : `<h3>Look sugerido</h3><p style="margin-bottom:6px">${set.map(p=>'<strong>'+p.n+'</strong>').join(' + ')}</p><p style="font-size:.78rem;opacity:.88">Priorizamos prendas con menos usos en tu armario.</p>`;
 };
 
-/* MODALES */
-const modalBg=$('#modalBg'), sheet=$('#modalSheet');
-function openModal(html){sheet.innerHTML='<div class="sheet-handle"></div>'+html;modalBg.classList.add('on')}
-function closeModal(){modalBg.classList.remove('on')}
-modalBg.onclick=e=>{if(e.target===modalBg)closeModal()};
-
-$('#btnSizeGuide').onclick=()=>openModal(`
-  <h3>Guía rápida de tallas (Perú)</h3>
-  <p class="sub" style="margin-bottom:8px">Referencia habitual en tiendas y ropa local de Perú.</p>
-  <table class="size-guide">
-    <thead><tr><th>Categoría</th><th>Tallas usadas en Perú</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Polos / Blusas / Chompas</strong></td><td>XS, S, M, L, XL o Estándar (cede S–M)</td></tr>
-      <tr><td><strong>Jeans / Pantalones</strong></td><td>26 (XS), 28 (S), 30 (M), 32 (L), 34–36 (XL)</td></tr>
-      <tr><td><strong>Abrigos / Casacas</strong></td><td>XS, S, M, L, XL (o Fit Oversize)</td></tr>
-      <tr><td><strong>Calzado (EUR / PE)</strong></td><td>35 a 40 (dama) · 39 a 44 (caballero/unisex)</td></tr>
-    </tbody>
-  </table>
-  <button type="button" class="btn" style="margin-top:14px" id="closeGuide">Entendido</button>
-`);
-document.addEventListener('click',e=>{if(e.target.id==='closeGuide')closeModal()});
-
+/* MODAL DE PRENDA LADO A LADO (FOTO GRANDE IZQUIERDA + DATOS Y ACCIONES DERECHA) */
 function openGarmentModal(id){
   const p=state.closet.find(x=>x.id===id);if(!p)return;
   const cpu=(p.price/Math.max(p.u,1)).toFixed(2);
   const fairSuggested=Math.max(10, Math.round(p.price*0.35));
   openModal(`
-    <div style="border-radius:18px;overflow:hidden;height:200px;background:#e6dfd1;margin-bottom:12px">
-      <img src="${p.img}" alt="${p.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">
+    <div class="detail-split">
+      <div class="detail-media">
+        ${renderMediaTag(p, true)}
+      </div>
+      <div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="soft-pill">${p.sub?p.c+' · '+p.sub:p.c}</span>
+          <span class="size-tag">Talla ${p.size||'Estándar'}</span>
+          <span class="color-badge"><span class="color-dot" style="background:${getColorHex(p.color)}"></span>${p.color||'Sin color'}</span>
+        </div>
+        <h2 style="margin-bottom:4px">${p.n}</h2>
+        <p class="sub" style="margin-bottom:14px">Tela: ${p.fabric} · Ref.: S/ ${p.price} · Usos: <strong>${p.u}</strong> · <strong>S/ ${cpu}/uso</strong></p>
+        <div class="row" style="margin-bottom:8px">
+          <button type="button" class="btn btn-sm" style="flex:1" id="mUse">+1 uso hoy</button>
+          <button type="button" class="btn btn-sm btn-soft" style="flex:1" id="mCare">Cuidado (${p.fabric})</button>
+        </div>
+        <div class="row" style="margin-bottom:10px">
+          <button type="button" class="btn btn-sm btn-soft" style="flex:1" id="mEdit">Editar prenda</button>
+          <button type="button" class="btn btn-sm btn-danger" style="flex:1" id="mDel">Eliminar</button>
+        </div>
+        <button type="button" class="glass" id="mSecond">Publicar en RE:WILD (sugerido S/ ${fairSuggested})</button>
+        <button type="button" class="link" style="display:block;margin:2px auto 0" id="mClose">Cerrar</button>
+      </div>
     </div>
-    <div class="top-row">
-      <h3>${p.n}</h3>
-      <div><span class="soft-pill">${p.c}</span><span class="size-tag">Talla ${p.size||'Estándar'}</span></div>
-    </div>
-    <p class="sub" style="margin:4px 0 12px">Tela: ${p.fabric} · Ref.: S/ ${p.price} · Usos: <strong>${p.u}</strong> · <strong>S/ ${cpu}/uso</strong></p>
-    <div class="row" style="margin-bottom:8px">
-      <button type="button" class="btn btn-sm" style="flex:1" id="mUse">+1 uso hoy</button>
-      <button type="button" class="btn btn-sm btn-soft" style="flex:1" id="mCare">Cuidado (${p.fabric})</button>
-    </div>
-    <div class="row" style="margin-bottom:10px">
-      <button type="button" class="btn btn-sm btn-soft" style="flex:1" id="mEdit">Editar prenda</button>
-      <button type="button" class="btn btn-sm btn-danger" style="flex:1" id="mDel">Eliminar</button>
-    </div>
-    <button type="button" class="glass" id="mSecond">Publicar en RE:WILD (sugerido S/ ${fairSuggested})</button>
-    <button type="button" class="link" style="display:block;margin:4px auto 0" id="mClose">Cerrar</button>
-  `);
+  `, true);
   $('#mUse').onclick=()=>{p.u++;saveState();drawCloset();closeModal();toast('Uso actualizado')};
   $('#mCare').onclick=()=>{fab=care[p.fabric]?p.fabric:'Algodón';drawCare();closeModal();mod('care')};
   $('#mEdit').onclick=()=>openAddEditGarment(p);
-  $('#mDel').onclick=()=>{
-    state.closet=state.closet.filter(x=>x.id!==p.id);
-    saveState();drawCloset();closeModal();toast('Prenda eliminada de tu armario');
-  };
+  $('#mDel').onclick=()=>{state.closet=state.closet.filter(x=>x.id!==p.id);saveState();drawCloset();closeModal();toast('Prenda eliminada')};
   $('#mSecond').onclick=()=>{
+    const d=getDefaultAddr();
     state.secondLifeFeed.unshift({
-      id:Date.now(),n:p.n,c:p.c,size:p.size||'M',mode:'Reventa justa',price:fairSuggested,refPrice:p.price,
-      dist:state.profile.district||'Lima',state:'Buen estado',seller:'Tú',mine:true,sold:false,img:p.img
+      id:Date.now(),n:p.n,c:p.c,sub:p.sub||'',size:p.size||'M',color:p.color||'Crema',mode:'Reventa justa',
+      price:fairSuggested,refPrice:p.price,dist:d?d.district:'Lima',state:'Buen estado',
+      seller:'Tú',rating:5.0,reviews:1,mine:true,sold:false,img:p.img,video:p.video||'',mediaType:p.mediaType||'image' 
     });
-    saveState();drawSecondLife();closeModal();mod('second');toast('Publicada en RE:WILD (Talla '+(p.size||'M')+')');
+    saveState();drawSecondLife();closeModal();mod('second');toast('Publicada en RE:WILD');
   };
   $('#mClose').onclick=closeModal;
 }
@@ -1479,54 +1790,94 @@ function openGarmentModal(id){
 function openAddEditGarment(existing=null){
   const isEdit=!!existing;
   let uploadedImg=existing?existing.img:'';
-  const initCat=existing?existing.c:'Tops';
-  const initSize=existing?existing.size:(initCat==='Bottoms'?'28':initCat==='Calzado'?'38':'M');
+  let uploadedVid=existing?existing.video||'':'';
+  let mediaType=existing?existing.mediaType||'image':'image';
+  const initCat=(existing && CATEGORY_TREE[existing.c])?existing.c:'Tops y Polos';
+  const initSub=existing&&existing.sub?existing.sub:CATEGORY_TREE[initCat][0];
+  const initSize=existing?existing.size:(initCat==='Pantalones y Faldas'?'28':initCat==='Calzado'?'38':'M');
+  let chosenColor=existing?existing.color:'Negro';
+
   openModal(`
-    <h3>${isEdit?'Editar prenda':'Registrar prenda'}</h3>
-    <p class="sub" style="margin-bottom:8px">${isEdit?'Actualiza los datos y talla de tu prenda.':'Sube una foto y registra la talla tal como se usa en Perú.'}</p>
+    <h3 style="margin-bottom:10px">${isEdit?'Editar prenda':'Registrar prenda'}</h3>
     <form id="modalGarmentForm">
-      <label for="mn">Nombre de la prenda</label>
-      <input id="mn" required placeholder="Ej. Polera gris oversize" value="${existing?existing.n:''}">
+      <!-- SUBIR FOTO O VIDEO EN LA PARTE SUPERIOR -->
+      <div class="media-upload-box ${uploadedImg||uploadedVid?'has-media':''}" id="mUploadBox" role="button" tabindex="0" aria-label="Subir foto o video de la prenda">
+        ${uploadedVid && mediaType==='video'
+          ? `<video src="${uploadedVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`
+          : uploadedImg
+            ? `<img src="${uploadedImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`
+            : `<span class="media-upload-ico">📷</span><strong>Subir foto o video</strong><span class="sub" style="font-size:.74rem">Toca aquí para elegir desde tu galería o cámara</span>`}
+      </div>
+      <input id="mfile" type="file" accept="image/*,video/*" hidden>
+
+      <!-- TÍTULO O NOMBRE DEBAJO -->
+      <label for="mn">Título o nombre de la prenda</label>
+      <input id="mn" required placeholder="Ej. Botines negros de taco bajo o Casaca cuero vino" value="${existing?existing.n:''}">
+
       <div class="row">
         <div>
           <label for="mc">Categoría</label>
-          <select id="mc">${['Tops','Bottoms','Abrigos','Calzado'].map(c=>`<option ${initCat===c?'selected':''}>${c}</option>`).join('')}</select>
+          <select id="mc">${MAIN_CATS.map(c=>`<option ${initCat===c?'selected':''}>${c}</option>`).join('')}</select>
         </div>
         <div>
-          <label for="msize">Talla (Perú)</label>
-          <select id="msize"></select>
+          <label for="msub">Tipo / Subcategoría</label>
+          <select id="msub"></select>
+        </div>
+      </div>
+
+      <label>Color de la prenda</label>
+      <div class="color-bar" id="garmentColorBar"></div>
+
+      <div class="row">
+        <div><label for="msize">Talla (Perú)</label><select id="msize"></select></div>
+        <div>
+          <label for="mf">Material / Tela</label>
+          <select id="mf">${['Algodón','Lino','Denim','Lana','Cuero / Eco','Sintético / Otro'].map(f=>`<option ${existing&&existing.fabric===f?'selected':''}>${f}</option>`).join('')}</select>
         </div>
       </div>
       <div class="row">
-        <div>
-          <label for="mf">Tela</label>
-          <select id="mf">${['Algodón','Lino','Denim','Lana'].map(f=>`<option ${existing&&existing.fabric===f?'selected':''}>${f}</option>`).join('')}</select>
-        </div>
         <div><label for="mp">Precio aprox. (S/)</label><input id="mp" type="number" min="1" value="${existing?existing.price:45}"></div>
-      </div>
-      <div class="row">
         <div><label for="mu">Usos actuales</label><input id="mu" type="number" min="0" value="${existing?existing.u:1}"></div>
-        <div><label for="mfile">Foto (opcional)</label><input id="mfile" type="file" accept="image/*" style="padding:8px"></div>
       </div>
       <button class="btn" style="margin-top:14px" type="submit">${isEdit?'Guardar cambios':'Agregar a My Closet'}</button>
       <button type="button" class="link" style="display:block;margin:8px auto 0" id="cancelGarment">Cancelar</button>
     </form>
   `);
+  renderColorBar($('#garmentColorBar'), chosenColor, c=>{chosenColor=c});
+  fillSubcatSelect($('#msub'), initCat, initSub);
   fillSizeSelect($('#msize'), initCat, initSize);
-  $('#mc').onchange=e=>fillSizeSelect($('#msize'), e.target.value, '');
+  $('#mc').onchange=e=>{fillSubcatSelect($('#msub'), e.target.value, '');fillSizeSelect($('#msize'), e.target.value, '')};
   $('#cancelGarment').onclick=closeModal;
+  $('#mUploadBox').onclick=()=>$('#mfile').click();
   $('#mfile').onchange=e=>{
     const file=e.target.files[0];if(!file)return;
-    const reader=new FileReader();
-    reader.onload=ev=>{uploadedImg=ev.target.result;toast('Foto cargada')};
-    reader.readAsDataURL(file);
+    const box=$('#mUploadBox');
+    if(file.type.startsWith('video/')){
+      uploadedVid=URL.createObjectURL(file);
+      mediaType='video';
+      box.classList.add('has-media');
+      box.innerHTML=`<video src="${uploadedVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`;
+      toast('Video cargado (activo en esta sesión)');
+    }else{
+      const reader=new FileReader();
+      reader.onload=ev=>{
+        uploadedImg=ev.target.result;
+        uploadedVid=''; mediaType='image';
+        box.classList.add('has-media');
+        box.innerHTML=`<img src="${uploadedImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`;
+        toast('Foto cargada');
+      };
+      reader.readAsDataURL(file);
+    }
   };
   $('#modalGarmentForm').onsubmit=e=>{
     e.preventDefault();
     const n=$('#mn').value.trim();if(!n)return;
     const data={
-      n,c:$('#mc').value,size:$('#msize').value,fabric:$('#mf').value,
+      n,c:$('#mc').value,sub:$('#msub').value,size:$('#msize').value,color:chosenColor,fabric:$('#mf').value,
       price:+$('#mp').value||45,u:+$('#mu').value||0,
+      mediaType,
+      video:mediaType==='video'?uploadedVid:'',
       img:uploadedImg||'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
     };
     if(isEdit){Object.assign(existing,data);toast('Cambios guardados')}
@@ -1537,52 +1888,84 @@ function openAddEditGarment(existing=null){
 $('#fabAdd').onclick=()=>openAddEditGarment();
 $('#btnAddCloset').onclick=()=>openAddEditGarment();
 
-/* PUBLICAR EN RE:WILD */
+/* ========== RE:WILD + CALIFICACIÓN DE VENDEDOR + CHECKOUT ESTILO PEDIDOSYA/RAPPI ========== */
 function openPublishModal(){
-  let pubImg='';
+  let pubImg='', pubVid='', pubMediaType='image', pubColor='Negro';
+  const defAddr=getDefaultAddr();
   openModal(`
-    <h3>Publicar en RE:WILD</h3>
-    <p class="sub" style="margin-bottom:8px">Indica la talla en formato Perú y validamos un precio justo.</p>
+    <h3 style="margin-bottom:10px">Publicar en RE:WILD</h3>
     <form id="pubSLForm">
-      <label for="pn">Nombre de la prenda</label><input id="pn" required placeholder="Ej. Casaca beige oversize">
+      <!-- SUBIR FOTO O VIDEO EN LA PARTE SUPERIOR -->
+      <div class="media-upload-box" id="pUploadBox" role="button" tabindex="0" aria-label="Subir foto o video">
+        <span class="media-upload-ico">🎥</span>
+        <strong>Subir foto o video</strong>
+        <span class="sub" style="font-size:.74rem">Muestra los detalles reales de tu prenda</span>
+      </div>
+      <input id="pfile" type="file" accept="image/*,video/*" hidden>
+
+      <!-- TÍTULO O NOMBRE DEBAJO -->
+      <label for="pn">Título o nombre de la prenda</label>
+      <input id="pn" required placeholder="Ej. Vestido midi crema o Botines negros">
+
       <div class="row">
         <div>
           <label for="pcat">Categoría</label>
-          <select id="pcat"><option>Tops</option><option>Bottoms</option><option>Abrigos</option><option>Calzado</option><option>Accesorios</option></select>
+          <select id="pcat">${MAIN_CATS.map(c=>`<option>${c}</option>`).join('')}</select>
         </div>
-        <div><label for="psize">Talla (Perú)</label><select id="psize"></select></div>
+        <div>
+          <label for="psub">Tipo / Subcategoría</label>
+          <select id="psub"></select>
+        </div>
       </div>
+
+      <label>Color de la prenda</label>
+      <div class="color-bar" id="pubColorBar"></div>
+
       <div class="row">
+        <div><label for="psize">Talla (Perú)</label><select id="psize"></select></div>
         <div>
           <label for="pmode">Modalidad</label>
-          <select id="pmode">
-            <option value="Reventa justa">Reventa justa</option>
-            <option value="Intercambio">Intercambio (S/ 0)</option>
-            <option value="Donación">Donación (S/ 0)</option>
-          </select>
+          <select id="pmode"><option value="Reventa justa">Reventa justa</option><option value="Intercambio">Intercambio (S/ 0)</option><option value="Donación">Donación (S/ 0)</option></select>
         </div>
+      </div>
+      <div class="row">
         <div>
           <label for="pstate">Estado</label>
           <select id="pstate"><option value="Como nueva">Como nueva</option><option value="Buen estado">Buen estado</option></select>
         </div>
+        <div><label for="pdist">Distrito</label><input id="pdist" value="${defAddr?defAddr.district:'Surco, Lima'}" required></div>
       </div>
       <div class="row" id="priceInputs">
         <div><label for="pref">Precio nuevo aprox. (S/)</label><input id="pref" type="number" min="10" value="80"></div>
         <div><label for="pask">Tu precio REWILD (S/)</label><input id="pask" type="number" min="0" value="28"></div>
       </div>
-      <div class="fair-box" id="fairFeedback">Precio justo: ahorra 65% frente a comprar nuevo.</div>
-      <div class="row">
-        <div><label for="pdist">Distrito</label><input id="pdist" value="${state.profile.district||'Surco, Lima'}" required></div>
-        <div><label for="pfile">Foto (opcional)</label><input id="pfile" type="file" accept="image/*" style="padding:8px"></div>
-      </div>
+      <div class="fair-box" id="fairFeedback">Precio justo aprobado.</div>
       <button class="btn" style="margin-top:14px" type="submit">Publicar prenda</button>
     </form>
   `);
-  fillSizeSelect($('#psize'), 'Tops', 'M');
-  $('#pcat').onchange=e=>fillSizeSelect($('#psize'), e.target.value, '');
+  renderColorBar($('#pubColorBar'), pubColor, c=>{pubColor=c});
+  fillSubcatSelect($('#psub'), MAIN_CATS[0], '');
+  fillSizeSelect($('#psize'), MAIN_CATS[0], 'M');
+  $('#pcat').onchange=e=>{fillSubcatSelect($('#psub'), e.target.value, '');fillSizeSelect($('#psize'), e.target.value, '')};
+  $('#pUploadBox').onclick=()=>$('#pfile').click();
   $('#pfile').onchange=e=>{
     const f=e.target.files[0];if(!f)return;
-    const r=new FileReader();r.onload=ev=>{pubImg=ev.target.result;toast('Foto lista')};r.readAsDataURL(f);
+    const box=$('#pUploadBox');
+    if(f.type.startsWith('video/')){
+      pubVid=URL.createObjectURL(f); pubMediaType='video';
+      box.classList.add('has-media');
+      box.innerHTML=`<video src="${pubVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`;
+      toast('Video listo para publicar');
+    }else{
+      const r=new FileReader();
+      r.onload=ev=>{
+        pubImg=ev.target.result; pubVid=''; pubMediaType='image';
+        box.classList.add('has-media');
+        box.innerHTML=`<img src="${pubImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`;
+        toast('Foto lista');
+      };
+      r.readAsDataURL(f);
+    }
   };
   const evalFair=()=>{
     const mode=$('#pmode').value, st=$('#pstate').value;
@@ -1592,28 +1975,20 @@ function openPublishModal(){
     wrap.style.display='flex';
     const maxRate=st==='Como nueva'?0.45:0.30;
     const maxPrice=Math.max(8, Math.round(ref*maxRate));
-    if(ask>maxPrice){
-      box.className='fair-box warn';
-      box.textContent='Precio muy alto para segunda mano. Tope sugerido: S/ '+maxPrice+' (máx. '+Math.round(maxRate*100)+'% de S/ '+ref+').';
-      return false;
-    }
+    if(ask>maxPrice){box.className='fair-box warn';box.textContent='Tope sugerido: S/ '+maxPrice+' (máx. '+Math.round(maxRate*100)+'% de S/ '+ref+').';return false}
     const pct=ref>0?Math.round((1-ask/ref)*100):0;
-    box.className='fair-box';
-    box.textContent='✓ Precio justo aprobado: ahorra '+pct+'% frente a comprar nuevo.';
-    return true;
+    box.className='fair-box';box.textContent='✓ Precio justo aprobado: ahorra '+pct+'% frente a nuevo.';return true;
   };
-  ['pmode','pstate','pref','pask'].forEach(id=>$('#'+id).oninput=evalFair);
-  evalFair();
+  ['pmode','pstate','pref','pask'].forEach(id=>$('#'+id).oninput=evalFair); evalFair();
   $('#pubSLForm').onsubmit=e=>{
     e.preventDefault();
     if(!evalFair()){toast('Ajusta el precio al rango justo');return}
     const mode=$('#pmode').value;
     state.secondLifeFeed.unshift({
-      id:Date.now(),n:$('#pn').value.trim(),c:$('#pcat').value,size:$('#psize').value,mode,
-      price:mode==='Reventa justa'?(+$('#pask').value||0):0,
-      refPrice:mode==='Reventa justa'?(+$('#pref').value||0):0,
-      dist:$('#pdist').value.trim(),state:$('#pstate').value,
-      seller:'Tú',mine:true,sold:false,
+      id:Date.now(),n:$('#pn').value.trim(),c:$('#pcat').value,sub:$('#psub').value,size:$('#psize').value,color:pubColor,mode,
+      price:mode==='Reventa justa'?(+$('#pask').value||0):0,refPrice:mode==='Reventa justa'?(+$('#pref').value||0):0,
+      dist:$('#pdist').value.trim(),state:$('#pstate').value,seller:'Tú',rating:5.0,reviews:1,mine:true,sold:false,
+      mediaType:pubMediaType,video:pubMediaType==='video'?pubVid:'',
       img:pubImg||'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
     });
     saveState();drawSecondLife();drawProfile();closeModal();toast('Prenda publicada en RE:WILD');
@@ -1622,7 +1997,363 @@ function openPublishModal(){
 $('#btnPublishSL').onclick=openPublishModal;
 $('#btnPubFromProf').onclick=openPublishModal;
 
-/* THINK BEFORE */
+function matchesMySize(x){
+  const s=state.profile.sizes||{tops:'M',bottoms:'28',shoes:'38'};
+  if(x.size==='Estándar')return true;
+  if(x.c==='Pantalones y Faldas'||x.c==='Bottoms')return x.size===s.bottoms;
+  if(x.c==='Calzado')return x.size===s.shoes;
+  return x.size===s.tops;
+}
+
+function drawSecondLife(){
+  $('#slFilters').innerHTML=['Todo','Reventa justa','Intercambio','Upcycling','Donación']
+    .map(f=>`<button type="button" class="pill" aria-pressed="${f===slFlt}" data-sf="${f}">${f}</button>`).join('');
+  $$('#slFilters .pill').forEach(b=>b.onclick=()=>{slFlt=b.dataset.sf;drawSecondLife()});
+
+  const list=state.secondLifeFeed.filter(x=>{
+    if(x.sold)return false;
+    const mF=slFlt==='Todo'||x.mode===slFlt;
+    const mS=slSize==='ALL'||(slSize==='MY'?matchesMySize(x):x.size===slSize);
+    const mC=slColor==='ALL'||x.color===slColor;
+    const sz=(x.size||'').toLowerCase(), col=(x.color||'').toLowerCase(), sb=(x.sub||'').toLowerCase();
+    const mQ=!query||x.n.toLowerCase().includes(query)||x.dist.toLowerCase().includes(query)||x.c.toLowerCase().includes(query)||sb.includes(query)||sz===query||col.includes(query);
+    return mF&&mS&&mC&&mQ;
+  });
+
+  $('#slGrid').innerHTML=list.length ? list.map(x=>{
+    const pct=(x.price>0 && x.refPrice>x.price)?Math.round((1-x.price/x.refPrice)*100):0;
+    const priceHtml=x.price>0
+      ? `<div class="price-line"><span class="price-now">S/ ${x.price}</span>${x.refPrice?`<span class="price-old">S/ ${x.refPrice}</span>`:''}</div>`
+      : `<div class="price-line"><span class="price-now">${x.mode==='Intercambio'?'Trueque S/ 0':'Gratis'}</span></div>`;
+    return `<article class="prod-card" data-sl="${x.id}">
+      <div class="prod-img">
+        ${renderMediaTag(x, false)}
+        <span class="badge-top ${x.mode==='Reventa justa'?'badge-ok':x.mode==='Upcycling'?'badge-gold':''}">${x.mine?'Tu publicación':(x.sub||x.mode)}</span>
+        ${x.size?`<span class="badge-size-img">${x.size}</span>`:''}
+        ${pct?`<span class="badge-save">-${pct}%</span>`:''}
+      </div>
+      <div class="prod-body">
+        <div>
+          <div class="prod-title">${x.n}</div>
+          <div class="prod-meta">
+            <span class="color-dot" style="background:${getColorHex(x.color)}"></span>
+            <span>${x.color||'Varios'} · ★ ${(x.rating||5).toFixed(1)}</span>
+          </div>
+          ${priceHtml}
+        </div>
+        <div class="prod-foot">
+          <span class="cpu-tag">${x.dist.split(',')[0]}</span>
+          <button type="button" class="mini-add">Ver</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('') : '<p class="sub" style="grid-column:1/-1;padding:16px 0">No hay prendas con esos filtros.</p>';
+
+  $$('[data-sl]').forEach(c=>c.onclick=()=>openSecondLifeDetail(+c.dataset.sl));
+}
+
+function openSecondLifeDetail(id){
+  const x=state.secondLifeFeed.find(i=>i.id===id);if(!x)return;
+  const pct=(x.price>0 && x.refPrice>x.price)?Math.round((1-x.price/x.refPrice)*100):0;
+
+  if(x.mine){
+    openModal(`
+      <div class="detail-split">
+        <div class="detail-media">${renderMediaTag(x, true)}</div>
+        <div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="soft-pill">Tu publicación</span>
+            <span class="size-tag">Talla ${x.size||'M'}</span>
+            <span class="color-badge"><span class="color-dot" style="background:${getColorHex(x.color)}"></span>${x.color||'Varios'}</span>
+          </div>
+          <h2>${x.n}</h2>
+          <p class="sub" style="margin:6px 0 12px">${x.dist} · ${x.price>0?'S/ '+x.price:x.mode}</p>
+          <button type="button" class="btn" id="markSoldBtn">Marcar vendida / entregada (+1 fidelidad)</button>
+          <button type="button" class="btn btn-danger" style="margin-top:8px" id="delPubBtn">Eliminar publicación</button>
+          <button type="button" class="link" style="display:block;margin:8px auto 0" id="slClose">Cerrar</button>
+        </div>
+      </div>
+    `, true);
+    $('#markSoldBtn').onclick=()=>{markItemSold(x.id);closeModal()};
+    $('#delPubBtn').onclick=()=>{state.secondLifeFeed=state.secondLifeFeed.filter(i=>i.id!==x.id);saveState();drawSecondLife();drawProfile();closeModal();toast('Publicación eliminada')};
+    $('#slClose').onclick=closeModal;
+    return;
+  }
+
+  openModal(`
+    <div class="detail-split">
+      <div class="detail-media">${renderMediaTag(x, true)}</div>
+      <div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <span class="soft-pill">${x.mode}${pct?' · -'+pct+'%':''}</span>
+          <span class="size-tag">Talla ${x.size||'M'}</span>
+          <span class="color-badge"><span class="color-dot" style="background:${getColorHex(x.color)}"></span>${x.color||'Varios'}</span>
+        </div>
+        <h2>${x.n}</h2>
+        <div style="display:flex;align-items:center;gap:8px;margin:6px 0">
+          <span class="sub">Vende: <strong>${x.seller||'Comunidad'}</strong></span>
+          <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)} (${x.reviews||10})</span>
+        </div>
+        <p class="sub" style="margin-bottom:10px">${x.dist} · Estado: ${x.state}</p>
+        ${x.price>0?`<p style="margin-bottom:12px;font-size:1.05rem"><strong>S/ ${x.price}</strong> <span class="price-old">Ref. nuevo S/ ${x.refPrice}</span></p>`:'<p style="margin-bottom:12px"><strong>Intercambio / donación</strong> (S/ 0)</p>'}
+
+        <button type="button" class="btn" id="openCheckoutBtn">${x.price>0?'Comprar / Elegir pago y envío':'Coordinar entrega / envío'}</button>
+        <button type="button" class="glass" style="margin-top:8px" id="openChatBtn">💬 Chat directo con ${x.seller}</button>
+
+        <div style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(30,58,47,.08)">
+          <span class="sub" style="font-size:.74rem;display:block">Calificar a ${x.seller}:</span>
+          <div class="star-rate" id="sellerStars">
+            ${[1,2,3,4,5].map(n=>`<button type="button" data-st="${n}" aria-label="${n} estrellas">★</button>`).join('')}
+          </div>
+        </div>
+        <button type="button" class="link" style="display:block;margin:2px auto 0" id="slClose">Cerrar</button>
+      </div>
+    </div>
+  `, true);
+
+  $('#openCheckoutBtn').onclick=()=>openCheckoutModal(x);
+  $('#openChatBtn').onclick=()=>openChatModal(x);
+  $$('#sellerStars button').forEach(b=>b.onclick=()=>{
+    const v=+b.dataset.st;
+    x.reviews=(x.reviews||1)+1;
+    x.rating=((x.rating||5)*(x.reviews-1)+v)/x.reviews;
+    saveState();drawSecondLife();
+    $$('#sellerStars button').forEach(s=>s.classList.toggle('on', +s.dataset.st<=v));
+    toast('Calificación enviada: '+v+' ★');
+  });
+  $('#slClose').onclick=closeModal;
+}
+
+/* ========== CHECKOUT ESTILO PEDIDOSYA / RAPPI (DIRECCIÓN + ENVÍO + PAGO + CUPÓN) ========== */
+function openCheckoutModal(x){
+  let selDel='indrive';
+  let selAddrId=(getDefaultAddr()||{}).id;
+  let selPayId=(getDefaultPay()||{}).id;
+  let useCoupon=false;
+  const activeCoupon=state.coupons.find(c=>!c.used);
+
+  const providers={
+    indrive:{name:'inDrive Envíos',fee:9,eta:'25–35 min',url:'https://indrive.com/es-pe/services/delivery'},
+    uber:{name:'Uber Flash',fee:11,eta:'20–30 min',url:'https://www.uber.com/pe/es/item-delivery/'},
+    yango:{name:'Yango Delivery',fee:10,eta:'20–35 min',url:'https://delivery.yango.com/'},
+    meet:{name:'Punto medio',fee:0,eta:'A coordinar',url:''}
+  };
+
+  const renderCheckout=()=>{
+    const prov=providers[selDel];
+    const disc=(useCoupon && activeCoupon)?10:0;
+    const total=Math.max(0, (x.price||0) + prov.fee - disc);
+
+    openModal(`
+      <h3>Confirmar pedido</h3>
+      <p class="sub" style="margin-bottom:10px">${x.n} · Talla ${x.size} · ${x.color}</p>
+
+      <div class="top-row"><label style="margin:0">Dirección de entrega</label><button type="button" class="mini-add" id="ckAddAddr">+ Otra dirección</button></div>
+      <select id="ckAddr" style="margin-top:5px">
+        ${state.addresses.map(a=>`<option value="${a.id}" ${a.id===selAddrId?'selected':''}>${a.label}: ${a.street}, ${a.district}${a.ref?' ('+a.ref+')':''}</option>`).join('')}
+      </select>
+
+      <label>Envío o entrega</label>
+      <div class="delivery-grid">
+        ${Object.entries(providers).map(([k,v])=>`
+          <button type="button" class="del-opt ${k===selDel?'on':''}" data-ckdel="${k}">
+            <strong>${v.name}</strong>
+            <span>${v.fee?'Ref. S/ '+v.fee:'Gratis S/ 0'} · ${v.eta}</span>
+          </button>`).join('')}
+      </div>
+
+      <div class="top-row"><label style="margin:0">¿Cómo vas a pagar?</label><button type="button" class="mini-add" id="ckAddPay">+ Agregar pago</button></div>
+      <select id="ckPay" style="margin-top:5px">
+        ${state.payments.map(p=>`<option value="${p.id}" ${p.id===selPayId?'selected':''}>${p.type} · ${p.detail}</option>`).join('')}
+      </select>
+
+      ${activeCoupon?`<label class="check" style="margin-top:10px"><input type="checkbox" id="ckCoup" ${useCoupon?'checked':''}> Aplicar cupón <strong>${activeCoupon.code}</strong> (-S/ 10)</label>`:''}
+
+      <div class="fair-box" style="margin-top:10px">
+        Prenda: S/ ${(x.price||0).toFixed(2)} + Envío ref.: S/ ${prov.fee.toFixed(2)}${disc?' − Cupón: S/ 10.00':''}<br>
+        <strong>Total estimado: S/ ${total.toFixed(2)}</strong>
+      </div>
+
+      <button type="button" class="btn" style="margin-top:12px" id="ckConfirmBtn">${selDel==='meet'?'Confirmar y abrir chat':'Confirmar pedido y abrir '+prov.name}</button>
+      <button type="button" class="link" style="display:block;margin:8px auto 0" id="ckBack">Volver</button>
+    `);
+
+    $('#ckAddr').onchange=e=>{selAddrId=+e.target.value};
+    $('#ckPay').onchange=e=>{selPayId=+e.target.value};
+    $$('[data-ckdel]').forEach(b=>b.onclick=()=>{selDel=b.dataset.ckdel;renderCheckout()});
+    if($('#ckCoup'))$('#ckCoup').onchange=e=>{useCoupon=e.target.checked;renderCheckout()};
+    $('#ckAddAddr').onclick=()=>openAddressModal(()=>openCheckoutModal(x));
+    $('#ckAddPay').onclick=()=>openPaymentModal(()=>openCheckoutModal(x));
+    $('#ckBack').onclick=()=>openSecondLifeDetail(x.id);
+    $('#ckConfirmBtn').onclick=()=>{
+      const pay=state.payments.find(p=>p.id===selPayId)||getDefaultPay();
+      const addr=state.addresses.find(a=>a.id===selAddrId)||getDefaultAddr();
+      if(useCoupon && activeCoupon){activeCoupon.used=true;saveState();}
+      if(!state.chats[x.id])state.chats[x.id]=[];
+      state.chats[x.id].push({from:'me',text:`Confirmé ${x.n} · Pago: ${pay.type} · Entrega: ${prov.name} (${addr.district}).`});
+      saveState(); updateHeaderBars();
+      if(prov.url)window.open(prov.url,'_blank','noopener');
+      openChatModal(x);
+      toast('Pedido coordinado con '+pay.type);
+    };
+  };
+  renderCheckout();
+}
+
+/* ========== MENSAJERÍA TIPO MESSENGER / MARKETPLACE ========== */
+function openInboxModal(){
+  const ids=Object.keys(state.chats||{});
+  openModal(`
+    <div class="top-row" style="margin-bottom:10px">
+      <h3>Mensajes</h3>
+      <span class="soft-pill">${ids.length} chats</span>
+    </div>
+    ${ids.length ? ids.map(id=>{
+      const x=state.secondLifeFeed.find(i=>i.id===+id);
+      if(!x)return '';
+      const msgs=state.chats[id];
+      const last=msgs[msgs.length-1];
+      return `<div class="inbox-row" data-openchat="${x.id}">
+        <div class="pause-thumb" style="width:48px;height:48px;border-radius:14px"><img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+        <div style="flex:1;min-width:0">
+          <div class="prod-title">${x.seller} · ${x.n}</div>
+          <div class="sub" style="font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?last.text:''}</div>
+        </div>
+        <span class="sub">›</span>
+      </div>`;
+    }).join('') : '<p class="sub">Aún no tienes conversaciones. Escribe a un vendedor desde RE:WILD.</p>'}
+    <button type="button" class="link" style="display:block;margin:8px auto 0" id="closeInbox">Cerrar</button>
+  `);
+  $$('[data-openchat]').forEach(r=>r.onclick=()=>{
+    const x=state.secondLifeFeed.find(i=>i.id===+r.dataset.openchat);
+    if(x)openChatModal(x);
+  });
+  $('#closeInbox').onclick=closeModal;
+}
+$('#btnHeaderInbox').onclick=openInboxModal;
+
+function openChatModal(x){
+  if(!state.chats[x.id]){
+    state.chats[x.id]=[{from:'them',text:`¡Hola! ${x.n} (Talla ${x.size}, ${x.color}) sigue disponible en ${x.dist}.`}];
+  }
+  const renderMsgs=()=>{
+    const box=$('#chatBox');
+    box.innerHTML=state.chats[x.id].map(m=>`<div class="msg ${m.from}">${m.text}</div>`).join('');
+    box.scrollTop=box.scrollHeight;
+  };
+  openModal(`
+    <div class="top-row" style="margin-bottom:6px">
+      <div>
+        <h3>${x.seller||'Vendedor'} <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)}</span></h3>
+        <p class="sub" style="font-size:.76rem">${x.n} · Talla ${x.size} · ${x.price>0?'S/ '+x.price:x.mode}</p>
+      </div>
+      <button type="button" class="mini-add" id="goPayFromChat">💳 Pagar / Envío</button>
+    </div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="quick-replies">
+      <button type="button" data-qr="¿Sigue disponible?">¿Sigue disponible?</button>
+      <button type="button" data-qr="¿Aceptas Yape o Plin?">¿Yape/Plin?</button>
+      <button type="button" data-qr="¿Coordinamos envío por inDrive/Uber?">Envío por app</button>
+    </div>
+    <form id="chatForm" style="display:flex;gap:8px">
+      <input id="chatIn" placeholder="Escribe un mensaje..." required style="flex:1">
+      <button type="submit" class="btn btn-sm">Enviar</button>
+    </form>
+    <div class="top-row" style="margin-top:8px">
+      <button type="button" class="link" style="font-size:.8rem" id="chatToInbox">← Todos los chats</button>
+      <button type="button" class="link" style="font-size:.8rem" id="chatClose">Cerrar</button>
+    </div>
+  `);
+  renderMsgs();
+  const sendText=txt=>{
+    if(!txt.trim())return;
+    state.chats[x.id].push({from:'me',text:txt.trim()});
+    saveState();updateHeaderBars();renderMsgs();
+    setTimeout(()=>{
+      const low=txt.toLowerCase();
+      const reply=low.includes('yape')||low.includes('plin')?'Sí, acepto Yape, Plin o efectivo al momento de la entrega.'
+        :low.includes('envío')?'Perfecto, coordina el recojo en '+x.dist+' y te paso mi referencia.'
+        :'¡Genial! Avísame qué hora te queda bien.';
+      state.chats[x.id].push({from:'them',text:reply});
+      saveState();if($('#chatBox'))renderMsgs();
+    },600);
+  };
+  $$('[data-qr]').forEach(b=>b.onclick=()=>sendText(b.dataset.qr));
+  $('#chatForm').onsubmit=e=>{e.preventDefault();sendText($('#chatIn').value);$('#chatIn').value=''};
+  $('#goPayFromChat').onclick=()=>openCheckoutModal(x);
+  $('#chatToInbox').onclick=openInboxModal;
+  $('#chatClose').onclick=closeModal;
+}
+
+/* ========== DIRECCIONES (CON REFERENCIA OPCIONAL) Y PAGOS ========== */
+function openAddressModal(onDone=null, existing=null){
+  const isEdit=!!existing;
+  openModal(`
+    <h3>${isEdit?'Editar dirección':'Agregar nueva dirección'}</h3>
+    <p class="sub" style="margin-bottom:8px">Guarda casa, trabajo o universidad. La referencia es opcional.</p>
+    <form id="addrForm">
+      <div class="row">
+        <div>
+          <label for="aLabel">Etiqueta</label>
+          <select id="aLabel">${['Casa','Trabajo','Universidad','Otro'].map(l=>`<option ${existing&&existing.label===l?'selected':''}>${l}</option>`).join('')}</select>
+        </div>
+        <div><label for="aDist">Distrito</label><input id="aDist" required placeholder="Ej. Miraflores, Lima" value="${existing?existing.district:''}"></div>
+      </div>
+      <label for="aStreet">Dirección exacta</label>
+      <input id="aStreet" required placeholder="Av. / Calle / Mz. Lt." value="${existing?existing.street:''}">
+      <label for="aRef">Referencia (opcional)</label>
+      <input id="aRef" placeholder="Ej. Frente al parque, puerta blanca" value="${existing?existing.ref:''}">
+      <label class="check"><input type="checkbox" id="aDef" ${!existing||existing.isDefault?'checked':''}> Usar como dirección principal</label>
+      <button class="btn" style="margin-top:10px" type="submit">Guardar dirección</button>
+    </form>
+  `);
+  $('#addrForm').onsubmit=e=>{
+    e.preventDefault();
+    const isDef=$('#aDef').checked;
+    if(isDef)state.addresses.forEach(a=>a.isDefault=false);
+    const data={label:$('#aLabel').value,district:$('#aDist').value.trim(),street:$('#aStreet').value.trim(),ref:$('#aRef').value.trim(),isDefault:isDef};
+    if(isEdit)Object.assign(existing,data);
+    else state.addresses.push({id:Date.now(),...data});
+    saveState();drawProfile();updateHeaderBars();
+    toast('Dirección guardada');
+    if(onDone)onDone(); else closeModal();
+  };
+}
+
+function openPaymentModal(onDone=null){
+  openModal(`
+    <h3>Agregar método de pago</h3>
+    <p class="sub" style="margin-bottom:8px">Como en PedidosYa o Rappi, elige cómo prefieres pagar.</p>
+    <form id="payForm">
+      <label for="pyType">Tipo de pago</label>
+      <select id="pyType">
+        <option value="Yape">Yape</option>
+        <option value="Plin">Plin</option>
+        <option value="Tarjeta Visa/Mastercard">Tarjeta Visa / Mastercard</option>
+        <option value="Efectivo">Efectivo contra entrega</option>
+      </select>
+      <label for="pyDet">Detalle (celular Yape/Plin o últimos 4 dígitos)</label>
+      <input id="pyDet" required placeholder="Ej. 987 654 321 o •••• 4521">
+      <label class="check"><input type="checkbox" id="pyDef" checked> Usar como método principal</label>
+      <button class="btn" style="margin-top:10px" type="submit">Guardar método de pago</button>
+    </form>
+  `);
+  $('#payForm').onsubmit=e=>{
+    e.preventDefault();
+    const isDef=$('#pyDef').checked;
+    if(isDef)state.payments.forEach(p=>p.isDefault=false);
+    state.payments.push({id:Date.now(),type:$('#pyType').value,detail:$('#pyDet').value.trim(),isDefault:isDef});
+    saveState();drawProfile();updateHeaderBars();
+    toast('Método de pago agregado');
+    if(onDone)onDone(); else closeModal();
+  };
+}
+$('#btnHeaderPay').onclick=()=>{mod('profile');setProfTab(2)};
+$('#topAddrBar').onclick=()=>{mod('profile');setProfTab(1)};
+$('#btnAddAddr').onclick=()=>openAddressModal();
+$('#btnAddPay').onclick=()=>openPaymentModal();
+
+/* ========== THINK BEFORE & CARE ========== */
 function drawPause(){
   $('#pauseCount').textContent=state.pauseItems.length+' en espera';
   $('#pauseList').innerHTML=state.pauseItems.length ? state.pauseItems.map(it=>`
@@ -1634,16 +2365,10 @@ function drawPause(){
         <span class="timer-badge">Faltan ${it.hours} h de pausa</span>
       </div>
       <button type="button" class="mini-add" data-drop="${it.id}">No comprar</button>
-    </div>
-  `).join('') : '<p class="sub" style="margin-top:8px">No tienes compras en pausa por ahora.</p>';
+    </div>`).join('') : '<p class="sub" style="margin-top:8px">No tienes compras en pausa.</p>';
   $$('[data-drop]').forEach(b=>b.onclick=()=>{
     const idx=state.pauseItems.findIndex(x=>x.id===+b.dataset.drop);
-    if(idx>-1){
-      state.savedMoney+=state.pauseItems[idx].price;
-      state.pauseItems.splice(idx,1);
-      saveState();drawPause();updateStats();
-      toast('Compra evitada · Ahorro actualizado');
-    }
+    if(idx>-1){state.savedMoney+=state.pauseItems[idx].price;state.pauseItems.splice(idx,1);saveState();drawPause();updateStats();toast('Compra evitada · Ahorro sumado')}
   });
 }
 
@@ -1654,38 +2379,23 @@ $('#thinkForm').onsubmit=e=>{
   const sim=state.closet.filter(x=>x.c===c).length,cpu=p/u,imp=m==='deal'||m==='trend';
   const slAlt=Math.max(15, Math.round(p*0.35));
   let v,t;
-  if(imp&&(sim>=1||!k)){
-    v='Pausa recomendada de 48 horas';
-    t='Responde a '+(m==='deal'?'una oferta':'una tendencia')+' y ya tienes '+sim+' prendas en '+c+'. En RE:WILD algo similar ronda S/ '+slAlt+'.';
-  } else if(cpu>8){
-    v='Costo por uso alto (S/ '+cpu.toFixed(2)+')';
-    t='Conviene revisar opciones en RE:WILD (desde ~S/ '+slAlt+') o combinar lo que ya tienes.';
-  } else {
-    v='Compra consciente';
-    t='Buen costo por uso (S/ '+cpu.toFixed(2)+'/uso) y encaja bien con tu armario.';
-  }
+  if(imp&&(sim>=1||!k)){v='Pausa recomendada de 48 horas';t='Responde a '+(m==='deal'?'una oferta':'una tendencia')+'. En RE:WILD algo similar ronda S/ '+slAlt+'.'}
+  else if(cpu>8){v='Costo por uso alto (S/ '+cpu.toFixed(2)+')';t='Revisa opciones en RE:WILD (desde ~S/ '+slAlt+') o combina lo que ya tienes.'}
+  else{v='Compra consciente';t='Buen costo por uso (S/ '+cpu.toFixed(2)+'/uso) y encaja bien con tu armario.'}
   const o=$('#thinkOut');o.hidden=false;
-  o.innerHTML=`<h3>${v}</h3>
-    <p>Costo por uso: <strong>S/ ${cpu.toFixed(2)}</strong> · Similares en armario: <strong>${sim}</strong></p>
-    <p style="margin-top:6px;font-size:.86rem">${t}</p>
-    <div class="row" style="margin-top:12px">
-      <button type="button" class="glass" id="savePause">Pausar 48 h</button>
-      <button type="button" class="glass" id="goSL">Ver RE:WILD</button>
-    </div>`;
-  $('#savePause').onclick=()=>{
-    state.pauseItems.unshift({id:Date.now(),n,price:p,uses:u,cat:c,hours:48});
-    saveState();drawPause();toast('Guardado en Lista de Pausa 48 h');
-  };
+  o.innerHTML=`<h3>${v}</h3><p>Costo por uso: <strong>S/ ${cpu.toFixed(2)}</strong> · Similares: <strong>${sim}</strong></p><p style="margin-top:6px;font-size:.86rem">${t}</p>
+    <div class="row" style="margin-top:12px"><button type="button" class="glass" id="savePause">Pausar 48 h</button><button type="button" class="glass" id="goSL">Ver RE:WILD</button></div>`;
+  $('#savePause').onclick=()=>{state.pauseItems.unshift({id:Date.now(),n,price:p,uses:u,cat:c,hours:48});saveState();drawPause();toast('Guardado en Lista de Pausa 48 h')};
   $('#goSL').onclick=()=>mod('second');
 };
 
-/* CARE & REPAIR */
 const care={
-  'Algodón':['Lavar del revés con agua fría o tibia','Evitar secadora de calor alto para no encoger fibras','Planchar del revés a temperatura media'],
-  'Lino':['Lavar a mano o en ciclo delicado con jabón neutro','Secar colgado a la sombra','Planchar ligeramente húmedo'],
-  'Lana':['Lavar a mano con agua fría sin retorcer','Secar en superficie plana','Guardar doblada para que no se deforme'],
-  'Denim':['Lavar del revés solo cuando haga falta','Usar agua fría para conservar el color','Secar al aire libre sin sol directo'],
-  'Reparación':['Botón suelto: coser con hilo doble y pequeña holgura','Costura abierta: reforzar con puntada atrás','Hilachas: cortar con tijera, no jalar','Agujero pequeño: parche interno o zurcido visible']
+  'Algodón':['Lavar del revés con agua fría o tibia','Evitar secadora de calor alto','Planchar del revés a temperatura media'],
+  'Lino':['Lavar a mano o ciclo delicado con jabón neutro','Secar colgado a la sombra','Planchar ligeramente húmedo'],
+  'Lana':['Lavar a mano con agua fría sin retorcer','Secar en superficie plana','Guardar doblada'],
+  'Denim':['Lavar del revés solo cuando haga falta','Usar agua fría para conservar color','Secar al aire libre sin sol directo'],
+  'Cuero / Eco':['Limpiar con paño húmedo suave','Evitar exposición directa al sol o calor','Guardar colgada en gancho ancho'],
+  'Reparación':['Botón suelto: coser con hilo doble','Costura abierta: reforzar con puntada atrás','Agujero pequeño: parche interno o zurcido']
 };
 let fab='Algodón';const done={};
 function drawCare(){
@@ -1702,260 +2412,50 @@ function drawCare(){
   upd();
 }
 
-/* RE:WILD */
-function matchesMySize(x){
-  const s=state.profile.sizes||{tops:'M',bottoms:'28',shoes:'38'};
-  if(x.size==='Estándar')return true;
-  if(x.c==='Bottoms')return x.size===s.bottoms;
-  if(x.c==='Calzado')return x.size===s.shoes;
-  return x.size===s.tops;
-}
-
-function drawSecondLife(){
-  $('#slFilters').innerHTML=['Todo','Reventa justa','Intercambio','Upcycling','Donación']
-    .map(f=>`<button type="button" class="pill" aria-pressed="${f===slFlt}" data-sf="${f}">${f}</button>`).join('');
-  $$('#slFilters .pill').forEach(b=>b.onclick=()=>{slFlt=b.dataset.sf;drawSecondLife()});
-
-  const list=state.secondLifeFeed.filter(x=>{
-    if(x.sold)return false;
-    const mF=slFlt==='Todo'||x.mode===slFlt;
-    const mS=slSize==='ALL'||(slSize==='MY'?matchesMySize(x):x.size===slSize);
-    const sz=(x.size||'').toLowerCase();
-    const mQ=!query||x.n.toLowerCase().includes(query)||x.dist.toLowerCase().includes(query)||sz===query;
-    return mF&&mS&&mQ;
-  });
-
-  $('#slGrid').innerHTML=list.length ? list.map(x=>{
-    const pct=(x.price>0 && x.refPrice>x.price)?Math.round((1-x.price/x.refPrice)*100):0;
-    const priceHtml=x.price>0
-      ? `<div class="price-line"><span class="price-now">S/ ${x.price}</span>${x.refPrice?`<span class="price-old">S/ ${x.refPrice}</span>`:''}</div>`
-      : `<div class="price-line"><span class="price-now">${x.mode==='Intercambio'?'Trueque S/ 0':'Gratis'}</span></div>`;
-    return `<article class="prod-card" data-sl="${x.id}">
-      <div class="prod-img">
-        <img src="${x.img}" alt="${x.n}" onerror="this.style.display='none'">
-        <span class="badge-top ${x.mode==='Reventa justa'?'badge-ok':x.mode==='Upcycling'?'badge-gold':''}">${x.mine?'Tu publicación':x.mode}</span>
-        ${x.size?`<span class="badge-size-img">${x.size}</span>`:''}
-        ${pct?`<span class="badge-save">-${pct}%</span>`:''}
-      </div>
-      <div class="prod-body">
-        <div>
-          <div class="prod-title">${x.n}</div>
-          <div class="prod-meta">${x.dist} · Talla ${x.size||'Estándar'}</div>
-          ${priceHtml}
-        </div>
-        <div class="prod-foot">
-          <span class="cpu-tag">${x.state}</span>
-          <button type="button" class="mini-add">Ver</button>
-        </div>
-      </div>
-    </article>`;
-  }).join('') : '<p class="sub" style="grid-column:1/-1;padding:16px 0">No hay prendas disponibles en esa talla por ahora.</p>';
-
-  $$('[data-sl]').forEach(c=>c.onclick=()=>openSecondLifeDetail(+c.dataset.sl));
-}
-
-function openSecondLifeDetail(id){
-  const x=state.secondLifeFeed.find(i=>i.id===id);if(!x)return;
-  const pct=(x.price>0 && x.refPrice>x.price)?Math.round((1-x.price/x.refPrice)*100):0;
-
-  if(x.mine){
-    openModal(`
-      <div style="border-radius:18px;overflow:hidden;height:185px;background:#e6dfd1;margin-bottom:12px">
-        <img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">
-      </div>
-      <span class="soft-pill" style="margin-bottom:6px">Tu publicación · ${x.mode}</span>
-      <span class="size-tag">Talla ${x.size||'Estándar'}</span>
-      <h3>${x.n}</h3>
-      <p class="sub" style="margin:6px 0 12px">${x.dist} · ${x.price>0?'S/ '+x.price:'Sin pago en dinero'}</p>
-      <button type="button" class="btn" id="markSoldBtn">Marcar como vendida / entregada (+1 fidelidad)</button>
-      <button type="button" class="btn btn-danger" style="margin-top:8px" id="delPubBtn">Eliminar publicación</button>
-      <button type="button" class="link" style="display:block;margin:8px auto 0" id="slClose">Cerrar</button>
-    `);
-    $('#markSoldBtn').onclick=()=>{markItemSold(x.id);closeModal()};
-    $('#delPubBtn').onclick=()=>{state.secondLifeFeed=state.secondLifeFeed.filter(i=>i.id!==x.id);saveState();drawSecondLife();drawProfile();closeModal();toast('Publicación eliminada')};
-    $('#slClose').onclick=closeModal;
-    return;
-  }
-
-  openModal(`
-    <div style="border-radius:18px;overflow:hidden;height:185px;background:#e6dfd1;margin-bottom:12px">
-      <img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">
-    </div>
-    <div class="top-row">
-      <div><span class="soft-pill">${x.mode}${pct?' · -'+pct+'%':''}</span><span class="size-tag">Talla ${x.size||'Estándar'}</span></div>
-      <span class="sub" style="font-size:.78rem">Vende: <strong>${x.seller||'Comunidad'}</strong></span>
-    </div>
-    <h3 style="margin-top:6px">${x.n}</h3>
-    <p class="sub" style="margin:4px 0 10px">${x.dist} · Estado: ${x.state}</p>
-    ${x.price>0?`<p style="margin-bottom:12px"><strong>Precio REWILD: S/ ${x.price}</strong> <span class="price-old">Ref. nuevo S/ ${x.refPrice}</span></p>`:'<p style="margin-bottom:12px"><strong>Intercambio / donación directa</strong> (S/ 0).</p>'}
-    <div class="row" style="margin-bottom:10px">
-      <button type="button" class="btn btn-sm" style="flex:1" id="openChatBtn">💬 Chat directo</button>
-      ${state.prefs.fastDelivery?'<button type="button" class="btn btn-sm btn-soft" style="flex:1" id="openDeliveryBtn">🛵 Coordinar envío</button>':''}
-    </div>
-    <button type="button" class="link" style="display:block;margin:4px auto 0" id="slClose">Cerrar</button>
-  `);
-  $('#openChatBtn').onclick=()=>openChatModal(x);
-  if($('#openDeliveryBtn'))$('#openDeliveryBtn').onclick=()=>openDeliveryModal(x);
-  $('#slClose').onclick=closeModal;
-}
-
-function openChatModal(x){
-  if(!state.chats[x.id]){
-    state.chats[x.id]=[
-      {from:'them',text:`¡Hola! Sí, ${x.n} (Talla ${x.size||'Estándar'}) sigue disponible en ${x.dist}. ¿Prefieres entrega presencial o envío por app?`}
-    ];
-  }
-  const renderMsgs=()=>{
-    const box=$('#chatBox');
-    box.innerHTML=state.chats[x.id].map(m=>`<div class="msg ${m.from}">${m.text}</div>`).join('');
-    box.scrollTop=box.scrollHeight;
-  };
-  openModal(`
-    <div class="top-row" style="margin-bottom:6px">
-      <div>
-        <h3>Chat con ${x.seller||'Vendedor'}</h3>
-        <p class="sub" style="font-size:.78rem">${x.n} · Talla ${x.size||'Estándar'} · ${x.price>0?'S/ '+x.price:x.mode}</p>
-      </div>
-      <button type="button" class="mini-add" id="goDelFromChat">🛵 Envío</button>
-    </div>
-    <div class="chat-box" id="chatBox"></div>
-    <div class="quick-replies">
-      <button type="button" data-qr="¿Sigue disponible?">¿Sigue disponible?</button>
-      <button type="button" data-qr="¿La talla es exacta o queda holgada?">¿Cómo calza?</button>
-      <button type="button" data-qr="Te envío un motorizado por inDrive/Uber">Envío por app</button>
-    </div>
-    <form id="chatForm" style="display:flex;gap:8px">
-      <input id="chatIn" placeholder="Escribe un mensaje..." required style="flex:1">
-      <button type="submit" class="btn btn-sm">Enviar</button>
-    </form>
-    <button type="button" class="link" style="display:block;margin:8px auto 0" id="chatBack">Volver a la prenda</button>
-  `);
-  renderMsgs();
-  const sendText=txt=>{
-    if(!txt.trim())return;
-    state.chats[x.id].push({from:'me',text:txt.trim()});
-    saveState();renderMsgs();
-    setTimeout(()=>{
-      const low=txt.toLowerCase();
-      const reply=low.includes('envío')||low.includes('indrive')
-        ? 'Perfecto, coordina el recojo en '+x.dist+' y te paso mi referencia exacta.'
-        : low.includes('calza')||low.includes('talla')
-        ? 'Es talla '+(x.size||'Estándar')+' estándar de Perú, calza súper cómodo.'
-        : '¡Genial! Avísame qué horario te queda mejor hoy o mañana.';
-      state.chats[x.id].push({from:'them',text:reply});
-      saveState();if($('#chatBox'))renderMsgs();
-    },650);
-  };
-  $$('[data-qr]').forEach(b=>b.onclick=()=>sendText(b.dataset.qr));
-  $('#chatForm').onsubmit=e=>{e.preventDefault();sendText($('#chatIn').value);$('#chatIn').value=''};
-  $('#goDelFromChat').onclick=()=>openDeliveryModal(x);
-  $('#chatBack').onclick=()=>openSecondLifeDetail(x.id);
-}
-
-function openDeliveryModal(x){
-  let selected='indrive';
-  const providers={
-    indrive:{name:'inDrive Envíos',est:'S/ 7 – S/ 11',eta:'25–35 min',url:'https://indrive.com/es-pe/services/delivery'},
-    uber:{name:'Uber Flash',est:'S/ 9 – S/ 14',eta:'20–30 min',url:'https://www.uber.com/pe/es/item-delivery/'},
-    yango:{name:'Yango Delivery',est:'S/ 8 – S/ 12',eta:'20–35 min',url:'https://delivery.yango.com/'},
-    meet:{name:'Punto medio (Presencial)',est:'S/ 0',eta:'A coordinar',url:''}
-  };
-  openModal(`
-    <h3>Coordinar entrega o envío</h3>
-    <p class="sub" style="margin-bottom:10px">${x.n} · Recojo en <strong>${x.dist}</strong></p>
-    <label for="delDest">Tu distrito de entrega</label>
-    <input id="delDest" value="${state.profile.district||'Surco, Lima'}">
-    <label>Elige cómo recibir tu prenda</label>
-    <div class="delivery-grid" id="delGrid">
-      ${Object.entries(providers).map(([k,v])=>`
-        <button type="button" class="del-opt ${k===selected?'on':''}" data-prov="${k}">
-          <strong>${v.name}</strong>
-          <span>Ref. ${v.est} · ${v.eta}</span>
-        </button>
-      `).join('')}
-    </div>
-    <div class="fair-box" id="delSummary">Tarifa referencial con inDrive Envíos: S/ 7 – S/ 11. Te enlazamos a la app para solicitar el motorizado.</div>
-    <button type="button" class="btn" style="margin-top:12px" id="delActionBtn">Abrir inDrive Envíos</button>
-    <button type="button" class="link" style="display:block;margin:8px auto 0" id="delBack">Volver</button>
-  `);
-  const updateDel=()=>{
-    const p=providers[selected], dest=$('#delDest').value.trim()||'tu distrito';
-    $$('#delGrid .del-opt').forEach(b=>b.classList.toggle('on',b.dataset.prov===selected));
-    if(selected==='meet'){
-      $('#delSummary').textContent='Entrega presencial sin costo (S/ 0) entre '+x.dist+' y '+dest+'. Coordina lugar seguro por chat.';
-      $('#delActionBtn').textContent='Confirmar punto medio por chat';
-    }else{
-      $('#delSummary').textContent=`${p.name} (${x.dist} → ${dest}): estimado referencial ${p.est}. Solicita el envío directo en su app.`;
-      $('#delActionBtn').textContent='Abrir '+p.name;
-    }
-  };
-  $$('#delGrid .del-opt').forEach(b=>b.onclick=()=>{selected=b.dataset.prov;updateDel()});
-  $('#delDest').oninput=updateDel;
-  $('#delActionBtn').onclick=()=>{
-    const p=providers[selected];
-    if(selected==='meet'){openChatModal(x);toast('Coordina tu punto de encuentro en el chat');return}
-    window.open(p.url,'_blank','noopener');
-    toast('Abriendo '+p.name+' para gestionar el envío');
-  };
-  $('#delBack').onclick=()=>openSecondLifeDetail(x.id);
-}
-
-/* FIDELIDAD */
+/* ========== FIDELIDAD Y PERFIL ========== */
 function markItemSold(id){
   const item=state.secondLifeFeed.find(x=>x.id===id);
   if(!item||item.sold)return;
-  item.sold=true;
-  state.soldCount=(state.soldCount||0)+1;
+  item.sold=true; state.soldCount=(state.soldCount||0)+1;
   if(state.soldCount % 3 === 0){
     const code='REWILD-'+Math.floor(100+Math.random()*900);
-    state.coupons.unshift({
-      code,
-      desc:'20% dto. en prenda RE:WILD o S/ 10 en envío (Premio por '+state.soldCount+' prendas)',
-      used:false
-    });
-    toast('🎉 ¡Desbloqueaste un nuevo cupón de fidelidad: '+code+'!');
+    state.coupons.unshift({code,desc:'S/ 10 dto. en prenda RE:WILD o envío (Premio por '+state.soldCount+' prendas)',used:false});
+    toast('🎉 ¡Nuevo cupón desbloqueado: '+code+'!');
   }else{
-    const rem=3-(state.soldCount%3);
-    toast('¡Venta registrada! Te falta'+(rem===1?' 1 prenda':'n '+rem+' prendas')+' para tu próximo cupón');
+    toast('¡Venta registrada! +1 punto de fidelidad');
   }
   saveState();drawSecondLife();drawProfile();
 }
 
-/* PERFIL DIDÁCTICO iOS */
-let profTab=0;
 function setProfTab(idx){
-  profTab=idx;
   $('#segThumb').style.transform=`translateX(${idx*100}%)`;
   $$('#profSeg button').forEach((b,i)=>b.classList.toggle('on',i===idx));
   $$('[data-ppanel]').forEach(p=>p.hidden=+p.dataset.ppanel!==idx);
 }
 $$('#profSeg button').forEach(b=>b.onclick=()=>setProfTab(+b.dataset.ptab));
 
-function calcAge(birthStr){
-  if(!birthStr)return '';
-  const b=new Date(birthStr+'T00:00:00'), now=new Date();
-  let age=now.getFullYear()-b.getFullYear();
-  const m=now.getMonth()-b.getMonth();
-  if(m<0||(m===0 && now.getDate()<b.getDate()))age--;
-  return age>=0?age+' años':'';
-}
+$('#avatarUploadTrigger').onclick=()=>$('#avatarFile').click();
+$('#avatarFile').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{state.profile.photo=ev.target.result;saveState();drawProfile();toast('Foto de perfil actualizada')};
+  r.readAsDataURL(f);
+};
 
 function drawProfile(){
-  const p=state.profile;
-  const sz=p.sizes||{tops:'M',bottoms:'28',shoes:'38'};
-  $('#profAvatar').textContent=(p.name||'R').charAt(0).toUpperCase();
+  const p=state.profile, sz=p.sizes||{tops:'M',bottoms:'28',shoes:'38'}, defAddr=getDefaultAddr();
+  $('#profAvatar').innerHTML=p.photo?`<img src="${p.photo}" alt="Foto de perfil">`:(p.name||'R').charAt(0).toUpperCase();
   $('#profName').textContent=p.name||'Mi Perfil';
   $('#profHandle').textContent='@'+(p.username||'usuario');
-  $('#profMeta').textContent=(p.district||'Lima')+(p.bio?' · '+p.bio:'');
-  $('#headerDistrict').textContent=p.district||'Lima, PE';
+  $('#profMeta').textContent=(defAddr?defAddr.district:'Lima')+(p.bio?' · '+p.bio:'');
 
+  const age=getExactAge(p.birth);
   $('#profBirthVal').textContent=p.birth||'Sin registrar';
-  $('#profAgeBadge').textContent=calcAge(p.birth)||'Edad';
+  $('#profAgeBadge').textContent=age>=0?age+' años':'+18';
   $('#profPhoneVal').textContent=p.phone||'Sin registrar';
   $('#profEmailVal').textContent=p.email||state.account?.email||'Sin registrar';
 
-  const sold=state.soldCount||0;
-  const modStep=sold%3;
+  const sold=state.soldCount||0, modStep=sold%3;
   $('#profSoldBadge').textContent=sold+(sold===1?' vendida':' vendidas');
   $('#loyaltyDots').innerHTML=[0,1,2].map(i=>`<div class="loyalty-dot ${i<modStep?'filled':''}"></div>`).join('');
   $('#loyaltyProgress').textContent=`${modStep} / 3 para tu próximo cupón`;
@@ -1963,65 +2463,70 @@ function drawProfile(){
 
   $('#couponsList').innerHTML=state.coupons.length ? state.coupons.map((c,idx)=>`
     <div class="coupon-card" style="${c.used?'opacity:.55':''}">
-      <div>
-        <div style="font-size:.82rem;font-weight:600">${c.desc}</div>
-        <span class="coupon-code">${c.code}</span>
-      </div>
+      <div><div style="font-size:.82rem;font-weight:600">${c.desc}</div><span class="coupon-code">${c.code}</span></div>
       <button type="button" class="mini-add" data-copy="${idx}">${c.used?'Usado':'Copiar'}</button>
-    </div>
-  `).join('') : '<p class="sub">Vende o intercambia 3 prendas en RE:WILD para ganar tu primer cupón.</p>';
-
-  $$('[data-copy]').forEach(b=>b.onclick=()=>{
-    const c=state.coupons[+b.dataset.copy];if(!c)return;
-    navigator.clipboard?.writeText(c.code).catch(()=>{});
-    toast('Cupón '+c.code+' copiado');
-  });
+    </div>`).join('') : '<p class="sub">Circula 3 prendas en RE:WILD para ganar tu primer cupón.</p>';
+  $$('[data-copy]').forEach(b=>b.onclick=()=>{const c=state.coupons[+b.dataset.copy];if(c){navigator.clipboard?.writeText(c.code).catch(()=>{});toast('Cupón '+c.code+' copiado')}});
 
   const mine=state.secondLifeFeed.filter(x=>x.mine);
   $('#myListings').innerHTML=mine.length ? mine.map(x=>`
     <div class="pause-item">
-      <div class="pause-thumb" style="overflow:hidden"><img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+      <div class="pause-thumb"><img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
       <div class="pause-info">
         <div class="prod-title">${x.n} <span class="size-tag">${x.size||'M'}</span></div>
         <div class="prod-meta">${x.price>0?'S/ '+x.price:x.mode} · ${x.sold?'Entregada ✓':'Activa'}</div>
       </div>
       ${x.sold?'<span class="soft-pill">Sumó +1</span>':`<button type="button" class="mini-add" data-sold="${x.id}">Marcar vendida</button>`}
-    </div>
-  `).join('') : '<p class="sub">Aún no publicas prendas en RE:WILD.</p>';
+    </div>`).join('') : '<p class="sub">Aún no publicas prendas.</p>';
   $$('[data-sold]').forEach(b=>b.onclick=()=>markItemSold(+b.dataset.sold));
 
-  /* Selectores táctiles de tallas */
+  /* Direcciones */
+  $('#addressesList').innerHTML=state.addresses.map(a=>`
+    <div class="pause-item" style="justify-content:space-between">
+      <div class="pause-info">
+        <div class="prod-title">${a.label} ${a.isDefault?'<span class="soft-pill">Principal</span>':''}</div>
+        <div class="prod-meta">${a.street} · ${a.district}</div>
+        ${a.ref?`<div class="sub" style="font-size:.73rem">Ref.: ${a.ref}</div>`:''}
+      </div>
+      <div style="display:flex;gap:5px;flex-direction:column">
+        <button type="button" class="mini-add" data-editaddr="${a.id}">Editar</button>
+        ${!a.isDefault?`<button type="button" class="mini-add" data-defaddr="${a.id}">Principal</button>`:''}
+      </div>
+    </div>`).join('');
+  $$('[data-editaddr]').forEach(b=>b.onclick=()=>{const a=state.addresses.find(x=>x.id===+b.dataset.editaddr);if(a)openAddressModal(null,a)});
+  $$('[data-defaddr]').forEach(b=>b.onclick=()=>{state.addresses.forEach(a=>a.isDefault=(a.id===+b.dataset.defaddr));saveState();drawProfile();updateHeaderBars();toast('Dirección principal actualizada')});
+
+  /* Métodos de pago */
+  $('#paymentsList').innerHTML=state.payments.map(py=>`
+    <div class="pause-item" style="justify-content:space-between">
+      <div class="pause-info">
+        <div class="prod-title">${py.type} ${py.isDefault?'<span class="soft-pill">Principal</span>':''}</div>
+        <div class="prod-meta">${py.detail}</div>
+      </div>
+      <div style="display:flex;gap:5px">
+        ${!py.isDefault?`<button type="button" class="mini-add" data-defpay="${py.id}">Usar</button>`:''}
+        ${state.payments.length>1?`<button type="button" class="mini-add" style="color:var(--danger)" data-delpay="${py.id}">✕</button>`:''}
+      </div>
+    </div>`).join('');
+  $$('[data-defpay]').forEach(b=>b.onclick=()=>{state.payments.forEach(p=>p.isDefault=(p.id===+b.dataset.defpay));saveState();drawProfile();updateHeaderBars();toast('Método de pago actualizado')});
+  $$('[data-delpay]').forEach(b=>b.onclick=()=>{state.payments=state.payments.filter(p=>p.id!==+b.dataset.delpay);if(!state.payments.some(p=>p.isDefault)&&state.payments[0])state.payments[0].isDefault=true;saveState();drawProfile();updateHeaderBars();toast('Método eliminado')});
+
+  /* Tallas */
   const renderPick=(el, list, key)=>{
     $(el).innerHTML=list.map(v=>`<button type="button" class="size-chip ${sz[key]===v?'on':''}" data-sz="${v}">${v}</button>`).join('');
-    $$(`${el} .size-chip`).forEach(btn=>btn.onclick=()=>{
-      state.profile.sizes[key]=btn.dataset.sz;
-      saveState();drawProfile();drawSecondLife();toast('Talla actualizada: '+btn.dataset.sz);
-    });
+    $$(`${el} .size-chip`).forEach(btn=>btn.onclick=()=>{state.profile.sizes[key]=btn.dataset.sz;saveState();drawProfile();drawSecondLife();toast('Talla: '+btn.dataset.sz)});
   };
-  renderPick('#pickTops', ['XS','S','M','L','XL'], 'tops');
-  renderPick('#pickBottoms', ['26','28','30','32','34','36'], 'bottoms');
-  renderPick('#pickShoes', ['35','36','37','38','39','40','41','42','43'], 'shoes');
+  renderPick('#pickTops',['XS','S','M','L','XL'],'tops');
+  renderPick('#pickBottoms',['26','28','30','32','34','36'],'bottoms');
+  renderPick('#pickShoes',['35','36','37','38','39','40','41','42','43'],'shoes');
 
-  /* Switches movibles iOS */
   $('#swOnlySize').checked=!!state.prefs.onlyMySize;
-  $('#swPauseAlert').checked=!!state.prefs.pauseAlert;
   $('#swHidePhone').checked=!!state.prefs.hidePhone;
-  $('#swDelivery').checked=!!state.prefs.fastDelivery;
+  updateHeaderBars();
 }
 
-$('#swOnlySize').onchange=e=>{
-  state.prefs.onlyMySize=e.target.checked;
-  slSize=e.target.checked?'MY':'ALL';
-  $('#slSizeFilter').value=slSize;
-  saveState();drawSecondLife();
-  toast(e.target.checked?'RE:WILD filtrado a tus tallas':'Mostrando todas las tallas');
-};
-$('#swPauseAlert').onchange=e=>{state.prefs.pauseAlert=e.target.checked;saveState();toast(e.target.checked?'Recordatorio 48 h activado':'Recordatorio desactivado')};
-$('#swHidePhone').onchange=e=>{state.prefs.hidePhone=e.target.checked;saveState();toast(e.target.checked?'Teléfono oculto en publicaciones':'Teléfono visible al coordinar')};
-$('#swDelivery').onchange=e=>{state.prefs.fastDelivery=e.target.checked;saveState();toast(e.target.checked?'Envíos por app activados':'Envíos por app ocultos')};
-
-$('#rowLoadSamples').onclick=()=>{state.closet=SAMPLE_CLOSET.slice();saveState();drawCloset();toast('Prendas de ejemplo cargadas')};
-$('#rowClearCloset').onclick=()=>{state.closet=[];saveState();drawCloset();toast('Armario vaciado: listo para subir tu ropa')};
+$('#swOnlySize').onchange=e=>{state.prefs.onlyMySize=e.target.checked;slSize=e.target.checked?'MY':'ALL';$('#slSizeFilter').value=slSize;saveState();drawSecondLife();toast(e.target.checked?'Solo tus tallas activado':'Todas las tallas')};
+$('#swHidePhone').onchange=e=>{state.prefs.hidePhone=e.target.checked;saveState();toast(e.target.checked?'Teléfono oculto':'Teléfono visible')};
 
 $('#btnEditProfile').onclick=()=>{
   const rawPhone=(state.profile.phone||'').replace(/^\+51\s*/,'');
@@ -2032,7 +2537,6 @@ $('#btnEditProfile').onclick=()=>{
         <div><label for="pfName">Nombre</label><input id="pfName" required value="${state.profile.name||''}"></div>
         <div><label for="pfUser">Usuario (@)</label><input id="pfUser" required maxlength="20" value="${state.profile.username||''}"></div>
       </div>
-      <label for="pfDist">Distrito (Lima / Perú)</label><input id="pfDist" required value="${state.profile.district||''}">
       <div class="row">
         <div><label for="pfBirth">Nacimiento</label><input id="pfBirth" type="date" value="${state.profile.birth||''}"></div>
         <div><label for="pfPhone">Teléfono (+51)</label><input id="pfPhone" type="tel" maxlength="9" value="${rawPhone}"></div>
@@ -2043,31 +2547,33 @@ $('#btnEditProfile').onclick=()=>{
   `);
   $('#profForm').onsubmit=e=>{
     e.preventDefault();
+    const bVal=$('#pfBirth').value;
+    if(bVal && getExactAge(bVal)<18){toast('Debes ser mayor de 18 años');return}
     state.profile.name=$('#pfName').value.trim()||'Usuario';
     const u=$('#pfUser').value.trim().replace(/^@/,'').toLowerCase();
     if(/^[a-z0-9._]{3,20}$/.test(u))state.profile.username=u;
-    state.profile.district=$('#pfDist').value.trim()||'Lima';
-    state.profile.birth=$('#pfBirth').value;
+    if(bVal)state.profile.birth=bVal;
     const ph=$('#pfPhone').value.replace(/\D/g,'');
-    state.profile.phone=ph?'+51 '+ph:state.profile.phone;
+    if(ph)state.profile.phone='+51 '+ph;
     state.profile.bio=$('#pfBio').value.trim();
-    saveState();drawProfile();updateStats();closeModal();toast('Perfil actualizado');
+    saveState();drawProfile();closeModal();toast('Perfil actualizado');
   };
 };
 
-const opts={
-  new:[['Reventa justa','Publícala hasta al 45% de su valor original para que se venda rápido.'],['Intercambio local','Cámbiala sin gastar dinero con otros usuarios en Lima.']],
-  good:[['Reventa justa','Entre S/ 15 y S/ 35 según la prenda: precio real de segunda mano.'],['Donación','Entrégala limpia y doblada a una campaña local de abrigo.']],
-  worn:[['Upcycling / transformación','Conviértela en tote bag, short o prenda intervenida.'],['Reparación en Care & Repair','Un ajuste simple puede devolverla a uso activo.']],
-  bad:[['Reutilización doméstica','Aprovecha la tela limpia como paño o relleno textil.'],['Taller de costura local','Consulta si pueden usar la tela en parches o arreglos.']]
-};
-$('#slForm').onsubmit=e=>{
-  e.preventDefault();
-  const l=opts[$('#ss').value];
-  $('#slOut').innerHTML=l.map(([a,b])=>`<div class="card"><h3>${a}</h3><p class="sub">${b}</p></div>`).join('');
-};
+$('#btnSizeGuide').onclick=()=>openModal(`
+  <h3>Guía rápida de tallas (Perú)</h3>
+  <table class="size-guide">
+    <thead><tr><th>Categoría</th><th>Tallas Perú</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Polos / Blusas</strong></td><td>XS, S, M, L, XL o Estándar</td></tr>
+      <tr><td><strong>Jeans</strong></td><td>26 (XS), 28 (S), 30 (M), 32 (L), 34–36 (XL)</td></tr>
+      <tr><td><strong>Calzado</strong></td><td>35 a 44 (EUR / Perú)</td></tr>
+    </tbody>
+  </table>
+  <button type="button" class="btn" style="margin-top:14px" id="closeGuide">Entendido</button>
+`);
+document.addEventListener('click',e=>{if(e.target.id==='closeGuide')closeModal()});
 
-/* Si ya había cuenta validada, puede entrar directo al recargar */
 drawCloset();
 drawPause();
 drawCare();
