@@ -28,7 +28,7 @@
   --font-scale:1;
   color-scheme:light;
 }
-html{font-size:calc(15px * var(--font-scale));height:100%}
+html{font-size:calc(16.5px * var(--font-scale));height:100%}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 body{
   height:100%;
@@ -679,37 +679,202 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 .brand-logo-lg{height:82px;width:auto;max-width:250px;object-fit:contain;display:block;margin:0 auto}
 .auth-brand-top{display:flex;justify-content:center;margin-bottom:14px}
 
+
+/* ====== MEJORAS V6: ACCESIBILIDAD AVANZADA, GALERÍA COMPLETA, CHAT CON AVATAR Y PAGOS ====== */
+body.text-spaced{letter-spacing:.04em;word-spacing:.12em;line-height:1.7}
+body.highlight-links a,body.highlight-links button{outline:2px solid rgba(213,138,155,.75);outline-offset:1px}
+body.grayscale-mode{filter:grayscale(100%)}
+body.reduce-motion *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+
+/* Botón de accesibilidad más grande */
+.a11y-fab{width:66px !important;height:66px !important;bottom:88px}
+.a11y-panel{width:min(315px,calc(100vw - 28px));max-height:76vh;overflow-y:auto;bottom:164px}
+.a11y-font-row{grid-template-columns:repeat(4,1fr)}
+.a11y-speed-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+.a11y-speed-row button{
+  padding:6px 4px;border-radius:12px;border:1px solid rgba(30,58,47,.16);
+  background:rgba(255,255,255,.75);font-weight:600;font-size:.74rem;cursor:pointer;
+}
+.a11y-speed-row button.on{background:var(--forest);color:var(--cream)}
+
+/* Barra de colores fácil de navegar (todos visibles en cuadrícula flexible) */
+.color-bar{
+  display:flex !important;flex-wrap:wrap !important;overflow-x:visible !important;
+  gap:7px;padding:6px 2px 8px;
+}
+
+/* Vista completa de foto/video al subir + botón lateral "Agregar otra foto/video" */
+.media-upload-row{
+  display:grid;grid-template-columns:1.35fr .65fr;gap:10px;margin-bottom:12px;align-items:stretch;
+}
+.media-upload-box{
+  margin-bottom:0 !important;min-height:210px !important;
+  background:rgba(255,255,255,.68) !important;
+}
+.media-upload-box.has-media{
+  padding:8px !important;min-height:220px !important;background:rgba(246,241,231,.85) !important;
+}
+.media-upload-box img,.media-upload-box video{
+  width:100% !important;height:210px !important;object-fit:contain !important;border-radius:16px;
+}
+.media-add-more{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border-radius:24px;padding:12px 10px;text-align:center;cursor:pointer;
+  background:rgba(107,143,113,.14);border:1.8px dashed rgba(30,58,47,.32);
+  color:var(--forest);font-size:.76rem;font-weight:600;
+  transition:all .2s var(--spring);
+}
+.media-add-more:hover{background:rgba(107,143,113,.24);border-color:var(--forest)}
+.media-add-more:active{transform:scale(.96)}
+.media-add-more span.plus{
+  width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;
+}
+.media-thumbs{display:flex;gap:7px;overflow-x:auto;margin:-4px 0 10px;padding:2px 0}
+.media-thumb-item{
+  position:relative;width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;
+  border:2px solid transparent;cursor:pointer;background:#e8e1d3;
+}
+.media-thumb-item.on{border-color:var(--forest)}
+.media-thumb-item img,.media-thumb-item video{width:100%;height:100%;object-fit:cover}
+.media-thumb-del{
+  position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:0;
+  background:rgba(30,58,47,.82);color:#fff;font-size:.62rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* Detalle de prenda: imagen completa sin recortar */
+.detail-media{
+  background:rgba(246,241,231,.88) !important;display:flex;align-items:center;justify-content:center;
+  padding:8px;position:relative;
+}
+.detail-media img,.detail-media video{object-fit:contain !important;border-radius:18px}
+.detail-thumbs{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+.detail-thumbs img,.detail-thumbs video{
+  width:46px;height:46px;object-fit:cover;border-radius:10px;cursor:pointer;
+  border:2px solid transparent;opacity:.75;transition:all .15s;
+}
+.detail-thumbs .on{border-color:var(--forest);opacity:1}
+
+/* Chat con foto de perfil */
+.chat-head-user{display:flex;align-items:center;gap:10px}
+.chat-avatar{
+  width:38px;height:38px;border-radius:50%;overflow:hidden;flex:none;
+  background:var(--forest);color:var(--yellow);font-family:var(--serif);font-weight:600;
+  display:flex;align-items:center;justify-content:center;border:2px solid #fff;
+  box-shadow:0 3px 8px rgba(30,58,47,.14);font-size:.9rem;
+}
+.chat-avatar img{width:100%;height:100%;object-fit:cover}
+.msg-row{display:flex;align-items:flex-end;gap:7px;max-width:92%}
+.msg-row.them{align-self:flex-start}
+.msg-row.me{align-self:flex-end;flex-direction:row-reverse}
+.msg-row .chat-avatar{width:28px;height:28px;font-size:.72rem;border-width:1.5px}
+.msg-row .msg{max-width:100%}
+.typing-ind{font-size:.74rem;color:var(--muted);font-style:italic;padding:2px 8px}
+
+/* Accesos rápidos de tarjetas y pagos en Perfil */
+.pay-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.pay-quick-btn{
+  display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:18px;
+  border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.64);
+  backdrop-filter:blur(14px);cursor:pointer;text-align:left;color:var(--forest);
+  box-shadow:inset 0 1px 1px #fff,0 4px 14px rgba(30,58,47,.06);
+  transition:transform .18s var(--spring),background .18s;
+}
+.pay-quick-btn:hover{background:rgba(255,255,255,.88)}
+.pay-quick-btn:active{transform:scale(.96)}
+.pay-quick-btn strong{font-size:.78rem;display:block;line-height:1.2}
+.pay-quick-btn span{font-size:.67rem;color:var(--muted);display:block}
+
+
+/* ====== TIPOGRAFÍA ESTÁNDAR MÁS GRANDE Y LEGIBLE (ESTILO YOUTUBE) ====== */
+body{font-size:1rem;line-height:1.5}
+h1{font-size:2.1rem}
+h2{font-size:1.58rem}
+h3{font-size:1.15rem}
+.sub{font-size:.92rem}
+label{font-size:.88rem}
+input,select,textarea{font-size:.96rem}
+.btn{font-size:.96rem}
+.btn-sm{font-size:.86rem}
+.glass{font-size:.94rem}
+.pill{font-size:.86rem;padding:8px 15px}
+.prod-title{font-size:.94rem}
+.prod-meta{font-size:.8rem}
+.price-now{font-size:1.02rem}
+.price-old{font-size:.8rem}
+.cpu-tag{font-size:.78rem}
+.mini-add{font-size:.78rem;padding:5px 11px}
+.stat-card strong{font-size:1.3rem}
+.stat-card span{font-size:.78rem}
+.ios-row-title{font-size:.94rem}
+.ios-row-sub{font-size:.8rem}
+.ios-seg button{font-size:.8rem}
+.addr-bar{font-size:.84rem}
+.search-bar input{font-size:.92rem}
+.msg{font-size:.9rem}
+.quick-replies button{font-size:.8rem}
+nav button{font-size:.72rem}
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<!-- BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE (VISIBLE EN TODA LA APP Y REGISTRO) -->
+<!-- BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE AMPLIADO -->
 <button type="button" class="a11y-fab" id="a11yFab" aria-label="Menú de accesibilidad (arrastrable)" title="Accesibilidad">
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <circle cx="12" cy="4.5" r="1.8"/>
-    <path d="M5 8.5h14"/>
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="4.5" r="1.9"/>
+    <path d="M4.5 8.5h15"/>
     <path d="M12 8.5v5.5"/>
-    <path d="M9 20l3-6 3 6"/>
+    <path d="M8.8 20l3.2-6 3.2 6"/>
   </svg>
 </button>
 <div class="a11y-panel" id="a11yPanel" role="dialog" aria-label="Opciones de accesibilidad">
-  <div class="top-row" style="margin-bottom:8px">
+  <div class="top-row" style="margin-bottom:6px">
     <h3>Accesibilidad</h3>
-    <button type="button" class="mini-add" id="a11yClose">Cerrar</button>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="mini-add" id="a11yReset">Restablecer</button>
+      <button type="button" class="mini-add" id="a11yClose">✕</button>
+    </div>
   </div>
   <label style="margin-top:4px">Tamaño de letra</label>
   <div class="a11y-font-row">
     <button type="button" data-fscale="0.9">A-</button>
     <button type="button" data-fscale="1" class="on">Normal</button>
-    <button type="button" data-fscale="1.18">A+</button>
+    <button type="button" data-fscale="1.15">A+</button>
+    <button type="button" data-fscale="1.3">A++</button>
   </div>
-  <div class="ios-row" style="padding:8px 2px">
-    <div><span class="ios-row-title" style="font-size:.82rem">Alto contraste</span><span class="ios-row-sub">Bordes y textos más nítidos</span></div>
+
+  <div class="ios-row" style="padding:7px 2px">
+    <div><span class="ios-row-title" style="font-size:.8rem">Alto contraste</span><span class="ios-row-sub">Bordes y textos nítidos</span></div>
     <label class="ios-switch"><input type="checkbox" id="a11yContrast"><span class="ios-track"></span></label>
   </div>
-  <button type="button" class="btn btn-sm" style="width:100%;margin-top:10px" id="a11yReadBtn">🔊 Leer pantalla en voz alta</button>
+  <div class="ios-row" style="padding:7px 2px">
+    <div><span class="ios-row-title" style="font-size:.8rem">Texto espaciado</span><span class="ios-row-sub">Lectura más descansada</span></div>
+    <label class="ios-switch"><input type="checkbox" id="a11ySpaced"><span class="ios-track"></span></label>
+  </div>
+  <div class="ios-row" style="padding:7px 2px">
+    <div><span class="ios-row-title" style="font-size:.8rem">Resaltar botones</span><span class="ios-row-sub">Enmarca zonas clicables</span></div>
+    <label class="ios-switch"><input type="checkbox" id="a11yHighlight"><span class="ios-track"></span></label>
+  </div>
+  <div class="ios-row" style="padding:7px 2px">
+    <div><span class="ios-row-title" style="font-size:.8rem">Escala de grises</span><span class="ios-row-sub">Reduce fatiga visual</span></div>
+    <label class="ios-switch"><input type="checkbox" id="a11yGray"><span class="ios-track"></span></label>
+  </div>
+  <div class="ios-row" style="padding:7px 2px">
+    <div><span class="ios-row-title" style="font-size:.8rem">Pausar animaciones</span><span class="ios-row-sub">Movimiento reducido</span></div>
+    <label class="ios-switch"><input type="checkbox" id="a11yMotion"><span class="ios-track"></span></label>
+  </div>
+
+  <label style="margin-top:8px">Velocidad de voz</label>
+  <div class="a11y-speed-row">
+    <button type="button" data-vrate="0.82">Lenta</button>
+    <button type="button" data-vrate="0.96" class="on">Natural</button>
+    <button type="button" data-vrate="1.15">Rápida</button>
+  </div>
+  <button type="button" class="btn btn-sm" style="width:100%;margin-top:4px" id="a11yReadBtn">🔊 Leer pantalla en voz alta</button>
 </div>
 
 <!-- BIENVENIDA -->
@@ -781,12 +946,34 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
       <div class="row">
         <div><label for="sBirth">Nacimiento (+18)</label><input id="sBirth" type="date" required></div>
         <div>
-          <label for="sPhone">Teléfono (Perú)</label>
-          <div class="phone-wrap">
-            <span class="phone-prefix">+51</span>
-            <input id="sPhone" type="tel" inputmode="numeric" maxlength="9" required placeholder="987654321">
-          </div>
+          <label for="sGender">Género</label>
+          <select id="sGender" required>
+            <option value="Femenino">Femenino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+          </select>
         </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="sDocType">Documento</label>
+          <select id="sDocType">
+            <option value="DNI">DNI</option>
+            <option value="CE">Carné de extranjería</option>
+            <option value="Pasaporte">Pasaporte</option>
+          </select>
+        </div>
+        <div>
+          <label for="sDocNum">N° de documento</label>
+          <input id="sDocNum" required maxlength="12" placeholder="8 dígitos (DNI)">
+        </div>
+      </div>
+
+      <label for="sPhone">Teléfono (Perú)</label>
+      <div class="phone-wrap">
+        <span class="phone-prefix">+51</span>
+        <input id="sPhone" type="tel" inputmode="numeric" maxlength="9" required placeholder="987654321">
       </div>
 
       <div class="row">
@@ -1076,6 +1263,14 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
           <span class="soft-pill" id="profAgeBadge">+18</span>
         </div>
         <div class="ios-row">
+          <div class="ios-row-left"><span class="ios-ico">👤</span><div><span class="ios-row-title">Género</span><span class="ios-row-sub" id="profGenderVal">Prefiero no decirlo</span></div></div>
+          <span class="soft-pill">Perfil</span>
+        </div>
+        <div class="ios-row">
+          <div class="ios-row-left"><span class="ios-ico">🪪</span><div><span class="ios-row-title">Documento de identidad</span><span class="ios-row-sub" id="profDocVal">Sin registrar</span></div></div>
+          <span class="soft-pill" id="profDocTypeBadge">DNI</span>
+        </div>
+        <div class="ios-row">
           <div class="ios-row-left"><span class="ios-ico">📱</span><div><span class="ios-row-title">Teléfono</span><span class="ios-row-sub" id="profPhoneVal">Sin registrar</span></div></div>
           <span class="soft-pill">Perú</span>
         </div>
@@ -1128,15 +1323,32 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
       </div>
     </div>
 
-    <!-- TAB 2: MÉTODOS DE PAGO ESTILO PEDIDOSYA / RAPPI -->
+    <!-- TAB 2: AGREGAR TARJETAS O MÉTODOS DE PAGO -->
     <div data-ppanel="2" hidden>
       <div class="card">
-        <div class="top-row" style="margin-bottom:8px">
-          <div>
-            <h3>Métodos de pago</h3>
-            <p class="sub" style="font-size:.78rem">Elige cómo pagar tus compras o envíos en RE:WILD.</p>
-          </div>
-          <button type="button" class="btn btn-sm" id="btnAddPay">+ Agregar</button>
+        <h3>Agregar tarjetas o métodos de pago</h3>
+        <p class="sub" style="font-size:.78rem;margin-top:2px">Vincula tus tarjetas o billeteras para pagar compras y envíos en RE:WILD.</p>
+        <div class="pay-quick-grid">
+          <button type="button" class="pay-quick-btn" data-quickpay="Tarjeta de crédito">
+            <span style="font-size:1.25rem">💳</span>
+            <div><strong>Agregar tarjeta de crédito</strong><span>Visa, Mastercard, Amex</span></div>
+          </button>
+          <button type="button" class="pay-quick-btn" data-quickpay="Tarjeta de débito">
+            <span style="font-size:1.25rem">🏦</span>
+            <div><strong>Agregar tarjeta de débito</strong><span>BCP, Interbank, BBVA</span></div>
+          </button>
+          <button type="button" class="pay-quick-btn" data-quickpay="Plin">
+            <span style="font-size:1.25rem">⚡</span>
+            <div><strong>Vincular a Plin</strong><span>Pago con tu celular</span></div>
+          </button>
+          <button type="button" class="pay-quick-btn" data-quickpay="Yape">
+            <span style="font-size:1.25rem">💜</span>
+            <div><strong>Vincular a Yape</strong><span>Pago instantáneo</span></div>
+          </button>
+        </div>
+        <div class="top-row" style="margin:6px 0 4px">
+          <strong style="font-size:.85rem">Tus métodos guardados</strong>
+          <button type="button" class="mini-add" id="btnAddPay">+ Otro método</button>
         </div>
         <div id="paymentsList"></div>
       </div>
@@ -1247,11 +1459,18 @@ function fillSizeSelect(sel, cat, currentVal){
   const list=SIZE_OPTIONS[cat]||SIZE_OPTIONS['Tops y Polos'];
   sel.innerHTML=list.map(sz=>`<option value="${sz}" ${sz===currentVal?'selected':''}>${sz}</option>`).join('');
 }
-function renderMediaTag(item, controls=false){
-  if(item.mediaType==='video' && item.video){
-    return `<video src="${item.video}" ${controls?'controls':'muted loop playsinline autoplay'} aria-label="${item.n}"></video>${controls?'':'<span class="video-pill">▶ Video</span>'}`;
+function getItemGallery(item){
+  if(Array.isArray(item.media) && item.media.length)return item.media;
+  if(item.mediaType==='video' && item.video)return [{type:'video',src:item.video}];
+  return [{type:'image',src:item.img}];
+}
+function renderMediaTag(item, controls=false, idx=0){
+  const gal=getItemGallery(item);
+  const m=gal[idx]||gal[0]||{type:'image',src:item.img};
+  if(m.type==='video'){
+    return `<video src="${m.src}" ${controls?'controls':'muted loop playsinline autoplay'} aria-label="${item.n}"></video>${controls?'':'<span class="video-pill">▶ Video</span>'}`;
   }
-  return `<img src="${item.img}" alt="${item.n}" onerror="this.style.display='none'">`;
+  return `<img src="${m.src}" alt="${item.n}" onerror="this.style.display='none'">`;
 }
 
 /* CONFIGURACIÓN DE CORREO REAL (EmailJS - gratis para GitHub Pages) */
@@ -1279,17 +1498,20 @@ async function sendVerificationEmail(toEmail, toName, username, code){
   }
 }
 
-const STORE_KEY='rewild_state_v9';
+const STORE_KEY='rewild_state_v10';
 const DEFAULT_STATE={
   account:null,
   guideSeen:false,
-  a11y:{scale:1,contrast:false},
+  a11y:{scale:1,contrast:false,spaced:false,highlight:false,gray:false,motion:false,rate:0.96},
   profile:{
     name:'Usuario',
     username:'usuario',
     photo:'',
     bio:'Consumo consciente',
     birth:'',
+    gender:'Prefiero no decirlo',
+    docType:'DNI',
+    docNum:'',
     phone:'',
     email:'',
     sizes:{tops:'M',bottoms:'28',shoes:'38'}
@@ -1313,11 +1535,11 @@ const DEFAULT_STATE={
     {id:101,n:'Top en oferta',price:39.9,uses:4,cat:'Tops',hours:46}
   ],
   secondLifeFeed:[
-    {id:201,n:'Casaca cuero vino',c:'Abrigos y Casacas',sub:'Casaca cuero / eco',size:'M',color:'Rojo / Vino',mode:'Reventa justa',price:38,refPrice:120,dist:'Surco, Lima',state:'Como nueva',seller:'Valeria M.',rating:4.9,reviews:18,mine:false,sold:false,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=75'},
-    {id:202,n:'Blazer lino arena',c:'Abrigos y Casacas',sub:'Blazers',size:'M',color:'Beige',mode:'Reventa justa',price:36,refPrice:125,dist:'Miraflores, Lima',state:'Como nueva',seller:'Camila R.',rating:4.8,reviews:12,mine:false,sold:false,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=75'},
-    {id:203,n:'Vestido midi crema',c:'Vestidos y Enterizos',sub:'Vestido midi / largo',size:'S',color:'Crema',mode:'Reventa justa',price:34,refPrice:110,dist:'San Miguel, Lima',state:'Como nueva',seller:'Lucía V.',rating:4.9,reviews:14,mine:false,sold:false,img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=75'},
-    {id:204,n:'Jean recto azul',c:'Pantalones y Faldas',sub:'Jeans',size:'28',color:'Azul / Denim',mode:'Intercambio',price:0,refPrice:95,dist:'Surco, Lima',state:'Buen estado',seller:'Sofía T.',rating:5.0,reviews:21,mine:false,sold:false,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=75'},
-    {id:205,n:'Botines negros urbanos',c:'Calzado',sub:'Botines',size:'38',color:'Negro',mode:'Reventa justa',price:45,refPrice:150,dist:'Barranco, Lima',state:'Buen estado',seller:'Mateo G.',rating:4.7,reviews:11,mine:false,sold:false,img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=75'},
+    {id:201,n:'Casaca cuero vino',c:'Abrigos y Casacas',sub:'Casaca cuero / eco',size:'M',color:'Rojo / Vino',mode:'Reventa justa',price:38,refPrice:120,dist:'Surco, Lima',state:'Como nueva',seller:'Valeria M.',sellerAvatar:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=75',rating:4.9,reviews:18,mine:false,sold:false,img:'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=75'},
+    {id:202,n:'Blazer lino arena',c:'Abrigos y Casacas',sub:'Blazers',size:'M',color:'Beige',mode:'Reventa justa',price:36,refPrice:125,dist:'Miraflores, Lima',state:'Como nueva',seller:'Camila R.',sellerAvatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=75',rating:4.8,reviews:12,mine:false,sold:false,img:'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=600&q=75'},
+    {id:203,n:'Vestido midi crema',c:'Vestidos y Enterizos',sub:'Vestido midi / largo',size:'S',color:'Crema',mode:'Reventa justa',price:34,refPrice:110,dist:'San Miguel, Lima',state:'Como nueva',seller:'Lucía V.',sellerAvatar:'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=75',rating:4.9,reviews:14,mine:false,sold:false,img:'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=75'},
+    {id:204,n:'Jean recto azul',c:'Pantalones y Faldas',sub:'Jeans',size:'28',color:'Azul / Denim',mode:'Intercambio',price:0,refPrice:95,dist:'Surco, Lima',state:'Buen estado',seller:'Sofía T.',sellerAvatar:'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=75',rating:5.0,reviews:21,mine:false,sold:false,img:'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=600&q=75'},
+    {id:205,n:'Botines negros urbanos',c:'Calzado',sub:'Botines',size:'38',color:'Negro',mode:'Reventa justa',price:45,refPrice:150,dist:'Barranco, Lima',state:'Buen estado',seller:'Mateo G.',sellerAvatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=75',rating:4.7,reviews:11,mine:false,sold:false,img:'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=75'},
     {id:206,n:'Chompa tejida salvia',c:'Tops y Polos',sub:'Chompas / Sweaters',size:'M',color:'Verde',mode:'Reventa justa',price:26,refPrice:80,dist:'Surco, Lima',state:'Como nueva',seller:'Tú',rating:5.0,reviews:4,mine:true,sold:false,img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=75'}
   ],
   chats:{
@@ -1341,13 +1563,23 @@ function saveState(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}c
 function getDefaultAddr(){return state.addresses.find(a=>a.isDefault)||state.addresses[0]}
 function getDefaultPay(){return state.payments.find(p=>p.isDefault)||state.payments[0]}
 
-/* ========== ACCESIBILIDAD MOVIBLE (ESTILO ANDROID) ========== */
+/* ========== ACCESIBILIDAD MOVIBLE AMPLIADA + VOZ NATURAL EN ESPAÑOL ========== */
 const a11yFab=$('#a11yFab'), a11yPanel=$('#a11yPanel');
 function applyA11y(){
-  document.documentElement.style.setProperty('--font-scale', state.a11y.scale||1);
-  document.body.classList.toggle('high-contrast', !!state.a11y.contrast);
-  $('#a11yContrast').checked=!!state.a11y.contrast;
-  $$('[data-fscale]').forEach(b=>b.classList.toggle('on', +b.dataset.fscale===+(state.a11y.scale||1)));
+  const a=state.a11y||{};
+  document.documentElement.style.setProperty('--font-scale', a.scale||1);
+  document.body.classList.toggle('high-contrast', !!a.contrast);
+  document.body.classList.toggle('text-spaced', !!a.spaced);
+  document.body.classList.toggle('highlight-links', !!a.highlight);
+  document.body.classList.toggle('grayscale-mode', !!a.gray);
+  document.body.classList.toggle('reduce-motion', !!a.motion);
+  $('#a11yContrast').checked=!!a.contrast;
+  $('#a11ySpaced').checked=!!a.spaced;
+  $('#a11yHighlight').checked=!!a.highlight;
+  $('#a11yGray').checked=!!a.gray;
+  $('#a11yMotion').checked=!!a.motion;
+  $$('[data-fscale]').forEach(b=>b.classList.toggle('on', +b.dataset.fscale===+(a.scale||1)));
+  $$('[data-vrate]').forEach(b=>b.classList.toggle('on', +b.dataset.vrate===+(a.rate||0.96)));
 }
 applyA11y();
 
@@ -1361,41 +1593,64 @@ a11yFab.addEventListener('pointerdown',e=>{
 a11yFab.addEventListener('pointermove',e=>{
   if(!dragOn)return;
   moved=true;
-  const x=Math.max(8, Math.min(window.innerWidth-56, e.clientX-dx));
-  const y=Math.max(8, Math.min(window.innerHeight-56, e.clientY-dy));
+  const x=Math.max(8, Math.min(window.innerWidth-74, e.clientX-dx));
+  const y=Math.max(8, Math.min(window.innerHeight-74, e.clientY-dy));
   a11yFab.style.left=x+'px'; a11yFab.style.top=y+'px'; a11yFab.style.bottom='auto';
 });
-a11yFab.addEventListener('pointerup',e=>{
+a11yFab.addEventListener('pointerup',()=>{
   if(!dragOn)return;
   dragOn=false;
-  if(!moved){
-    a11yPanel.classList.toggle('on');
-  }
+  if(!moved)a11yPanel.classList.toggle('on');
 });
 $('#a11yClose').onclick=()=>a11yPanel.classList.remove('on');
-$$('[data-fscale]').forEach(b=>b.onclick=()=>{
-  state.a11y.scale=+b.dataset.fscale; saveState(); applyA11y();
-});
-$('#a11yContrast').onchange=e=>{
-  state.a11y.contrast=e.target.checked; saveState(); applyA11y();
+$('#a11yReset').onclick=()=>{
+  state.a11y={scale:1,contrast:false,spaced:false,highlight:false,gray:false,motion:false,rate:0.96};
+  saveState(); applyA11y(); toast('Accesibilidad restablecida');
 };
+$$('[data-fscale]').forEach(b=>b.onclick=()=>{state.a11y.scale=+b.dataset.fscale;saveState();applyA11y()});
+$$('[data-vrate]').forEach(b=>b.onclick=()=>{state.a11y.rate=+b.dataset.vrate;saveState();applyA11y()});
+$('#a11yContrast').onchange=e=>{state.a11y.contrast=e.target.checked;saveState();applyA11y()};
+$('#a11ySpaced').onchange=e=>{state.a11y.spaced=e.target.checked;saveState();applyA11y()};
+$('#a11yHighlight').onchange=e=>{state.a11y.highlight=e.target.checked;saveState();applyA11y()};
+$('#a11yGray').onchange=e=>{state.a11y.gray=e.target.checked;saveState();applyA11y()};
+$('#a11yMotion').onchange=e=>{state.a11y.motion=e.target.checked;saveState();applyA11y()};
+
+function pickNaturalSpanishVoice(){
+  if(!('speechSynthesis' in window))return null;
+  const voices=window.speechSynthesis.getVoices()||[];
+  const es=voices.filter(v=>/^es/i.test(v.lang));
+  if(!es.length)return null;
+  return es.find(v=>/natural|neural|google|online/i.test(v.name) && /PE|MX|419|US|ES/i.test(v.lang))
+    || es.find(v=>/sabina|camila|paulina|helena|laura|dalia|elena/i.test(v.name))
+    || es.find(v=>/PE|MX|419/i.test(v.lang))
+    || es[0];
+}
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=pickNaturalSpanishVoice;}
 
 let speaking=false;
-$('#a11yReadBtn').onclick=()=>{
+function speakNatural(text, onFinish){
   if(!('speechSynthesis' in window)){toast('Tu navegador no soporta lectura en voz alta');return}
+  window.speechSynthesis.cancel();
+  const clean=text.replace(/[🔊⏹💬🛵💳📍✓★⏳🎉📷🎥✕›←]/g,' ').replace(/\s+/g,' ').trim();
+  const utt=new SpeechSynthesisUtterance(clean);
+  const voice=pickNaturalSpanishVoice();
+  if(voice){utt.voice=voice;utt.lang=voice.lang;}else{utt.lang='es-PE';}
+  utt.rate=+(state.a11y.rate||0.96);
+  utt.pitch=1.02;
+  utt.onend=()=>{speaking=false;if(onFinish)onFinish()};
+  speaking=true;
+  window.speechSynthesis.speak(utt);
+}
+
+$('#a11yReadBtn').onclick=()=>{
   if(speaking){
     window.speechSynthesis.cancel(); speaking=false;
     $('#a11yReadBtn').textContent='🔊 Leer pantalla en voz alta'; return;
   }
   const activeView=$('.view.on');
-  const txt=(activeView?activeView.innerText:document.body.innerText).replace(/\s+/g,' ').slice(0,1200);
-  const utt=new SpeechSynthesisUtterance(txt);
-  utt.lang='es-PE';
-  utt.onend=()=>{speaking=false;$('#a11yReadBtn').textContent='🔊 Leer pantalla en voz alta'};
-  speaking=true;
+  const txt=(activeView?activeView.innerText:document.body.innerText).slice(0,1200);
   $('#a11yReadBtn').textContent='⏹ Detener lectura';
-  window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utt);
+  speakNatural(txt, ()=>{$('#a11yReadBtn').textContent='🔊 Leer pantalla en voz alta'});
 };
 
 /* ========== VISTAS Y AUTENTICACIÓN (+18 OBLIGATORIO) ========== */
@@ -1443,6 +1698,9 @@ $('#signupForm').onsubmit=async e=>{
   const name=$('#sName').value.trim();
   const username=$('#sUser').value.trim().replace(/^@/,'').toLowerCase();
   const birth=$('#sBirth').value;
+  const gender=$('#sGender').value;
+  const docType=$('#sDocType').value;
+  const docNum=$('#sDocNum').value.trim().toUpperCase();
   const phone=$('#sPhone').value.replace(/\D/g,'');
   const dist=$('#sDist').value.trim();
   const addr=$('#sAddr').value.trim();
@@ -1456,6 +1714,8 @@ $('#signupForm').onsubmit=async e=>{
   if(!birth){er.textContent='Selecciona tu fecha de nacimiento.';$('#sBirth').focus();return}
   const age=getExactAge(birth);
   if(age<18){er.textContent='Acceso restringido: debes ser mayor de 18 años para registrarte en REWILD.';$('#sBirth').focus();return}
+  if(docType==='DNI' && !/^\d{8}$/.test(docNum)){er.textContent='Ingresa un DNI válido de 8 dígitos.';$('#sDocNum').focus();return}
+  if(docType!=='DNI' && docNum.length<6){er.textContent='Ingresa un número de documento válido.';$('#sDocNum').focus();return}
   if(!/^9\d{8}$/.test(phone)){er.textContent='Ingresa un celular de Perú válido (9 dígitos, empieza con 9).';$('#sPhone').focus();return}
   if(dist.length<3||addr.length<4){er.textContent='Ingresa tu distrito y dirección para envíos y entregas.';$('#sDist').focus();return}
   if(!/^\S+@\S+\.\S+$/.test(email)){er.textContent='Escribe un correo electrónico válido.';$('#e1').focus();return}
@@ -1468,6 +1728,9 @@ $('#signupForm').onsubmit=async e=>{
   state.profile.name=name;
   state.profile.username=username;
   state.profile.birth=birth;
+  state.profile.gender=gender;
+  state.profile.docType=docType;
+  state.profile.docNum=docNum;
   state.profile.phone='+51 '+phone;
   state.profile.email=email;
   state.addresses=[{id:Date.now(),label:'Principal',district:dist,street:addr,ref:'',isDefault:true}];
@@ -1736,8 +1999,9 @@ function openGarmentModal(id){
   const fairSuggested=Math.max(10, Math.round(p.price*0.35));
   openModal(`
     <div class="detail-split">
-      <div class="detail-media">
-        ${renderMediaTag(p, true)}
+      <div>
+        <div class="detail-media" id="gDetailMedia">${renderMediaTag(p, true, 0)}</div>
+        ${getItemGallery(p).length>1?`<div class="detail-thumbs" id="gDetailThumbs">${getItemGallery(p).map((m,i)=>m.type==='video'?`<video src="${m.src}" class="${i===0?'on':''}" data-gt="${i}" muted></video>`:`<img src="${m.src}" class="${i===0?'on':''}" data-gt="${i}" alt="Vista ${i+1}">`).join('')}</div>`:''}
       </div>
       <div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
@@ -1760,6 +2024,7 @@ function openGarmentModal(id){
       </div>
     </div>
   `, true);
+  $$('#gDetailThumbs [data-gt]').forEach(t=>t.onclick=()=>{const i=+t.dataset.gt;$('#gDetailMedia').innerHTML=renderMediaTag(p,true,i);$$('#gDetailThumbs [data-gt]').forEach(x=>x.classList.toggle('on',+x.dataset.gt===i))});
   $('#mUse').onclick=()=>{p.u++;saveState();drawCloset();closeModal();toast('Uso actualizado')};
   $('#mCare').onclick=()=>{fab=care[p.fabric]?p.fabric:'Algodón';drawCare();closeModal();mod('care')};
   $('#mEdit').onclick=()=>openAddEditGarment(p);
@@ -1778,9 +2043,8 @@ function openGarmentModal(id){
 
 function openAddEditGarment(existing=null){
   const isEdit=!!existing;
-  let uploadedImg=existing?existing.img:'';
-  let uploadedVid=existing?existing.video||'':'';
-  let mediaType=existing?existing.mediaType||'image':'image';
+  let mediaList=existing ? getItemGallery(existing).map(m=>({...m})) : [];
+  let activeIdx=0;
   const initCat=(existing && CATEGORY_TREE[existing.c])?existing.c:'Tops y Polos';
   const initSub=existing&&existing.sub?existing.sub:CATEGORY_TREE[initCat][0];
   const initSize=existing?existing.size:(initCat==='Pantalones y Faldas'?'28':initCat==='Calzado'?'38':'M');
@@ -1789,19 +2053,20 @@ function openAddEditGarment(existing=null){
   openModal(`
     <h3 style="margin-bottom:10px">${isEdit?'Editar prenda':'Registrar prenda'}</h3>
     <form id="modalGarmentForm">
-      <!-- SUBIR FOTO O VIDEO EN LA PARTE SUPERIOR -->
-      <div class="media-upload-box ${uploadedImg||uploadedVid?'has-media':''}" id="mUploadBox" role="button" tabindex="0" aria-label="Subir foto o video de la prenda">
-        ${uploadedVid && mediaType==='video'
-          ? `<video src="${uploadedVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`
-          : uploadedImg
-            ? `<img src="${uploadedImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`
-            : `<span class="media-upload-ico">📷</span><strong>Subir foto o video</strong><span class="sub" style="font-size:.74rem">Toca aquí para elegir desde tu galería o cámara</span>`}
+      <!-- FOTO/VIDEO COMPLETA + BOTÓN LATERAL AGREGAR OTRA FOTO/VIDEO -->
+      <div class="media-upload-row">
+        <div class="media-upload-box" id="mUploadBox" role="button" tabindex="0" aria-label="Subir foto o video de la prenda"></div>
+        <button type="button" class="media-add-more" id="mAddMoreBtn">
+          <span class="plus">+</span>
+          <span>Agregar otra foto/video</span>
+        </button>
       </div>
-      <input id="mfile" type="file" accept="image/*,video/*" hidden>
+      <div class="media-thumbs" id="mThumbs"></div>
+      <input id="mfile" type="file" accept="image/*,video/*" multiple hidden>
 
       <!-- TÍTULO O NOMBRE DEBAJO -->
       <label for="mn">Título o nombre de la prenda</label>
-      <input id="mn" required placeholder="Ej. Botines negros de taco bajo o Casaca cuero vino" value="${existing?existing.n:''}">
+      <input id="mn" required placeholder="Ej. Polo crema algodón o Botines negros" value="${existing?existing.n:''}">
 
       <div class="row">
         <div>
@@ -1832,42 +2097,71 @@ function openAddEditGarment(existing=null){
       <button type="button" class="link" style="display:block;margin:8px auto 0" id="cancelGarment">Cancelar</button>
     </form>
   `);
+
+  const paintMedia=()=>{
+    const box=$('#mUploadBox'), th=$('#mThumbs');
+    if(!mediaList.length){
+      box.classList.remove('has-media');
+      box.innerHTML=`<span class="media-upload-ico">📷</span><strong>Subir foto o video</strong><span class="sub" style="font-size:.73rem">Se verá completa sin recortes</span>`;
+      th.innerHTML='';
+      return;
+    }
+    if(activeIdx>=mediaList.length)activeIdx=mediaList.length-1;
+    const cur=mediaList[activeIdx];
+    box.classList.add('has-media');
+    box.innerHTML=(cur.type==='video'
+      ? `<video src="${cur.src}" muted loop playsinline autoplay controls></video>`
+      : `<img src="${cur.src}" alt="Vista previa completa">`)
+      + `<span class="media-upload-change">${activeIdx+1}/${mediaList.length}</span>`;
+    th.innerHTML=mediaList.map((m,i)=>`
+      <div class="media-thumb-item ${i===activeIdx?'on':''}" data-mti="${i}">
+        ${m.type==='video'?`<video src="${m.src}" muted></video>`:`<img src="${m.src}" alt="Miniatura ${i+1}">`}
+        <button type="button" class="media-thumb-del" data-mdel="${i}" aria-label="Quitar">✕</button>
+      </div>`).join('');
+    $$('[data-mti]',th).forEach(el=>el.onclick=()=>{activeIdx=+el.dataset.mti;paintMedia()});
+    $$('[data-mdel]',th).forEach(btn=>btn.onclick=e=>{e.stopPropagation();mediaList.splice(+btn.dataset.mdel,1);paintMedia()});
+  };
+  paintMedia();
+
   renderColorBar($('#garmentColorBar'), chosenColor, c=>{chosenColor=c});
   fillSubcatSelect($('#msub'), initCat, initSub);
   fillSizeSelect($('#msize'), initCat, initSize);
   $('#mc').onchange=e=>{fillSubcatSelect($('#msub'), e.target.value, '');fillSizeSelect($('#msize'), e.target.value, '')};
   $('#cancelGarment').onclick=closeModal;
   $('#mUploadBox').onclick=()=>$('#mfile').click();
+  $('#mAddMoreBtn').onclick=()=>$('#mfile').click();
+
   $('#mfile').onchange=e=>{
-    const file=e.target.files[0];if(!file)return;
-    const box=$('#mUploadBox');
-    if(file.type.startsWith('video/')){
-      uploadedVid=URL.createObjectURL(file);
-      mediaType='video';
-      box.classList.add('has-media');
-      box.innerHTML=`<video src="${uploadedVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`;
-      toast('Video cargado (activo en esta sesión)');
-    }else{
-      const reader=new FileReader();
-      reader.onload=ev=>{
-        uploadedImg=ev.target.result;
-        uploadedVid=''; mediaType='image';
-        box.classList.add('has-media');
-        box.innerHTML=`<img src="${uploadedImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`;
-        toast('Foto cargada');
-      };
-      reader.readAsDataURL(file);
-    }
+    const files=[...e.target.files];if(!files.length)return;
+    files.forEach(file=>{
+      if(file.type.startsWith('video/')){
+        mediaList.push({type:'video',src:URL.createObjectURL(file)});
+        activeIdx=mediaList.length-1;
+        paintMedia(); toast('Video agregado');
+      }else{
+        const reader=new FileReader();
+        reader.onload=ev=>{
+          mediaList.push({type:'image',src:ev.target.result});
+          activeIdx=mediaList.length-1;
+          paintMedia(); toast('Foto agregada');
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+    e.target.value='';
   };
+
   $('#modalGarmentForm').onsubmit=e=>{
     e.preventDefault();
     const n=$('#mn').value.trim();if(!n)return;
+    const first=mediaList[0]||{type:'image',src:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'};
     const data={
       n,c:$('#mc').value,sub:$('#msub').value,size:$('#msize').value,color:chosenColor,fabric:$('#mf').value,
       price:+$('#mp').value||45,u:+$('#mu').value||0,
-      mediaType,
-      video:mediaType==='video'?uploadedVid:'',
-      img:uploadedImg||'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
+      media:mediaList.length?mediaList:[first],
+      mediaType:first.type,
+      video:first.type==='video'?first.src:'',
+      img:first.type==='image'?first.src:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
     };
     if(isEdit){Object.assign(existing,data);toast('Cambios guardados')}
     else{state.closet.unshift({id:Date.now(),...data});toast('Prenda agregada a My Closet')}
@@ -1879,20 +2173,21 @@ $('#btnAddCloset').onclick=()=>openAddEditGarment();
 
 /* ========== RE:WILD + CALIFICACIÓN DE VENDEDOR + CHECKOUT ESTILO PEDIDOSYA/RAPPI ========== */
 function openPublishModal(){
-  let pubImg='', pubVid='', pubMediaType='image', pubColor='Negro';
+  let pubMedia=[], pIdx=0, pubColor='Negro';
   const defAddr=getDefaultAddr();
   openModal(`
     <h3 style="margin-bottom:10px">Publicar en RE:WILD</h3>
     <form id="pubSLForm">
-      <!-- SUBIR FOTO O VIDEO EN LA PARTE SUPERIOR -->
-      <div class="media-upload-box" id="pUploadBox" role="button" tabindex="0" aria-label="Subir foto o video">
-        <span class="media-upload-ico">🎥</span>
-        <strong>Subir foto o video</strong>
-        <span class="sub" style="font-size:.74rem">Muestra los detalles reales de tu prenda</span>
+      <div class="media-upload-row">
+        <div class="media-upload-box" id="pUploadBox" role="button" tabindex="0" aria-label="Subir foto o video"></div>
+        <button type="button" class="media-add-more" id="pAddMoreBtn">
+          <span class="plus">+</span>
+          <span>Agregar otra foto/video</span>
+        </button>
       </div>
-      <input id="pfile" type="file" accept="image/*,video/*" hidden>
+      <div class="media-thumbs" id="pThumbs"></div>
+      <input id="pfile" type="file" accept="image/*,video/*" multiple hidden>
 
-      <!-- TÍTULO O NOMBRE DEBAJO -->
       <label for="pn">Título o nombre de la prenda</label>
       <input id="pn" required placeholder="Ej. Vestido midi crema o Botines negros">
 
@@ -1932,29 +2227,41 @@ function openPublishModal(){
       <button class="btn" style="margin-top:14px" type="submit">Publicar prenda</button>
     </form>
   `);
+  const paintPub=()=>{
+    const box=$('#pUploadBox'), th=$('#pThumbs');
+    if(!pubMedia.length){
+      box.classList.remove('has-media');
+      box.innerHTML=`<span class="media-upload-ico">🎥</span><strong>Subir foto o video</strong><span class="sub" style="font-size:.73rem">Se verá completa sin recortes</span>`;
+      th.innerHTML=''; return;
+    }
+    if(pIdx>=pubMedia.length)pIdx=pubMedia.length-1;
+    const cur=pubMedia[pIdx];
+    box.classList.add('has-media');
+    box.innerHTML=(cur.type==='video'?`<video src="${cur.src}" muted loop playsinline autoplay controls></video>`:`<img src="${cur.src}" alt="Vista previa">`)
+      +`<span class="media-upload-change">${pIdx+1}/${pubMedia.length}</span>`;
+    th.innerHTML=pubMedia.map((m,i)=>`
+      <div class="media-thumb-item ${i===pIdx?'on':''}" data-pti="${i}">
+        ${m.type==='video'?`<video src="${m.src}" muted></video>`:`<img src="${m.src}" alt="Foto ${i+1}">`}
+        <button type="button" class="media-thumb-del" data-pdel="${i}">✕</button>
+      </div>`).join('');
+    $$('[data-pti]',th).forEach(el=>el.onclick=()=>{pIdx=+el.dataset.pti;paintPub()});
+    $$('[data-pdel]',th).forEach(btn=>btn.onclick=e=>{e.stopPropagation();pubMedia.splice(+btn.dataset.pdel,1);paintPub()});
+  };
+  paintPub();
+
   renderColorBar($('#pubColorBar'), pubColor, c=>{pubColor=c});
   fillSubcatSelect($('#psub'), MAIN_CATS[0], '');
   fillSizeSelect($('#psize'), MAIN_CATS[0], 'M');
   $('#pcat').onchange=e=>{fillSubcatSelect($('#psub'), e.target.value, '');fillSizeSelect($('#psize'), e.target.value, '')};
   $('#pUploadBox').onclick=()=>$('#pfile').click();
+  $('#pAddMoreBtn').onclick=()=>$('#pfile').click();
   $('#pfile').onchange=e=>{
-    const f=e.target.files[0];if(!f)return;
-    const box=$('#pUploadBox');
-    if(f.type.startsWith('video/')){
-      pubVid=URL.createObjectURL(f); pubMediaType='video';
-      box.classList.add('has-media');
-      box.innerHTML=`<video src="${pubVid}" muted loop playsinline autoplay></video><span class="media-upload-change">Cambiar foto / video</span>`;
-      toast('Video listo para publicar');
-    }else{
-      const r=new FileReader();
-      r.onload=ev=>{
-        pubImg=ev.target.result; pubVid=''; pubMediaType='image';
-        box.classList.add('has-media');
-        box.innerHTML=`<img src="${pubImg}" alt="Vista previa"><span class="media-upload-change">Cambiar foto / video</span>`;
-        toast('Foto lista');
-      };
-      r.readAsDataURL(f);
-    }
+    const files=[...e.target.files];if(!files.length)return;
+    files.forEach(f=>{
+      if(f.type.startsWith('video/')){pubMedia.push({type:'video',src:URL.createObjectURL(f)});pIdx=pubMedia.length-1;paintPub();toast('Video listo')}
+      else{const r=new FileReader();r.onload=ev=>{pubMedia.push({type:'image',src:ev.target.result});pIdx=pubMedia.length-1;paintPub();toast('Foto lista')};r.readAsDataURL(f)}
+    });
+    e.target.value='';
   };
   const evalFair=()=>{
     const mode=$('#pmode').value, st=$('#pstate').value;
@@ -1973,12 +2280,14 @@ function openPublishModal(){
     e.preventDefault();
     if(!evalFair()){toast('Ajusta el precio al rango justo');return}
     const mode=$('#pmode').value;
+    const first=pubMedia[0]||{type:'image',src:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'};
     state.secondLifeFeed.unshift({
       id:Date.now(),n:$('#pn').value.trim(),c:$('#pcat').value,sub:$('#psub').value,size:$('#psize').value,color:pubColor,mode,
       price:mode==='Reventa justa'?(+$('#pask').value||0):0,refPrice:mode==='Reventa justa'?(+$('#pref').value||0):0,
-      dist:$('#pdist').value.trim(),state:$('#pstate').value,seller:'Tú',rating:5.0,reviews:1,mine:true,sold:false,
-      mediaType:pubMediaType,video:pubMediaType==='video'?pubVid:'',
-      img:pubImg||'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
+      dist:$('#pdist').value.trim(),state:$('#pstate').value,seller:'Tú',sellerAvatar:state.profile.photo||'',rating:5.0,reviews:1,mine:true,sold:false,
+      media:pubMedia.length?pubMedia:[first],
+      mediaType:first.type,video:first.type==='video'?first.src:'',
+      img:first.type==='image'?first.src:'https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=600&q=75'
     });
     saveState();drawSecondLife();drawProfile();closeModal();toast('Prenda publicada en RE:WILD');
   };
@@ -2203,7 +2512,7 @@ function openInboxModal(){
       const msgs=state.chats[id];
       const last=msgs[msgs.length-1];
       return `<div class="inbox-row" data-openchat="${x.id}">
-        <div class="pause-thumb" style="width:48px;height:48px;border-radius:14px"><img src="${x.img}" alt="${x.n}" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()"></div>
+        ${avatarHtml(x.sellerAvatar, x.seller||'Vendedor')}
         <div style="flex:1;min-width:0">
           <div class="prod-title">${x.seller} · ${x.n}</div>
           <div class="sub" style="font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${last?last.text:''}</div>
@@ -2221,28 +2530,66 @@ function openInboxModal(){
 }
 $('#btnHeaderInbox').onclick=openInboxModal;
 
+function avatarHtml(photo, name){
+  return `<div class="chat-avatar">${photo?`<img src="${photo}" alt="${name}" onerror="this.parentElement.textContent='${(name||'U').charAt(0).toUpperCase()}'">`:(name||'U').charAt(0).toUpperCase()}</div>`;
+}
+
+function generateNaturalReply(txt, x){
+  const low=txt.toLowerCase();
+  if(/disponible|todav[ií]a|a[uú]n/.test(low))
+    return `¡Hola! Sí, claro, todavía tengo ${x.n} en talla ${x.size} (${x.color}). Está súper bien cuidada 😊`;
+  if(/yape|plin|pago|efectivo|tarjeta/.test(low))
+    return `Sí, normal, acepto Yape, Plin o efectivo cuando nos encontremos o al despachar el motorizado.`;
+  if(/env[ií]o|indrive|uber|yango|delivery|motorizado/.test(low))
+    return `De una! Yo estoy por ${x.dist}. Apenas coordines el envío por inDrive, Uber o Yango me avisas y bajo a entregarlo.`;
+  if(/talla|calza|medida|grande|chico|peque/.test(low))
+    return `Es talla ${x.size} estándar de acá de Perú. Si gustas te paso medidas exactas de largo y ancho para que vayas seguro/a.`;
+  if(/precio|rebaja|ultimo|último|menos|descuento/.test(low))
+    return `Ya está con precio justo en RE:WILD (S/ ${x.price}), pero si lo recoges hoy por ${x.dist} lo coordinamos sin problema.`;
+  if(/punto medio|encontrar|vernos|estaci[oó]n|centro comercial|mall/.test(low))
+    return `Me parece genial, podríamos quedar en un centro comercial o estación cercana a ${x.dist}. ¿Qué horario te acomoda mejor?`;
+  if(/hola|buenas|hey|que tal|qué tal/.test(low))
+    return `¡Hola! ¿Qué tal? Cuéntame cualquier duda que tengas sobre ${x.n}, estoy atento/a.`;
+  return `¡Perfecto! Cualquier cosa me dices si prefieres coordinar punto medio por ${x.dist} o envío rápido por app.`;
+}
+
 function openChatModal(x){
   if(!state.chats[x.id]){
-    state.chats[x.id]=[{from:'them',text:`¡Hola! ${x.n} (Talla ${x.size}, ${x.color}) sigue disponible en ${x.dist}.`}];
+    state.chats[x.id]=[{from:'them',text:`¡Hola! Qué gusto saludarte 😊 Sí, ${x.n} (Talla ${x.size}, ${x.color}) sigue disponible en ${x.dist}.`}];
   }
-  const renderMsgs=()=>{
+  const sellerName=x.seller||'Vendedor';
+  const myName=state.profile.name||'Tú';
+  const renderMsgs=(typing=false)=>{
     const box=$('#chatBox');
-    box.innerHTML=state.chats[x.id].map(m=>`<div class="msg ${m.from}">${m.text}</div>`).join('');
+    if(!box)return;
+    box.innerHTML=state.chats[x.id].map(m=>`
+      <div class="msg-row ${m.from}">
+        ${m.from==='them'?avatarHtml(x.sellerAvatar, sellerName):avatarHtml(state.profile.photo, myName)}
+        <div class="msg ${m.from}">${m.text}</div>
+      </div>`).join('')
+      + (typing?`<div class="typing-ind">${sellerName} está escribiendo...</div>`:'');
     box.scrollTop=box.scrollHeight;
   };
   openModal(`
-    <div class="top-row" style="margin-bottom:6px">
-      <div>
-        <h3>${x.seller||'Vendedor'} <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)}</span></h3>
-        <p class="sub" style="font-size:.76rem">${x.n} · Talla ${x.size} · ${x.price>0?'S/ '+x.price:x.mode}</p>
+    <div class="top-row" style="margin-bottom:8px">
+      <div class="chat-head-user">
+        ${avatarHtml(x.sellerAvatar, sellerName)}
+        <div>
+          <h3 style="font-size:1rem">${sellerName} <span class="rating-pill">★ ${(x.rating||4.9).toFixed(1)}</span></h3>
+          <p class="sub" style="font-size:.74rem">${x.n} · Talla ${x.size} · ${x.price>0?'S/ '+x.price:x.mode}</p>
+        </div>
       </div>
-      <button type="button" class="mini-add" id="goPayFromChat">💳 Pagar / Envío</button>
+      <div style="display:flex;gap:5px">
+        <button type="button" class="mini-add" id="readChatVoice" title="Escuchar último mensaje">🔊</button>
+        <button type="button" class="mini-add" id="goPayFromChat">💳 Pagar</button>
+      </div>
     </div>
     <div class="chat-box" id="chatBox"></div>
     <div class="quick-replies">
-      <button type="button" data-qr="¿Sigue disponible?">¿Sigue disponible?</button>
+      <button type="button" data-qr="¡Hola! ¿Sigue disponible?">¿Sigue disponible?</button>
       <button type="button" data-qr="¿Aceptas Yape o Plin?">¿Yape/Plin?</button>
-      <button type="button" data-qr="¿Coordinamos envío por inDrive/Uber?">Envío por app</button>
+      <button type="button" data-qr="¿Coordinamos envío por inDrive o Uber?">Envío por app</button>
+      <button type="button" data-qr="¿Quedamos en un punto medio?">Punto medio</button>
     </div>
     <form id="chatForm" style="display:flex;gap:8px">
       <input id="chatIn" placeholder="Escribe un mensaje..." required style="flex:1">
@@ -2254,18 +2601,20 @@ function openChatModal(x){
     </div>
   `);
   renderMsgs();
+  $('#readChatVoice').onclick=()=>{
+    const msgs=state.chats[x.id]||[];
+    const last=msgs[msgs.length-1];
+    if(last)speakNatural((last.from==='them'?sellerName+' dice: ':'Tú dijiste: ')+last.text);
+  };
   const sendText=txt=>{
     if(!txt.trim())return;
     state.chats[x.id].push({from:'me',text:txt.trim()});
-    saveState();updateHeaderBars();renderMsgs();
+    saveState();updateHeaderBars();renderMsgs(true);
     setTimeout(()=>{
-      const low=txt.toLowerCase();
-      const reply=low.includes('yape')||low.includes('plin')?'Sí, acepto Yape, Plin o efectivo al momento de la entrega.'
-        :low.includes('envío')?'Perfecto, coordina el recojo en '+x.dist+' y te paso mi referencia.'
-        :'¡Genial! Avísame qué hora te queda bien.';
+      const reply=generateNaturalReply(txt, x);
       state.chats[x.id].push({from:'them',text:reply});
-      saveState();if($('#chatBox'))renderMsgs();
-    },600);
+      saveState();renderMsgs(false);
+    },850);
   };
   $$('[data-qr]').forEach(b=>b.onclick=()=>sendText(b.dataset.qr));
   $('#chatForm').onsubmit=e=>{e.preventDefault();sendText($('#chatIn').value);$('#chatIn').value=''};
@@ -2309,34 +2658,63 @@ function openAddressModal(onDone=null, existing=null){
   };
 }
 
-function openPaymentModal(onDone=null){
+function openPaymentModal(onDone=null, presetType='Tarjeta de crédito'){
   openModal(`
-    <h3>Agregar método de pago</h3>
-    <p class="sub" style="margin-bottom:8px">Como en PedidosYa o Rappi, elige cómo prefieres pagar.</p>
+    <h3>Agregar tarjeta o método de pago</h3>
+    <p class="sub" style="margin-bottom:8px">Vincula tu tarjeta de crédito/débito, Plin, Yape o pago en efectivo.</p>
     <form id="payForm">
-      <label for="pyType">Tipo de pago</label>
+      <label for="pyType">Método de pago</label>
       <select id="pyType">
-        <option value="Yape">Yape</option>
-        <option value="Plin">Plin</option>
-        <option value="Tarjeta Visa/Mastercard">Tarjeta Visa / Mastercard</option>
-        <option value="Efectivo">Efectivo contra entrega</option>
+        ${['Tarjeta de crédito','Tarjeta de débito','Plin','Yape','Efectivo'].map(t=>`<option value="${t}" ${t===presetType?'selected':''}>${t}</option>`).join('')}
       </select>
-      <label for="pyDet">Detalle (celular Yape/Plin o últimos 4 dígitos)</label>
-      <input id="pyDet" required placeholder="Ej. 987 654 321 o •••• 4521">
-      <label class="check"><input type="checkbox" id="pyDef" checked> Usar como método principal</label>
+      <div id="cardFields">
+        <label for="pyHolder">Titular de la tarjeta</label>
+        <input id="pyHolder" placeholder="Nombre tal como figura en la tarjeta" value="${state.profile.name||''}">
+        <div class="row">
+          <div><label for="pyCardNum">Últimos 4 dígitos</label><input id="pyCardNum" inputmode="numeric" maxlength="4" placeholder="4521"></div>
+          <div><label for="pyExp">Vencimiento</label><input id="pyExp" maxlength="5" placeholder="08/29"></div>
+        </div>
+      </div>
+      <div id="walletFields" style="display:none">
+        <label for="pyPhone">Número de celular vinculado (Perú)</label>
+        <input id="pyPhone" type="tel" maxlength="9" placeholder="987654321" value="${(state.profile.phone||'').replace(/\D/g,'').slice(-9)}">
+      </div>
+      <label class="check" style="margin-top:10px"><input type="checkbox" id="pyDef" checked> Usar como método principal</label>
       <button class="btn" style="margin-top:10px" type="submit">Guardar método de pago</button>
     </form>
   `);
+  const syncPayFields=()=>{
+    const t=$('#pyType').value;
+    const isCard=t.includes('Tarjeta');
+    const isWallet=(t==='Plin'||t==='Yape');
+    $('#cardFields').style.display=isCard?'block':'none';
+    $('#walletFields').style.display=isWallet?'block':'none';
+  };
+  $('#pyType').onchange=syncPayFields;
+  syncPayFields();
+
   $('#payForm').onsubmit=e=>{
     e.preventDefault();
+    const t=$('#pyType').value;
+    let detail='Pago contra entrega';
+    if(t.includes('Tarjeta')){
+      const last4=$('#pyCardNum').value.replace(/\D/g,'').slice(-4)||'0000';
+      const exp=$('#pyExp').value.trim();
+      detail='•••• '+last4+(exp?' · Vence '+exp:'');
+    }else if(t==='Plin'||t==='Yape'){
+      const ph=$('#pyPhone').value.replace(/\D/g,'');
+      if(!/^9\d{8}$/.test(ph)){toast('Ingresa un celular válido de 9 dígitos');return}
+      detail='+51 '+ph.slice(0,3)+' ••• '+ph.slice(-3);
+    }
     const isDef=$('#pyDef').checked;
     if(isDef)state.payments.forEach(p=>p.isDefault=false);
-    state.payments.push({id:Date.now(),type:$('#pyType').value,detail:$('#pyDet').value.trim(),isDefault:isDef});
+    state.payments.push({id:Date.now(),type:t,detail,isDefault:isDef});
     saveState();drawProfile();updateHeaderBars();
-    toast('Método de pago agregado');
+    toast(t+' guardado correctamente');
     if(onDone)onDone(); else closeModal();
   };
 }
+$$('[data-quickpay]').forEach(b=>b.onclick=()=>openPaymentModal(null, b.dataset.quickpay));
 $('#btnHeaderPay').onclick=()=>{mod('profile');setProfTab(2)};
 $('#topAddrBar').onclick=()=>{mod('profile');setProfTab(1)};
 $('#btnAddAddr').onclick=()=>openAddressModal();
@@ -2441,6 +2819,9 @@ function drawProfile(){
   const age=getExactAge(p.birth);
   $('#profBirthVal').textContent=p.birth||'Sin registrar';
   $('#profAgeBadge').textContent=age>=0?age+' años':'+18';
+  $('#profGenderVal').textContent=p.gender||'Prefiero no decirlo';
+  $('#profDocVal').textContent=p.docNum?((p.docType||'DNI')+' · '+p.docNum):'Sin registrar';
+  $('#profDocTypeBadge').textContent=p.docType||'DNI';
   $('#profPhoneVal').textContent=p.phone||'Sin registrar';
   $('#profEmailVal').textContent=p.email||state.account?.email||'Sin registrar';
 
@@ -2528,8 +2909,23 @@ $('#btnEditProfile').onclick=()=>{
       </div>
       <div class="row">
         <div><label for="pfBirth">Nacimiento</label><input id="pfBirth" type="date" value="${state.profile.birth||''}"></div>
-        <div><label for="pfPhone">Teléfono (+51)</label><input id="pfPhone" type="tel" maxlength="9" value="${rawPhone}"></div>
+        <div>
+          <label for="pfGender">Género</label>
+          <select id="pfGender">
+            ${['Femenino','Masculino','Prefiero no decirlo'].map(g=>`<option ${(state.profile.gender||'Prefiero no decirlo')===g?'selected':''}>${g}</option>`).join('')}
+          </select>
+        </div>
       </div>
+      <div class="row">
+        <div>
+          <label for="pfDocType">Documento</label>
+          <select id="pfDocType">
+            ${['DNI','CE','Pasaporte'].map(d=>`<option ${(state.profile.docType||'DNI')===d?'selected':''}>${d}</option>`).join('')}
+          </select>
+        </div>
+        <div><label for="pfDocNum">N° documento</label><input id="pfDocNum" maxlength="12" value="${state.profile.docNum||''}"></div>
+      </div>
+      <label for="pfPhone">Teléfono (+51)</label><input id="pfPhone" type="tel" maxlength="9" value="${rawPhone}">
       <label for="pfBio">Descripción corta</label><input id="pfBio" value="${state.profile.bio||''}">
       <button class="btn" style="margin-top:14px" type="submit">Guardar cambios</button>
     </form>
@@ -2542,6 +2938,9 @@ $('#btnEditProfile').onclick=()=>{
     const u=$('#pfUser').value.trim().replace(/^@/,'').toLowerCase();
     if(/^[a-z0-9._]{3,20}$/.test(u))state.profile.username=u;
     if(bVal)state.profile.birth=bVal;
+    state.profile.gender=$('#pfGender').value;
+    state.profile.docType=$('#pfDocType').value;
+    state.profile.docNum=$('#pfDocNum').value.trim().toUpperCase();
     const ph=$('#pfPhone').value.replace(/\D/g,'');
     if(ph)state.profile.phone='+51 '+ph;
     state.profile.bio=$('#pfBio').value.trim();
