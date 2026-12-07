@@ -675,8 +675,8 @@ nav button[aria-current=page]{background:var(--forest);color:var(--cream)}
 }
 
 
-.brand-logo-img{height:48px;width:auto;max-width:170px;object-fit:contain;display:block}
-.brand-logo-lg{height:82px;width:auto;max-width:250px;object-fit:contain;display:block;margin:0 auto}
+.brand-logo-img{height:62px;width:auto;max-width:220px;object-fit:contain;display:block}
+.brand-logo-lg{height:112px;width:auto;max-width:340px;object-fit:contain;display:block;margin:0 auto}
 .auth-brand-top{display:flex;justify-content:center;margin-bottom:14px}
 
 
@@ -687,8 +687,8 @@ body.grayscale-mode{filter:grayscale(100%)}
 body.reduce-motion *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
 
 /* Botón de accesibilidad más grande */
-.a11y-fab{width:66px !important;height:66px !important;bottom:88px}
-.a11y-panel{width:min(315px,calc(100vw - 28px));max-height:76vh;overflow-y:auto;bottom:164px}
+.a11y-fab{width:76px !important;height:76px !important;bottom:88px}
+.a11y-panel{width:min(315px,calc(100vw - 28px));max-height:76vh;overflow-y:auto;bottom:174px}
 .a11y-font-row{grid-template-columns:repeat(4,1fr)}
 .a11y-speed-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
 .a11y-speed-row button{
@@ -816,7 +816,21 @@ input,select,textarea{font-size:.96rem}
 .quick-replies button{font-size:.8rem}
 nav button{font-size:.72rem}
 
+
+/* Mapa interactivo para elegir punto exacto */
+.map-picker-wrap{margin:10px 0 6px}
+.map-picker-box{
+  width:100%;height:210px;border-radius:20px;overflow:hidden;
+  border:1.5px solid rgba(30,58,47,.16);background:#e8e1d3;z-index:1;
+}
+.map-coords-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:6px;font-size:.76rem;color:var(--muted);flex-wrap:wrap;
+}
+
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
@@ -824,7 +838,7 @@ nav button{font-size:.72rem}
 
 <!-- BOTÓN FLOTANTE DE ACCESIBILIDAD MOVIBLE AMPLIADO -->
 <button type="button" class="a11y-fab" id="a11yFab" aria-label="Menú de accesibilidad (arrastrable)" title="Accesibilidad">
-  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <circle cx="12" cy="4.5" r="1.9"/>
     <path d="M4.5 8.5h15"/>
     <path d="M12 8.5v5.5"/>
@@ -917,7 +931,7 @@ nav button{font-size:.72rem}
   </div>
   <div class="form">
     <div class="auth-brand-top">
-      <img class="brand-logo-lg" style="height:66px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
+      <img class="brand-logo-lg" style="height:88px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
     </div>
     <div class="desk-nav">
       <button type="button" data-go="w">Bienvenida/o</button>
@@ -1047,7 +1061,7 @@ nav button{font-size:.72rem}
   </div>
   <div class="form">
     <div class="auth-brand-top">
-      <img class="brand-logo-lg" style="height:66px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
+      <img class="brand-logo-lg" style="height:88px" src="logos/logo_transparente_rewild.svg" alt="REWILD">
     </div>
     <div class="desk-nav">
       <button type="button" data-go="w">Bienvenida/o</button>
@@ -1593,8 +1607,8 @@ a11yFab.addEventListener('pointerdown',e=>{
 a11yFab.addEventListener('pointermove',e=>{
   if(!dragOn)return;
   moved=true;
-  const x=Math.max(8, Math.min(window.innerWidth-74, e.clientX-dx));
-  const y=Math.max(8, Math.min(window.innerHeight-74, e.clientY-dy));
+  const x=Math.max(8, Math.min(window.innerWidth-84, e.clientX-dx));
+  const y=Math.max(8, Math.min(window.innerHeight-84, e.clientY-dy));
   a11yFab.style.left=x+'px'; a11yFab.style.top=y+'px'; a11yFab.style.bottom='auto';
 });
 a11yFab.addEventListener('pointerup',()=>{
@@ -2434,6 +2448,8 @@ function openCheckoutModal(x){
     indrive:{name:'inDrive Envíos',fee:9,eta:'25–35 min',url:'https://indrive.com/es-pe/services/delivery'},
     uber:{name:'Uber Flash',fee:11,eta:'20–30 min',url:'https://www.uber.com/pe/es/item-delivery/'},
     yango:{name:'Yango Delivery',fee:10,eta:'20–35 min',url:'https://delivery.yango.com/'},
+    olva:{name:'Olva Courier',fee:12,eta:'24–48 h (Lima y prov.)',url:'https://www.olvacourier.com/'},
+    shalom:{name:'Shalom Courier',fee:10,eta:'24–48 h (Todo Perú)',url:'https://shalom.com.pe/'},
     meet:{name:'Punto medio',fee:0,eta:'A coordinar',url:''}
   };
 
@@ -2624,36 +2640,218 @@ function openChatModal(x){
 }
 
 /* ========== DIRECCIONES (CON REFERENCIA OPCIONAL) Y PAGOS ========== */
+/* ========== DEPARTAMENTOS Y DISTRITOS DE PERÚ + MAPA INTERACTIVO ========== */
+const PERU_UBIGEO={
+  'Lima':{
+    coords:[-12.0464,-77.0428],
+    distritos:{
+      'Chorrillos':[-12.1869,-77.0147],
+      'Santiago de Surco':[-12.1416,-76.9918],
+      'San Juan de Miraflores':[-12.1636,-76.9636],
+      'Miraflores':[-12.1111,-77.0316],
+      'Barranco':[-12.1490,-77.0217],
+      'San Isidro':[-12.0977,-77.0365],
+      'San Borja':[-12.0997,-76.9963],
+      'Surquillo':[-12.1125,-77.0156],
+      'San Miguel':[-12.0776,-77.0928],
+      'Jesús María':[-12.0725,-77.0466],
+      'Lince':[-12.0836,-77.0358],
+      'Magdalena del Mar':[-12.0906,-77.0706],
+      'Pueblo Libre':[-12.0750,-77.0628],
+      'La Molina':[-12.0853,-76.9389],
+      'Ate':[-12.0265,-76.9182],
+      'Comas':[-11.9333,-77.0500],
+      'Los Olivos':[-11.9761,-77.0708],
+      'San Martín de Porres':[-12.0019,-77.0789],
+      'San Juan de Lurigancho':[-11.9833,-76.9986],
+      'Villa El Salvador':[-12.2128,-76.9392],
+      'Villa María del Triunfo':[-12.1622,-76.9425],
+      'Lima Cercado':[-12.0464,-77.0428]
+    }
+  },
+  'Callao':{
+    coords:[-12.0566,-77.1181],
+    distritos:{
+      'Callao':[-12.0566,-77.1181],
+      'Bellavista':[-12.0622,-77.1167],
+      'La Perla':[-12.0708,-77.1172],
+      'La Punta':[-12.0714,-77.1633],
+      'Ventanilla':[-11.8764,-77.1278]
+    }
+  },
+  'Arequipa':{
+    coords:[-16.4090,-71.5375],
+    distritos:{'Arequipa':[-16.4090,-71.5375],'Cayma':[-16.3817,-71.5450],'Yanahuara':[-16.3889,-71.5425],'Cerro Colorado':[-16.3736,-71.5644],'José Luis Bustamante y Rivero':[-16.4258,-71.5297]}
+  },
+  'Cusco':{
+    coords:[-13.5319,-71.9675],
+    distritos:{'Cusco':[-13.5319,-71.9675],'Wanchaq':[-13.5292,-71.9614],'San Sebastián':[-13.5358,-71.9331],'San Jerónimo':[-13.5444,-71.8858]}
+  },
+  'La Libertad':{
+    coords:[-8.1116,-79.0287],
+    distritos:{'Trujillo':[-8.1116,-79.0287],'Víctor Larco Herrera':[-8.1361,-79.0481],'La Esperanza':[-8.0789,-79.0439],'Huanchaco':[-8.0797,-79.1206]}
+  },
+  'Piura':{
+    coords:[-5.1945,-80.6328],
+    distritos:{'Piura':[-5.1945,-80.6328],'Castilla':[-5.1969,-80.6164],'Veintiséis de Octubre':[-5.1825,-80.6600],'Sullana':[-4.9039,-80.6853]}
+  },
+  'Lambayeque':{
+    coords:[-6.7714,-79.8409],
+    distritos:{'Chiclayo':[-6.7714,-79.8409],'José Leonardo Ortiz':[-6.7547,-79.8425],'La Victoria':[-6.7911,-79.8422],'Lambayeque':[-6.7011,-79.9061]}
+  },
+  'Junín':{
+    coords:[-12.0651,-75.2049],
+    distritos:{'Huancayo':[-12.0651,-75.2049],'El Tambo':[-12.0497,-75.2144],'Chilca':[-12.0836,-75.2067]}
+  },
+  'Ica':{
+    coords:[-14.0678,-75.7286],
+    distritos:{'Ica':[-14.0678,-75.7286],'Chincha Alta':[-13.4099,-76.1323],'Pisco':[-13.7103,-76.2053],'Paracas':[-13.8408,-76.2508]}
+  },
+  'Áncash':{
+    coords:[-9.5261,-77.5288],
+    distritos:{'Huaraz':[-9.5261,-77.5288],'Chimbote':[-9.0745,-78.5936],'Nuevo Chimbote':[-9.1239,-78.5322]}
+  },
+  'Cajamarca':{
+    coords:[-7.1617,-78.5128],
+    distritos:{'Cajamarca':[-7.1617,-78.5128],'Baños del Inca':[-7.1611,-78.4633]}
+  },
+  'Loreto':{
+    coords:[-3.7437,-73.2516],
+    distritos:{'Iquitos':[-3.7437,-73.2516],'Punchana':[-3.7267,-73.2439],'San Juan Bautista':[-3.7764,-73.2756]}
+  },
+  'Tacna':{
+    coords:[-18.0146,-70.2536],
+    distritos:{'Tacna':[-18.0146,-70.2536],'Alto de la Alianza':[-17.9972,-70.2528],'Pocollay':[-17.9964,-70.2225]}
+  }
+};
+const PERU_DEPTS=Object.keys(PERU_UBIGEO);
+
+let activeAddrMap=null;
 function openAddressModal(onDone=null, existing=null){
   const isEdit=!!existing;
+  let initDept=(existing && existing.dept && PERU_UBIGEO[existing.dept])?existing.dept:'Lima';
+  let initDist='';
+  if(existing && existing.district){
+    const rawD=existing.district.split(',')[0].trim();
+    if(PERU_UBIGEO[initDept].distritos[rawD])initDist=rawD;
+  }
+  if(!initDist)initDist=Object.keys(PERU_UBIGEO[initDept].distritos)[0];
+
+  const defaultCoords=PERU_UBIGEO[initDept].distritos[initDist]||PERU_UBIGEO[initDept].coords;
+  let pickedLat=(existing && typeof existing.lat==='number')?existing.lat:defaultCoords[0];
+  let pickedLng=(existing && typeof existing.lng==='number')?existing.lng:defaultCoords[1];
+
   openModal(`
     <h3>${isEdit?'Editar dirección':'Agregar nueva dirección'}</h3>
-    <p class="sub" style="margin-bottom:8px">Guarda casa, trabajo o universidad. La referencia es opcional.</p>
+    <p class="sub" style="margin-bottom:8px">Elige tu departamento, distrito y fija el punto exacto en el mapa.</p>
     <form id="addrForm">
       <div class="row">
         <div>
           <label for="aLabel">Etiqueta</label>
           <select id="aLabel">${['Casa','Trabajo','Universidad','Otro'].map(l=>`<option ${existing&&existing.label===l?'selected':''}>${l}</option>`).join('')}</select>
         </div>
-        <div><label for="aDist">Distrito</label><input id="aDist" required placeholder="Ej. Miraflores, Lima" value="${existing?existing.district:''}"></div>
+        <div>
+          <label for="aDept">Departamento</label>
+          <select id="aDept">${PERU_DEPTS.map(d=>`<option value="${d}" ${d===initDept?'selected':''}>${d}</option>`).join('')}</select>
+        </div>
       </div>
+
+      <label for="aDist">Distrito</label>
+      <select id="aDist"></select>
+
       <label for="aStreet">Dirección exacta</label>
       <input id="aStreet" required placeholder="Av. / Calle / Mz. Lt." value="${existing?existing.street:''}">
+
+      <div class="map-picker-wrap">
+        <div class="top-row" style="margin-bottom:5px">
+          <label style="margin:0">Punto exacto en el mapa</label>
+          <button type="button" class="mini-add" id="btnMyGps">📍 Mi ubicación</button>
+        </div>
+        <div id="addrMapBox" class="map-picker-box" aria-label="Mapa para seleccionar punto exacto"></div>
+        <div class="map-coords-bar">
+          <span>Toca o arrastra el pin para mayor precisión</span>
+          <strong id="mapCoordTxt">${pickedLat.toFixed(4)}, ${pickedLng.toFixed(4)}</strong>
+        </div>
+      </div>
+
       <label for="aRef">Referencia (opcional)</label>
       <input id="aRef" placeholder="Ej. Frente al parque, puerta blanca" value="${existing?existing.ref:''}">
       <label class="check"><input type="checkbox" id="aDef" ${!existing||existing.isDefault?'checked':''}> Usar como dirección principal</label>
       <button class="btn" style="margin-top:10px" type="submit">Guardar dirección</button>
     </form>
   `);
+
+  const fillDists=(dept, selDist)=>{
+    const dists=Object.keys(PERU_UBIGEO[dept].distritos);
+    $('#aDist').innerHTML=dists.map(d=>`<option value="${d}" ${d===selDist?'selected':''}>${d}</option>`).join('');
+  };
+  fillDists(initDept, initDist);
+
+  /* Inicializar mapa interactivo Leaflet */
+  setTimeout(()=>{
+    if(activeAddrMap){try{activeAddrMap.remove()}catch{} activeAddrMap=null;}
+    if(typeof L==='undefined'){
+      $('#addrMapBox').innerHTML='<div style="padding:20px;text-align:center" class="sub">Mapa disponible con conexión a internet.</div>';
+      return;
+    }
+    const map=L.map('addrMapBox',{zoomControl:true}).setView([pickedLat,pickedLng],15);
+    activeAddrMap=map;
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+      maxZoom:19, attribution:'© OpenStreetMap'
+    }).addTo(map);
+    const marker=L.marker([pickedLat,pickedLng],{draggable:true}).addTo(map);
+
+    const setPin=(lat,lng,pan=false)=>{
+      pickedLat=lat; pickedLng=lng;
+      marker.setLatLng([lat,lng]);
+      if(pan)map.setView([lat,lng],15,{animate:true});
+      const el=$('#mapCoordTxt'); if(el)el.textContent=lat.toFixed(4)+', '+lng.toFixed(4);
+    };
+    marker.on('dragend',()=>{const p=marker.getLatLng();setPin(p.lat,p.lng,false)});
+    map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng,false));
+
+    $('#aDept').onchange=e=>{
+      const d=e.target.value;
+      const firstDist=Object.keys(PERU_UBIGEO[d].distritos)[0];
+      fillDists(d, firstDist);
+      const c=PERU_UBIGEO[d].distritos[firstDist]||PERU_UBIGEO[d].coords;
+      setPin(c[0],c[1],true);
+    };
+    $('#aDist').onchange=e=>{
+      const dept=$('#aDept').value, dist=e.target.value;
+      const c=PERU_UBIGEO[dept].distritos[dist]||PERU_UBIGEO[dept].coords;
+      setPin(c[0],c[1],true);
+    };
+    $('#btnMyGps').onclick=()=>{
+      if(!navigator.geolocation){toast('Tu navegador no soporta GPS');return}
+      toast('Ubicando tu punto exacto...');
+      navigator.geolocation.getCurrentPosition(
+        pos=>{setPin(pos.coords.latitude,pos.coords.longitude,true);toast('Ubicación exacta marcada en el mapa')},
+        ()=>toast('No se pudo obtener el GPS; arrastra el pin manualmente')
+      );
+    };
+    setTimeout(()=>map.invalidateSize(),180);
+  },60);
+
   $('#addrForm').onsubmit=e=>{
     e.preventDefault();
     const isDef=$('#aDef').checked;
     if(isDef)state.addresses.forEach(a=>a.isDefault=false);
-    const data={label:$('#aLabel').value,district:$('#aDist').value.trim(),street:$('#aStreet').value.trim(),ref:$('#aRef').value.trim(),isDefault:isDef};
+    const dept=$('#aDept').value, distName=$('#aDist').value;
+    const data={
+      label:$('#aLabel').value,
+      dept,
+      district:distName+', '+dept,
+      street:$('#aStreet').value.trim(),
+      ref:$('#aRef').value.trim(),
+      lat:pickedLat,
+      lng:pickedLng,
+      isDefault:isDef
+    };
     if(isEdit)Object.assign(existing,data);
     else state.addresses.push({id:Date.now(),...data});
     saveState();drawProfile();updateHeaderBars();
-    toast('Dirección guardada');
+    toast('Dirección y punto en el mapa guardados');
     if(onDone)onDone(); else closeModal();
   };
 }
